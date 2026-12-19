@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src https://raw.githubusercontent.com/ZEROBTII/SINSEKAI-II-guide-data/main/latest.txt; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#174c38">
@@ -326,6 +326,52 @@ footer a{color:var(--pine);text-underline-offset:.24em;padding:6px 0}
   id("clear").addEventListener("click", () => {mode = "all"; initial = ""; if (!widenSearch) id("query").value = ""; show(); id("query").focus()});
   show();
   id("filters").hidden = false;
+  // Standalone visits read the public aggregate. Shared snapshots keep their own date.
+  const onlineGuide = !fromQuery.length && !fromHash.length && location.protocol==="https:";
+  let lastMinute=Date.parse("2026-12-19T16:35:00+09:00"), fetching=false;
+  let lastNote=id("source").textContent;
+  async function refreshGuide() {
+    if (!onlineGuide || fetching || document.hidden || typeof fetch !== "function") return;
+    fetching=true;
+    const note=id("source"), controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),7000);
+    note.textContent="サーバーの集計を確認しています…";
+    try {
+      const res=await fetch("https://raw.githubusercontent.com/ZEROBTII/SINSEKAI-II-guide-data/main/latest.txt",{
+        signal:controller.signal,cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"
+      });
+      if(!res.ok || Number(res.headers.get("content-length"))>448) throw new Error();
+      const reader=res.body.getReader();
+      let s="";
+      try {
+        while(true){
+          const {value,done}=await reader.read();
+          if(done) break;
+          if(s.length+value.length>448) throw new Error();
+          s+=String.fromCharCode(...value);
+        }
+      } finally { await reader.cancel().catch(()=>{}); }
+      if(!/^[A-Za-z0-9_-]{42,446}\n?$/.test(s)) throw new Error();
+      const data=decodeGuide(s.trim()), stamp=data.times[1];
+      if(data.times[0] || stamp<lastMinute || stamp>Date.now()+300000)throw new Error();
+      renderGuide(data);
+      for(const p of pages)for(const item of p.entries)item.status=item.li.dataset.status;
+      if(mode==="no" && data.counts.every(Boolean)){mode="all";initial=""}
+      show();
+      lastMinute=stamp;
+      const at=new Date(stamp+32400000).toISOString().slice(0,16).replace(/-/g,".").replace("T"," ");
+      lastNote="サーバー集計　"+at+" JST";
+      note.textContent=lastNote+(Date.now()-stamp>7200000?"　最終集計から2時間以上経過しています。":"");
+    } catch(e) {
+      note.textContent="更新を確認できませんでした。"+lastNote;
+    } finally { clearTimeout(timer);fetching=false; }
+  }
+  if(onlineGuide && typeof window.setInterval==="function"){
+    refreshGuide();
+    window.setInterval(refreshGuide,900000);
+    document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshGuide()});
+  }
+
 })();
 </script>
 </body></html>

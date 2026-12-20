@@ -2,21 +2,34 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082f60">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>SINSEKAI II 生物図鑑</title>
-<style>body{font:1.1rem/1.75 system-ui,sans-serif;color:#193f32;background:#fff7e7;padding:7vw}a{color:inherit}</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-yU6IEIkPpxyITSLK1GOF0QhvZ5NxsM9aXDLq1e3IJoc='; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://sinsekai-ii-server.jp/join/">
+<meta property="og:url" content="https://sinsekai-ii-server.jp/join/">
+<title>SINSEKAI II ｜ ARK: Survival Ascended 非公式PvEサーバー</title>
+<meta name="description" content="竜に乗って、今日はどの島へ？ ARK: Survival Ascended 非公式PvE「SINSEKAI II」で新規メンバーを募集中。Astraeosとドラゴントピアを行き来して、空の建築、限界突破設計図、全147種の生物図鑑に挑もう。">
+<meta property="og:title" content="SINSEKAI II ｜ 竜に乗って、今日はどの島へ？">
+<meta property="og:description" content="ARK: Survival Ascended 非公式PvE。Astraeosとドラゴントピアで新規メンバーを募集しています。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sinsekai-ii-server.jp/join/poster.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1122">
+<meta property="og:image:height" content="1402">
+<meta property="og:image:alt" content="SINSEKAI II 新規メンバー募集。空を飛ぶゼラノクスと島の地図を囲むサバイバーたち。">
+<meta name="twitter:card" content="summary_large_image">
+<script>(() => {
+  const params = new URLSearchParams(location.search);
+  const legacyGuide = params.has('g') || location.hash.startsWith('#g=');
+  const dest = legacyGuide ? '/about/biological/' : '/join/';
+  location.replace(dest + location.search + location.hash);
+})();</script>
+<noscript><meta http-equiv="refresh" content="0; url=/join/"></noscript>
+<style>body{font:1rem/1.8 system-ui,sans-serif;background:#fff6de;color:#082f60;padding:6vw;max-width:46rem;margin:auto}a{color:inherit;font-weight:bold}h1{font-size:clamp(25px,5vw,40px)}</style>
 </head>
 <body>
-<h1>SINSEKAI II 生物図鑑</h1>
-<a href="./about/biological/">生物図鑑を開く</a>
-<script>
-const target = new URL("./about/biological/", location.href);
-target.search = location.search;
-target.hash = location.hash;
-location.replace(target.href);
-</script>
+<main><h1>SINSEKAI II</h1><a href="/join/">サーバー紹介・新規メンバー募集を開く →</a></main>
 </body>
 </html>

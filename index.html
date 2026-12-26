@@ -16,7 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://sinsekai-ii-server.jp/join/fieldwork.webp">
 <meta property="og:description" content="Astraeosとドラゴントピアで遊ぶための参加者ガイド。ミッション・ボス・クレートの報酬、ゲーム設定、ブリーディング、歴代称号、図鑑、導入MODを収録。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23082f60'/%3E%3Cpath fill='%23ffcf78' d='M20 1L24 16 39 20 24 24 20 39 16 24 1 20 16 16Z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand/sinsekai-ii-a4-f27-s22-64.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/brand/sinsekai-ii-a4-f27-s22.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/brand/sinsekai-ii-a4-f27-s22-180.png">
 <script>(() => {
   const hash = location.hash;
   const payload = new URLSearchParams(location.search).has('g') || hash.startsWith('#g=');
@@ -40,7 +42,7 @@ header{border-bottom:3px double var(--gold)}
 header .wrap,footer .wrap,.brand,header nav,#tabs .wrap,#tabs a,.heading,.queryBar,.filters,.quick,.lookup,.source>summary,.group h3,article h3,.medals,.kicker{display:flex;align-items:center}
 header .wrap,footer .wrap{min-height:72px;justify-content:space-between}
 .brand{font-weight:1000;letter-spacing:.035em;gap:9px;font-size:24px;line-height:1}
-.brand svg{width:37px;height:37px;color:var(--gold)}
+.brand .server-crest{display:block;flex:none;width:44px;height:auto}
 header nav{gap:clamp(18px,3vw,40px);font-size:15px;font-weight:700}
 .apply{color:var(--navy);background:var(--gold);padding:6px 22px;border-radius:3px}
 .apply:hover{background:#ffe1aa;text-decoration:none}
@@ -133,7 +135,7 @@ ol{padding-left:1.45em;margin:12px 0}ol li{padding:3px 0 3px 3px}ol li::marker{c
 .searching .source>summary{min-height:72px}.matches{font-size:14px;margin-top:10px;padding:8px 12px;background:#fff0bf;border-left:3px solid #c07b13}
 .hit{font-weight:bold;background:#fff0bf}
 footer{border-top:3px double var(--gold)}footer .wrap{padding:22px 0;gap:25px;font-weight:bold;font-size:14px}
-footer .brand{margin-right:auto;font-size:19px}footer .brand svg{width:29px}
+footer .brand{margin-right:auto;font-size:19px}footer .brand .server-crest{width:42px}
 @media(min-width:1681px){.hero img{mask-image:linear-gradient(to right,transparent,#000 25%,#000 85%,transparent)}}
 @media(max-width:980px){
 .wrap{width:91%}.quick{gap:6px}.quick span{display:none}.tools{width:53%}.hero img{width:60%;object-position:65% 38%;mask-image:linear-gradient(to right,transparent,#000 26%)}
@@ -141,7 +143,7 @@ footer .brand{margin-right:auto;font-size:19px}footer .brand svg{width:29px}
 }
 @media(max-width:740px){
 :root{--band:65px}
-body{font-size:15px}.brand{font-size:19px;gap:6px}.brand svg{width:28px;height:28px}header nav{font-size:13px;gap:13px}header .wrap{min-height:58px}.apply{padding:6px 12px}.home{display:none}
+body{font-size:15px}.brand{font-size:19px;gap:6px}header nav{font-size:13px;gap:13px}header .wrap{min-height:58px}.apply{padding:6px 12px}.home{display:none}
 .kicker{font-size:10px;letter-spacing:.11em;gap:6px}.kicker:before{width:15px}.hero .wrap{padding:32px 0 18px}.hero img{width:73%;height:100%;object-position:64% 38%;mask-image:linear-gradient(90deg,transparent 0%,#000 42%)}.hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#ffebbb 0%,#ffebbbeb 12%,transparent 45%)}
 h1{font-size:clamp(34px,7.6vw,48px);margin:.12em 0 42px;text-shadow:0 0 13px #ffedc0,0 0 5px #ffedc0}.tools{width:100%}.lookup{gap:7px;padding:0 9px}.lookup input{height:45px}.lookup input::placeholder{font-size:14px}.quick{margin-top:15px}.quick button{font-size:12px;padding:4px 11px;background:#fff6deee}
 #tabs a{flex-direction:column;gap:4px;font-size:clamp(11px,2.8vw,14px);line-height:1.25;letter-spacing:-.02em}
@@ -163,7 +165,7 @@ article{padding:19px 16px;margin-bottom:14px}.guide{grid-template-columns:1fr;ga
 .hero img{width:83%;height:108%;top:-8%;object-position:70% 40%;mask-image:linear-gradient(90deg, transparent 10%, #000 51%)}.hero:after{background:linear-gradient(0deg,#ffebbb 0%,#ffebbbef 18%,transparent 50%)}.hero .wrap{padding-top:36px}h1{font-size:9.2vw;margin-bottom:47px}.kicker{font-size:9px;letter-spacing:.06em}.kicker:before{display:none}
 }
 @media(max-width:370px){
-.brand{font-size:16px}.brand svg{width:24px;height:24px}header nav{gap:9px;font-size:12px}.apply{padding:5px 7px}.quick button{padding:4px 9px}.what strong{font-size:15px}
+.brand{font-size:16px}header nav{gap:9px;font-size:12px}.apply{padding:5px 7px}.quick button{padding:4px 9px}.what strong{font-size:15px}
 .figure{width:32px;height:32px}.heading span{font-size:11px;padding:3px}.heading h2{font-size:25px}.lookup input::placeholder{font-size:13px}.comparison thead th{padding-inline:1px;text-align:center}
 }
 @media print{
@@ -288,14 +290,14 @@ header,footer,#tabs,.tools,.filters,.js .tools,.js .filters,.hero img{display:no
 .wordmark{display:grid;gap:5px;white-space:nowrap}
 .official{display:flex;align-items:center;gap:9px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em}
 .official:before,.official:after{content:"";flex:1;height:1px;background:currentColor;opacity:.68}
-header .brand svg{width:43px;height:43px}
+header .brand .server-crest{width:64px}
 .hero h1{margin-bottom:.06em}
 .realms{display:flex;align-items:center;gap:10px;margin:0 0 21px;color:#183d60;font:700 15px/1.45 Arial,sans-serif;letter-spacing:.055em}
 .realms b{padding-right:11px;border-right:1px solid #b1905b;line-height:1;color:var(--red)}
 .realms span{font-size:.8em;color:#a96014}
 header .home{display:inline}
 @media(max-width:740px){
- header .brand svg{width:32px;height:32px}
+ header .brand .server-crest{width:50px}
  .official{font-size:10px;letter-spacing:.1em;gap:5px}
  .realms{font-size:12px;gap:6px;margin:4px 0 24px;text-shadow:0 0 5px #ffedc0,0 0 5px #ffedc0}
  .realms b{padding-right:7px}
@@ -303,7 +305,7 @@ header .home{display:inline}
 @media(max-width:480px){
  header .wrap{width:94%}
  header .brand{font-size:16px;gap:4px}
- header .brand svg{width:26px;height:26px}
+ header .brand .server-crest{width:44px}
  header nav{font-size:12px;gap:11px;white-space:nowrap}
  header nav span{display:none}
  .apply{padding:6px 10px}
@@ -312,11 +314,12 @@ header .home{display:inline}
 }
 @media(max-width:365px){
  header .brand{font-size:15px}
- header .brand svg{width:22px;height:22px}
+ header .brand .server-crest{width:42px}
  header nav{gap:8px}
  .apply{padding:6px}
 }
-@media(max-width:345px){header .brand svg{display:none}header nav{gap:6px}}
+@media(max-width:396px){header .brand .server-crest{width:52px}header .wordmark{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:345px){header nav{gap:6px}}
 @media(max-width:314px){header nav{font-size:11px}}
 </style>
 </head>
@@ -324,10 +327,7 @@ header .home{display:inline}
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-find" viewBox="0 0 24 24"><path d="M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M2 11V8a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v12H2v-9Zm0 0h8m4 0h8M6 4v16M18 4v16m-8-10h4v4h-4z"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 12h10m4 0h4M3 18h6m4 0h8M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M13 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></symbol><symbol id="i-medal" viewBox="0 0 24 24"><path d="M6 12 2 2h6l4 8 4-8h6l-5 11M18 16a6 6 0 1 1-12 0 6 6 0 0 1 12 0ZM12 13v6m-3-3h6"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 3h12v5c0 10-12 10-12 0ZM6 5H2v2c0 3 2 5 5 5m11-7h4v2c0 3-2 5-5 5m-5 4v4m-5 1h10"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15M5 9h3m-3 4h3m8-4h3m-3 4h3"/></symbol><symbol id="i-mods" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c6-5 9 5 15 0v11c-6 5-9-5-15 0"/></symbol><symbol id="i-person" viewBox="0 0 24 24"><path d="M17 8a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM3 21c0-9 18-9 18 0"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM12 6v6l4 2"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0ZM17 7l-3 7-7 3 3-7Z"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M5 2h10l4 4v16H5ZM14 2v5h5M9 11h6M9 15h5"/></symbol><symbol id="i-tower" viewBox="0 0 24 24"><path d="M4 8l8-6 8 6zM7 8v5m10-5v5M5 13h14M9 13l-2 9m8-9 2 9M8 18h8"/></symbol><symbol id="i-ship" viewBox="0 0 24 24"><path d="M2 15l10-4 10 4-3 5H5l-3-5Zm4-2V7h12v6M9 7V3h6v4M12 11v6"/></symbol><symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 3h10l5 7-10 11L2 10zM2 10h20M12 21 8 10l4-7 4 7-4 11"/></symbol><symbol id="i-cross" viewBox="0 0 24 24"><path d="M8 4h8v4h5v8h-5v5H8v-5H3V8h5Z"/></symbol><symbol id="i-sword" viewBox="0 0 24 24"><path d="M6 14 17 3l4-1-1 5L10 18M3 12l9 9M7 17l-4 4M2 19l3 3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v5c0 6-5 10-9 12-4-2-9-6-9-12ZM12 2v20"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 6l5 5 4-8 4 8 5-5-2 11H5l-2-11Zm3 15h12"/></symbol><symbol id="i-cave" viewBox="0 0 24 24"><path d="M2 20l3-11 6-6 5 2 4 5 2 10H2ZM8 20l1-6 4-4 3 5v5"/></symbol><symbol id="i-water" viewBox="0 0 24 24"><path d="M2 8q2.5 3 5 0t5 0 5 0 5 0M2 13q2.5 3 5 0t5 0 5 0 5 0M2 18q2.5 3 5 0t5 0 5 0 5 0"/></symbol><symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4m12 14-1-4 4-2M3 13l4 2-1 4M18 5l-1 4 4 2"/></symbol></defs></svg>
 <a class="skip" href="#content">本文へ</a>
 <header><div class="wrap">
-<a class="brand" href="/"><svg aria-hidden="true"  viewBox="0 0 50 50">
-<g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="18"/><path d="M8 8l34 34M8 42 42 8"/></g>
-<path d="M25 0l5 20 20 5-20 5-5 20-5-20-20-5 20-5Z" fill="currentColor"/><path fill="#082f60" d="M25 4v21h-1L3 25l18-4Zm0 21h21l-17 4-4 17Z"/>
-</svg><span class="wordmark">SINSEKAI II<span class="official">公式サイト</span></span></a>
+<a class="brand" href="/"><img class="server-crest" src="/brand/sinsekai-ii-a4-f27-s22.svg" alt="" width="64" height="64"><span class="wordmark">SINSEKAI II<span class="official">公式サイト</span></span></a>
 <nav aria-label="サイト"><a class="home" href="/join/">サーバー紹介</a><a href="https://sinsekai-ii-server.jp/about/biological/">生物図鑑 <span aria-hidden="true">↗</span></a><a class="apply" href="/join/join.html">参加申請</a></nav>
 </div></header>
 <main>
@@ -670,10 +670,7 @@ header .home{display:inline}
 </section>
 </div>
 </main>
-<footer><div class="wrap"><a class="brand" href="/"><svg aria-hidden="true"  viewBox="0 0 50 50">
-<g fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="25" cy="25" r="18"/><path d="M8 8l34 34M8 42 42 8"/></g>
-<path d="M25 0l5 20 20 5-20 5-5 20-5-20-20-5 20-5Z" fill="currentColor"/><path fill="#082f60" d="M25 4v21h-1L3 25l18-4Zm0 21h21l-17 4-4 17Z"/>
-</svg>SINSEKAI II</a><a href="/join/">サーバー紹介</a><a href="#top">ページ上部へ ↑</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="/"><img class="server-crest" src="/brand/sinsekai-ii-a4-f27-s22.svg" alt="" width="64" height="64">SINSEKAI II</a><a href="/join/">サーバー紹介</a><a href="#top">ページ上部へ ↑</a></div></footer>
 <script>(() => {
   'use strict';
   const one=(s,root=document)=>root.querySelector(s);

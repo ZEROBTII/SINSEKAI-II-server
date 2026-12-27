@@ -170,7 +170,7 @@
   function startIdle(){
    if(view==='self'||hidden||pending)return;
    clearTimeout(idle);
-   idle=setTimeout(()=>{if(!hidden&&admin&&view!=='self'&&!pending)load();},5*60*1000);
+   idle=setTimeout(()=>{if(!hidden&&view!=='self'&&!pending)load();},5*60*1000);
   }
   async function review(op,value){
    if(!admin||hidden||pending||!canonical()||!record||!checkExpiry())return;
@@ -203,10 +203,52 @@
    page=r.page;
    ui.roster(r.rows,page,r.pages,r.total);
   }
+    window.addEventListener('profile-board',async e=>{
+   const v=e.detail;
+   if(!v||typeof v.action!=='string'||hidden||pending||!record||!canonical()||!checkExpiry()||
+     (needsLink&&!admin)||!['self','board'].includes(view)||(v.action!=='list'&&view!=='board'))return;
+   clearRegistration();
+   clearTimeout(idle);
+   const seq=++generation;
+   pending=true;
+   view='board';
+   ui.loading('遠征掲示板を確認しています');
+   let r;
+   try{r=await window.requestProfile({...v,op:'board',session:record.session});}catch{}
+   if(generation!==seq||hidden||!canonical())return;
+   pending=false;
+   if(!checkExpiry())return;
+   if(r?.error==='expired')return reset(expired);
+   if(r?.error==='forbidden')return reset('参加権限を確認できませんでした。もう一度ログインしてください。',true);
+   startIdle();
+   ui.board(r);
+  });
+  window.addEventListener('profile-market',async e=>{
+   const {kind,v}=e.detail||{};
+   if(!kind||!v||hidden||pending||view!=='self'||!record||!canonical()||!checkExpiry())return;
+   const settings=v.op==='settings';
+   if(settings?(!admin||!['settings','reveal'].includes(kind)):(needsLink||v.op!=='shop'||!['read','exchange'].includes(kind)))return;
+   const seq=++generation;pending=true;ui.pending45(kind);
+   let r;
+   try{r=await window.requestProfile({...v,session:record.session});}catch{}
+   if(generation!==seq||hidden||!canonical())return;
+   pending=false;
+   if(!checkExpiry())return;
+   if(r?.error==='expired')return reset(expired);
+   if(r?.error==='forbidden')return reset('管理者権限を確認できません。ログインし直してください。',true);
+   if(kind==='reveal'&&document.visibilityState!=='visible')return ui.result45(kind,null);
+   if(!settings&&(kind==='exchange'||r?.held===0&&r?.ok&&r?.spent>0&&r?.reason==='limit')){
+    await load();
+    if(generation!==seq+1||!record||view!=='self'||needsLink||hidden)return;
+    return ui.result45('exchange',r);
+   }
+   ui.result45(kind,r);
+  });
+
   async function changeFrame(event){
    const v=event.detail;
    if(hidden||pending||view!=='self'||needsLink||!record||!canonical()||!checkExpiry()||
-     !token(v?.ticket)||!Number.isSafeInteger(v.charge)||!['classic','ocean','forest','dusk'].includes(v.frame))return;
+     !token(v?.ticket)||!Number.isSafeInteger(v.charge)||!['classic','ocean','forest','dusk','rookie','atlas','gamma','beta','alpha'].includes(v.frame))return;
    const seq=++generation;
    pending=true;
    ui.loading('アイコン枠を確認しています');
@@ -239,7 +281,7 @@
   window.addEventListener('profile-refresh',()=>view==='self'?load():review(view,selection||page));
   window.addEventListener('profile-roster',e=>review('roster',e.detail));
   window.addEventListener('profile-inspect',e=>review('inspect',e.detail));
-  window.addEventListener('profile-home',()=>{if(admin&&record)return load();});
+  window.addEventListener('profile-home',()=>{if((admin||view==='board')&&record)return load();});
   for(const name of ['pointerdown','keydown','scroll'])document.addEventListener(name,startIdle,{passive:true});
   window.addEventListener('profile-register',()=>{
    if(needsLink&&record&&!hidden&&!pending&&canonical()&&checkExpiry())awaitReturn=true;

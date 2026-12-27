@@ -21,22 +21,50 @@ const link=(url,text)=>'<a class="more" target="_blank" rel="noopener noreferrer
 const meter=(value,max)=>'<progress class="meter" aria-hidden="true" value="'+value+'" max="'+max+'"></progress>';
 const pill=(s,style='')=>'<span class="pill '+style+'">'+s+'</span>';
 const metric=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
+const palettes={classic:'標準',ocean:'蒼海',forest:'翠林',dusk:'夕映え',rookie:'旅立ち',atlas:'万象の記録',gamma:'竜翼 γ',beta:'竜翼 β',alpha:'竜翼 α'};
+const unlocks={rookie:'初めての冒険',atlas:'みんなの図鑑',gamma:'ドラソラック γ',beta:'ドラソラック β',alpha:'ドラソラック α'};
+let medallionId=0;
 function portrait(src,frame){
- const palette=['ocean','forest','dusk'].includes(frame)?frame:'classic';
- // The Bot sends a small static thumbnail, never a Discord ID or an image URL.
+ const p=Object.hasOwn(palettes,frame)?frame:'classic';
  const match=typeof src==='string'&&src.length<=16384&&/^data:image\/(webp|png);base64,([a-zA-Z0-9+/]+={0,2})$/.exec(src);
  const valid=match&&match[2].length%4===0&&match[2].length>=24&&
    (match[1]==='png'?match[2].startsWith('iVBORw0KGgo'):match[2].startsWith('UklGR')&&match[2].slice(11,16)==='XRUJQ');
  const image=valid?'<img class="portrait-icon" alt="Discordアイコン" width="128" height="128" src="'+src+'">':'';
- return '<div class="portrait" data-frame="'+palette+'"><div class="portrait-face">'+icon('compass',56)+image+'</div>'+
-  '<svg class="portrait-rim" viewBox="0 0 160 160" aria-hidden="true">'+
-   '<circle cx="80" cy="80" r="66" fill="none" stroke="var(--rim)" stroke-width="9"/>'+
-   '<circle cx="80" cy="80" r="66" fill="none" stroke="var(--trim)" stroke-width="1.5"/>'+
-   '<path d="M80 1 87 14 80 22 73 14Z M1 80 14 73 22 80 14 87Z M159 80 146 73 138 80 146 87Z" fill="var(--trim)" stroke="var(--rim)" stroke-width="2"/>'+
-   '<path d="m80 7 3.5 7L80 18l-3.5-4Z" fill="var(--jewel)"/>'+
-   '<path d="M65 136H95L92 151 80 158 68 151Z" fill="var(--rim)" stroke="var(--trim)" stroke-width="1.5"/>'+
-   '<path d="M74 141h5m2 0h5m-12 9h5m2 0h5m-9.5-9v9m7-9v9" fill="none" stroke="var(--trim)" stroke-width="2"/>'+
-  '</svg></div>';
+ const id='sigil'+(++medallionId);
+ const fill='url(#'+id+'g)',tint='url(#'+id+'e)',edge='var(--rim)';
+ const dragon=['gamma','beta','alpha'].includes(p);
+ const leaves=['forest','rookie','atlas'].includes(p);
+ const glint='<path d="M0 -5 1.2 -1.2 4.6 0 1.2 1.2 0 5 -1.2 1.2 -4.6 0 -1.2 -1.2Z"/>';
+ const side=dragon?
+  '<path d="M31 69Q20 43 2 33L12 61 3 57 14 81 7 79 25 110 32 105Z" fill="'+fill+'"/><path d="M28 70 9 44 23 76 11 65 23 91 15 86 26 103Z" fill="'+tint+'" stroke-width="1"/><path d="M27 86Q23 61 17 57M25 83 20 79" fill="none" stroke="var(--trim)" stroke-width="1.5"/>':
+  leaves?
+  '<path d="M49 151Q12 128 18 77" fill="none" stroke-width="4"/>'+[0,1,2,3,4].map(i=>'<g transform="rotate('+(-12*i)+' 90 90)"><path d="M19 95Q6 88 11 70 22 80 19 95Z" fill="'+fill+'" stroke-width="1.4"/><path d="M18 94Q16 86 14 81" stroke-width="1" fill="none"/></g>').join(''):
+  p==='ocean'?
+  '<path d="M40 143Q4 117 8 86Q11 67 22 74Q28 82 18 85 22 81 17 80Q8 84 25 109Q23 102 28 97Q26 118 40 143Z" fill="'+tint+'"/><path d="M14 101Q19 117 30 128" stroke-width="2.5" stroke="var(--trim)" fill="none"/>':
+  '<path d="M37 139Q17 123 13 99L24 108 18 84Q38 95 37 139Z" fill="'+fill+'"/><path d="M34 132 22 93 24 109 18 106Z" stroke-width=".75" fill="'+tint+'"/>';
+ const crest=p==='dusk'?'<g fill="'+fill+'">'+Array.from({length:11},(_,i)=>'<path transform="rotate('+(i*10-50)+' 90 90)" d="M87 21 90 '+(i%2?6:11)+' 93 21Z"/>').join('')+'</g>':
+  dragon?'<path d="M60 25 62 6 80 19 90 2 100 19 118 6 120 25 106 31 90 24 74 31Z" fill="'+fill+'"/>':
+  '<path d="M59 26 65 16 81 18 90 6 99 18 115 16 121 26Q90 21 59 26Z" fill="'+fill+'"/>';
+ const seal='<path d="M90 5 103 20 90 33 77 20Z" fill="'+fill+'"/><path d="M90 10 98 20 90 28 82 20Z" fill="'+tint+'" stroke-width="1.2"/><path d="M90 12 90 21 83 20Z" fill="#fff" stroke="none" opacity=".7"/>';
+ const outer='<path d="M55 139Q90 157 125 139L135 146Q115 152 107 162L90 174 73 162Q65 152 45 146Z" fill="'+fill+'"/>'+
+ '<path d="M45 136 79 151 69 160 39 147 47 145Z M135 136 101 151 111 160 141 147 133 145Z" fill="'+tint+'"/>'+
+ '<path d="M71 145Q90 152 109 145L104 163 90 172 76 163Z" fill="'+edge+'" stroke="'+fill+'" stroke-width="2.6"/>'+
+ '<path d="M82 153H89 M91 153H98 M82 163H89 M91 163H98 M85.5 153V163M94.5 153V163" stroke="var(--trim)" stroke-width="2.3" stroke-linecap="square" fill="none"/>';
+ const studs=[-75,-54,-32,32,54,75].map(a=>'<path transform="rotate('+a+' 90 90)" d="M90 17 92.3 21 90 25 87.7 21Z" fill="var(--trim)" stroke-width=".4"/>').join('');
+ return '<div class="portrait" data-frame="'+p+'"><div class="portrait-face">'+icon('compass',56)+image+'</div>'+
+  '<svg class="portrait-rim" viewBox="0 0 180 180" aria-hidden="true"><defs>'+
+  '<linearGradient id="'+id+'g" x2=".3" y2="1"><stop stop-color="#fffbe7"/><stop offset=".22" stop-color="var(--trim)"/><stop offset=".47" stop-color="#bb793b"/><stop offset=".65" stop-color="#fff0bb"/><stop offset="1" stop-color="#b27739"/></linearGradient>'+
+  '<linearGradient id="'+id+'e" x2=".25" y2="1"><stop stop-color="var(--shine)"/><stop offset=".68" stop-color="var(--jewel)"/><stop offset="1" stop-color="var(--rim)"/></linearGradient>'+
+  '</defs><g stroke="'+edge+'" stroke-width="2.2" stroke-linejoin="round">'+crest+
+  '<circle cx="90" cy="90" r="69" fill="none" stroke-width="16"/><circle cx="90" cy="90" r="69" fill="none" stroke="'+fill+'" stroke-width="12"/>'+
+  '<circle cx="90" cy="90" r="69" fill="none" stroke="'+edge+'" stroke-width="8"/><circle cx="90" cy="90" r="69" fill="none" stroke="'+tint+'" stroke-width="5"/>'+
+  studs+side+'<g transform="translate(180 0) scale(-1 1)">'+side+'</g>'+seal+outer+
+  '<g stroke="none" fill="#fff9d5"><g transform="translate(42 40)">'+glint+'</g><g transform="translate(143 133) scale(.72)">'+glint+'</g></g></g></svg></div>';
+}
+function catalogue45(a){
+ if(!a)return '';
+ return '<section class="bound card studio try45"><details><summary>'+icon('compass')+'アイコン枠を試着する <small>全9種</small></summary>'+
+ '<div class="frames">'+Object.entries(palettes).map(([k,label])=>'<button type="button" data-try="'+k+'" class="item" aria-pressed="'+(k==='classic')+'">'+portrait(a.avatar,k)+'<b>'+label+'</b></button>').join('')+'</div><small>タップすると上のアイコンに試着できます。保存にはゲーム連携と枠の獲得が必要です。</small></details></section>';
 }
 function mast(tag,heading,sub,avatar,frame){
  const member=avatar!==undefined;
@@ -108,31 +136,50 @@ function honors(d){
 function overview(d){
  return '<section class="card overview"><dl>'+metric('累計プレイ',dur(d.total))+metric('プレイ日数',n(d.days)+'日')+metric('累計経験値',d.xp===null?'確認待ち':BigInt(d.xp).toLocaleString('ja-JP'))+metric('最終プレイ日',date(d.last))+'</dl></section>';
 }
-const palettes={classic:'標準',ocean:'蒼海',forest:'翠林',dusk:'夕映え'};
 const whole=x=>Number.isSafeInteger(x)&&x>=0&&x<1e9;
 function wallet(d){
  const s=d.sp;
  if(!s||!whole(s.balance)||!whole(s.earned)||!whole(s.cap)||s.earned>s.cap||!s.cap||
-  !Number.isFinite(Date.parse(s.starts))||!Array.isArray(s.rows)||s.rows.length!==5||
-  !s.rows.every(x=>x&&typeof x.label==='string'&&whole(x.sp)&&whole(x.goal)&&x.goal&&whole(x.current)&&['分','日'].includes(x.unit)&&typeof x.paid==='boolean')||
+  !Number.isFinite(Date.parse(s.starts))||!Array.isArray(s.rows)||![5,7].includes(s.rows.length)||
+  !s.rows.every(x=>x&&typeof x.label==='string'&&whole(x.sp)&&whole(x.goal)&&x.goal&&whole(x.current)&&['分','日','基'].includes(x.unit)&&typeof x.paid==='boolean')||
   !Array.isArray(s.owned)||!s.owned.includes('classic')||!s.owned.includes(d.frame)||
-  !Object.keys(palettes).every(k=>whole(s.prices?.[k]))||s.prices.classic!==0)return null;
+  !Object.keys(palettes).filter(k=>!unlocks[k]).every(k=>whole(s.prices?.[k]))||s.prices.classic!==0)return null;
  return s;
 }
 function missions(d){
- const sp=wallet(d);
- const rows=sp?sp.rows:personalGoals(d).rows;
- const live=sp&&Date.parse(d.at)>=Date.parse(sp.starts);
- const done=rows.filter(x=>x.current>=x.goal).length;
- return '<section class="card" id="missions"><div class="head">'+title('flag','ミッション')+
-  pill(sp&&!live?short(sp.starts)+' 開始':done+' / '+rows.length+' 達成','green')+'</div>'+
- rows.map(({label,goal,current,unit,sp:bonus,paid})=>{
+ const sp=wallet(d),rows=sp?sp.rows:personalGoals(d).rows;
+ const live=sp&&Date.parse(d.at)>=Date.parse(sp.starts),q=sp?.challenge;
+ const done=rows.filter(x=>x.paid||x.current>=x.goal).length+(q?.assist?1:0);
+ const cell=({id,label,goal,current,unit,sp:bonus,paid})=>{
   const left=goal-current;
   const value=v=>unit==='分'?dur(v):v+unit;
-  const state=paid?'獲得済み':left<=0?(sp?'集計中':'達成'):'あと '+value(left);
+  const waiting=id==='towers'&&!q?.towerReady;
+  const state=paid?'獲得済み':waiting?'セーブ照合待ち':left<=0?(sp?'集計中':'達成'):'あと '+value(left);
+  const sides=id==='both'&&Array.isArray(q?.worlds)&&q.worlds.length===2&&q.worlds.every(whole);
+  const desc=sides?'Astraeos '+dur(q.worlds[0])+' ・ Dragontopia '+dur(q.worlds[1]):waiting?'':value(current)+' / '+value(goal);
   return '<div class="goal task"><div><b>'+esc(label)+'</b>'+(sp?pill('+'+bonus+' SP',paid?'green':''):'')+'</div>'+
-   meter(Math.min(current,goal),goal)+'<div class="task-caption"><small>'+value(current)+' / '+value(goal)+'</small><small>'+state+'</small></div></div>';
- }).join('')+'</section>';
+   (waiting?'':meter(Math.min(current,goal),goal))+'<div class="task-caption"><small>'+desc+'</small><small>'+state+'</small></div></div>';
+ };
+ const group=(symbol,name,part,extra='',open=false)=>{
+  const count=part.filter(x=>x.paid||x.current>=x.goal).length+(extra&&q?.assist?1:0);
+  return '<details class="category45"'+(open?' open':'')+'><summary>'+icon(symbol,21)+'<span>'+name+'</span><small>'+count+' / '+(part.length+Number(!!extra))+'</small></summary>'+
+   '<div>'+part.map(cell).join('')+extra+'</div></details>';
+ };
+ const banner=pill(sp&&!live?short(sp.starts)+' 開始':done+' / '+(rows.length+Number(!!q))+' 達成','green');
+ let extra='';
+ if(q){
+  const task=(label,bonus,desc,earned)=>'<div class="goal task"><div><b>'+label+'</b>'+pill(earned?'獲得済み':bonus,earned?'green':'')+'</div><small>'+desc+'</small></div>';
+  const medals=['gamma','beta','alpha'].filter(k=>sp.owned.includes(k)).map(k=>palettes[k].slice(-1)).join('・');
+  extra=task('新人と遠征','+30 SP','掲示板で新人と案内役が組んで洞窟を攻略。2人の報告を運営が確認すると、双方に週1回付与。',q.assist)+
+   '<h4>記念のアイコン枠</h4>'+
+   task('初めての冒険','旅立ち','初参加から14日以内に2日プレイ'+(whole(q.starterDays)?'　'+q.starterDays+' / 2日':''),sp.owned.includes('rookie'))+
+   task('みんなの図鑑','万象の記録','図鑑が新しい達成率の節目を迎えた週に参加'+(Array.isArray(q.book)&&q.book.length?'　'+q.book.filter(whole).join('・')+'%':''),sp.owned.includes('atlas'))+
+   task('ドラソラック初討伐','竜翼 γ・β・α','認定された難易度ごとに解放'+(medals?'　獲得 '+medals:''),['gamma','beta','alpha'].every(k=>sp.owned.includes(k)));
+ }
+ return '<section class="card" id="missions"><div class="head">'+title('flag','ミッション')+banner+'</div>'+
+ group('clock','デイリーミッション',rows.slice(0,1),'',true)+
+ group('flag','ウィークリーミッション',rows.slice(1,5))+
+ (q?group('compass','チャレンジ',rows.slice(5),extra):'')+'</section>';
 }
 let frameOffer=null;
 function studio(d,reading){
@@ -144,12 +191,13 @@ function studio(d,reading){
  const purchases=(Array.isArray(s.purchases)?s.purchases:[]).filter(x=>x&&Object.hasOwn(palettes,x.frame)&&whole(-x.amount)&&typeof x.day==='string').slice(0,3);
  const lines=history.concat(purchases).sort((x,y)=>y.day.localeCompare(x.day)).map(x=>
   '<li><small>'+esc(x.day.slice(5).replace('-','/'))+'</small><span>'+esc(x.frame?palettes[x.frame]+'の枠':x.label)+'</span><b>'+(x.amount>0?'+':'')+x.amount+' SP</b></li>').join('');
- const frames=Object.entries(palettes).map(([key,label])=>{
+ const tiles=special=>Object.entries(palettes).filter(([k])=>special===Object.hasOwn(unlocks,k)).map(([key,label])=>{
+  if(special&&!s.owned.includes(key))return '<div class="item locked">'+portrait(d.avatar,key)+'<b>'+label+'</b><small>'+unlocks[key]+'で解放</small></div>';
   const owned=s.owned.includes(key),using=d.frame===key;
   const cost=owned?0:s.prices[key],left=cost-s.balance;
   const action=using?'使用中':owned?'着せ替える':left>0?'あと '+left+' SP':'交換する';
   return '<div class="item'+(using?' wearing':'')+'">'+portrait(d.avatar,key)+'<b>'+label+'</b><small>'+
-   (owned?(key==='classic'?'標準装備':'交換済み'):n(cost)+' SP')+'</small>'+
+   (owned?(key==='classic'?'標準装備':special?'獲得済み':'交換済み'):n(cost)+' SP')+'</small>'+
    (can?'<button type="button" data-frame-choice="'+key+'"'+(using||left>0?' disabled':'')+'>'+action+'</button>':using?pill('使用中','green'):'')+'</div>';
  }).join('');
  return '<section class="card studio" id="studio">'+
@@ -158,7 +206,9 @@ function studio(d,reading){
   (future?'<p class="opening">'+at(s.starts)+' からミッション達成でSPを獲得できます。</p>':'')+
   '<p id="style-feedback" role="status"></p>'+
   '<details id="shop"><summary>'+icon('compass',21)+' SPショップ <small>アイコン枠</small></summary>'+
-  '<div class="frames">'+frames+'</div><small>公式サイト専用のSPで交換できます。交換した枠は何度でも着せ替えられます。</small></details>'+
+  '<div class="frames">'+tiles(false)+'</div>'+
+  (s.challenge?'<h3>冒険の記念枠</h3><div class="frames special">'+tiles(true)+'</div>':'')+
+  '<small>所持済みの枠は無料で着せ替えられます。</small></details>'+game45(s,reading)+
   (lines?'<details><summary>'+icon('note',19)+' 最近のSP履歴</summary><ul class="transactions">'+lines+'</ul></details>':'')+'</section>';
 }
 function feedback(message){
@@ -177,7 +227,7 @@ const notice='<p class="privacy">運営担当の管理者は、連携したキ�
 // Selection keys stay in memory only.
 let rosterKeys=[];
 function render(mode,markup,message){
- rosterKeys=[];frameOffer=null;
+ rosterKeys=[];frameOffer=null;board45State=null;quote45=null;setup45Ticket=null;clear45();
  document.body.className=mode;
  page.innerHTML=markup;
  document.getElementById('status').textContent=message;
@@ -240,7 +290,7 @@ function setup(channel,account,admin=false){
  const main=mast('SURVIVOR LOG','マイページ','<p>Discordでログイン済み<br>ゲーム連携は初回だけです。</p>',a?.avatar??null,a?.frame);
  const sideline='<div class="side-info">'+identity(a,false)+community(a?.book)+
   '<div class="change-account"><p>すでに連携した方は、ログインしたDiscordアカウントをご確認ください。</p>'+leave()+'</div></div>';
- render('login registering',adminEntry(admin,true)+main+'<div class="bound gate first-link">'+steps+sideline+'</div>',
+ render('login registering',adminEntry(admin,true)+main+(admin===true?boardEntry(true)+setupBox45():'')+catalogue45(a)+'<div class="bound gate first-link">'+steps+sideline+'</div>',
   admin===true?'管理者として参加者の記録を確認できます。':'Discord認証済み。ゲームとの初回連携が必要です。');
 }
 function problem(type,step=''){
@@ -329,7 +379,7 @@ function record(data,account,admin,reading){
   '<button type="button" data-to="'+key+'">'+icon(symbol,19)+label+'</button>').join('')+'</nav>';
  const cards='<div class="cards">'+activity(d)+missions(d)+towers(d.tower)+boss(d)+honors(d)+community(d.book)+'</div>';
  const foot='<div class="bottom"><div class="explain">'+(reading?'':notice)+leave()+'</div></div>';
- render(reading?'profile admin':'profile',bar+adminEntry(admin)+summary+'<div class="bound">'+overview(d)+studio(d,reading)+jump+cards+
+ render(reading?'profile admin':'profile',bar+adminEntry(admin)+summary+'<div class="bound">'+overview(d)+studio(d,reading)+(reading?'':boardEntry(admin)+(admin===true?setupBox45():''))+jump+cards+
   (reading?'':identity(verified(account),true))+foot+'</div>',reading?'管理者として参加者の記録を表示しました。':'本人の冒険記録を表示しました。');
  if(!reading&&wallet(d)&&typeof d.sp.ticket==='string')frameOffer=d.sp;
 }
@@ -339,9 +389,20 @@ page.addEventListener('click',event=>{
  }
  const b=event.target.closest('button');
  if(!b||b.disabled)return;
+ if(b.dataset.board)return board45Click(b);
+ if(b.dataset.game)return marketClick45(b);
+ if(b.dataset.try&&Object.hasOwn(palettes,b.dataset.try)){
+  const hero=page.querySelector('.survivor > .portrait');
+  if(!hero)return;
+  const thumb=b.querySelector('.portrait').cloneNode(true);
+  hero.outerHTML=portrait(thumb.querySelector('img')?.src,b.dataset.try);
+  for(const item of page.querySelectorAll('[data-try]'))item.setAttribute('aria-pressed',String(item===b));
+  page.querySelector('.survivor').scrollIntoView({block:'center'});return;
+ }
  if(b.dataset.frameChoice){
   const key=b.dataset.frameChoice,s=frameOffer;
   if(!s||!Object.hasOwn(palettes,key))return;
+  if(Object.hasOwn(unlocks,key)&&!s.owned.includes(key))return;
   const charge=s.owned.includes(key)?0:s.prices[key];
   if(charge>s.balance)return;
   const label=palettes[key];
@@ -378,6 +439,193 @@ page.addEventListener('click',event=>{
   window.dispatchEvent(new Event('profile-'+action));
  }
 });
-window.ProfileUI=Object.freeze({login,loading,problem,show,setup,roster,inspect,adminProblem,feedback});
+// The server issues ephemeral choices. No roster, requests or selection keys go into URLs or storage.
+let board45State=null;
+const board45Topics={cave:'洞窟を攻略',boss:'ボスに挑戦',tame:'テイムを手伝って',build:'建築を手伝って',tower:'監視塔を巡る',trade:'物資の交換を相談',learn:'新人として洞窟の案内を依頼',guide:'新人を洞窟に案内'};
+const board45Labels={join:'同行する',leave:'参加を辞退',cancel:'募集を取り消す',confirm:'攻略を報告',approve:'2人に各30 SP付与',decline:'見送る'};
+const board45Result={make:'募集を掲載しました。',join:'参加しました。',leave:'参加を取り消しました。',cancel:'募集を取り消しました。',confirm:'攻略の報告を受け付けました。',approve:'2人に各30 SPを付与しました。',decline:'今回は付与を見送りました。'};
+const board45Err={newbie:'新人は初回プレイから14日間、案内役は15日目以降です。週1回までの報酬と対象期間も確認してください。',ineligible:'週の支給済み記録または参加条件を確認してください。2人とも今回の付与はありません。',changed:'募集内容が変わりました。最新の一覧で確認してください。',link:'ゲーム連携とサバイバー名を確認してください。',limit:'同じ時刻に参加できるのは1件です。出発前の予定は3件までです。',time:'現在から7日以内の出発時刻を選んでください。'};
+const board45Btn=(a,label,i='',klass='')=>'<button type="button" class="'+klass+'" data-board="'+a+'" data-index="'+i+'">'+label+'</button>';
+const boardEntry=admin=>'<div class="bound board-entry">'+board45Btn('list',icon('flag',22)+'<span>遠征掲示板<small>仲間を募集・お手伝いを依頼'+(admin?'・達成を審査':'')+'</small></span>'+icon('right',18))+'</div>';
+const board45When=x=>at(new Date(x*1000).toISOString());
+function board(r){
+ const top='<div class="bar"><div class="bound">'+button('home','マイページへ','person','refresh')+
+  board45Btn('list',icon('refresh',18)+' 更新','','refresh')+leave()+'</div></div>';
+ const token=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s);
+ const number=x=>Number.isSafeInteger(x)&&x>0&&x<4102444800;
+ const ok=r?.ok===true&&r.view==='board'&&token(r.ticket)&&number(r.now)&&number(r.page)&&number(r.pages)&&
+  (r.me===null||typeof r.me==='string')&&Array.isArray(r.rows)&&r.rows.length<=12&&r.rows.every(x=>
+  x&&token(x.key)&&typeof x.host==='string'&&(x.guest===null||typeof x.guest==='string')&&number(x.slot)&&
+  Object.hasOwn(board45Topics,x.topic)&&['A','D'].includes(x.world)&&[0,1,2].includes(x.reports)&&
+  Array.isArray(x.actions)&&x.actions.every(a=>typeof a==='string'&&Object.hasOwn(board45Labels,a)));
+ if(!ok){
+  const note=Object.hasOwn(board45Err,r?.error)?board45Err[r.error]:'処理結果を確認できませんでした。再操作の前に一覧を更新してください。';
+  render('board',top+'<section class="bound card state"><h1>遠征掲示板</h1><p role="alert">'+esc(note)+'</p>'+board45Btn('list','一覧を確認','','primary')+'</section>',note);
+  board45State=null;return;
+ }
+ const msg=Object.hasOwn(board45Result,r.action)?board45Result[r.action]:'';
+ const row=(x,i)=>{
+  const pair=!!x.guest, aid=['guide','learn'].includes(x.topic), started=x.slot<=r.now;
+  const done=x.decision==='approve'?'支給済み':x.decision==='decline'?'見送り':'';
+  const status=done||(!pair?'あと1人':!started?'募集終了':!aid?'出発済み':x.reports===2?'審査待ち':'報告 '+x.reports+' / 2');
+  const buttons=x.actions.map(a=>board45Btn(a,board45Labels[a],i,['cancel','leave','decline'].includes(a)?'leave':'primary')).join('');
+  const details=x.actions.includes('approve')?'<p>同じマップでの同時接続 '+(number(x.overlap)?x.overlap+'分':'記録なし')+'。洞窟攻略は別途確認してください。</p>':
+   !pair&&aid&&!x.actions.includes('join')&&!x.mine&&r.me?'<p>今回の同行条件を満たしていません。</p>':'';
+  return '<article class="card"><div class="head"><b>'+board45When(x.slot)+'　'+(x.world==='A'?'Astraeos':'Dragontopia')+'</b>'+
+    pill(status,done||!pair?'green':'')+'</div><h3>'+esc(board45Topics[x.topic])+'</h3>'+
+    '<p>募集　<bdi>'+esc(x.host)+'</bdi>'+(pair?'<br>同行　<bdi>'+esc(x.guest)+'</bdi>':'')+'</p>'+details+
+    (buttons?'<div class="board-acts">'+buttons+'</div>':'')+'</article>';
+ };
+ const group=(heading,items,empty='')=>items.length||empty?'<section><h2>'+heading+'</h2><div class="board-grid">'+(items.join('')||'<p>'+empty+'</p>')+'</div></section>':'';
+ const review=[],mine=[],available=[];
+ r.rows.forEach((x,i)=>(x.mine?mine:x.guest?review:available).push(row(x,i)));
+ const option=(key,label)=>'<option value="'+key+'">'+esc(label)+'</option>';
+ const slots=Array.from({length:336},(_,i)=>(Math.floor(r.now/1800)+1+i)*1800);
+ const select=(id,label,opts)=>'<label>'+label+'<select id="board-'+id+'">'+opts+'</select></label>';
+ const create=r.me?'<details class="board-make card"><summary>募集・依頼を作る</summary><div>'+
+   select('topic','目的',Object.entries(board45Topics).map(([k,v])=>option(k,v)).join(''))+
+   select('world','マップ',option('A','Astraeos')+option('D','Dragontopia'))+
+   select('day','出発日',[...new Set(slots.map(s=>board45When(s).slice(0,5)))].map((d,i)=>option(i,d)).join(''))+
+   select('time','時刻',Array.from({length:48},(_,i)=>option(i,String(i>>1).padStart(2,'0')+':'+(i%2?'30':'00'))).join(''))+
+   '</div><p>募集・同行時にサバイバー名を表示します。合流場所や詳細はゲーム内でご相談ください。</p>'+
+   '<p id="board-note" role="alert"></p>'+board45Btn('make','内容を確認','','primary')+'</details>':'';
+ const pageBar=r.pages>1?'<nav class="pager" aria-label="募集一覧">'+(r.page>1?board45Btn('prev','前へ'):'')+
+  '<span>'+r.page+' / '+r.pages+'</span>'+(r.page<r.pages?board45Btn('next','次へ'):'')+'</nav>':'';
+ const intro='<div class="bound board-body"><div class="eyebrow">EXPEDITIONS</div><h1>遠征掲示板</h1>'+
+  '<p>2人で出発する仲間を探せます。'+(r.me?'':'管理者として審査できます。募集と同行にはゲーム連携が必要です。')+'</p>'+
+  (msg?'<p class="board-result" role="status">'+msg+'</p>':'')+
+  '<details class="board-help"><summary>新人と遠征　各30 SP・週1回</summary><p>初回プレイから14日以内の新人と15日目以降の案内役が「新人」の募集で洞窟を攻略。出発から72時間以内に2人がそれぞれ報告し、7日以内に運営が確認すると、出発した週の報酬が入ります。日付は出発日基準です。</p></details>';
+ render('board',top+intro+create+group('運営の確認待ち',review)+group('自分の予定と結果',mine)+group('同行者を募集中',available,r.pages===1?'現在、募集中の遠征はありません。':'')+pageBar+'</div>',msg||'遠征掲示板を表示しました。');
+ board45State={...r,slots};
+ if(r.me){
+  const dateField=document.getElementById('board-day'),timeField=document.getElementById('board-time');
+  const refresh=()=>{
+   const d=dateField.options[dateField.selectedIndex].textContent;
+   timeField.innerHTML=slots.filter(s=>board45When(s).slice(0,5)===d).map(s=>option(s,board45When(s).slice(6))).join('');
+  };
+  dateField.addEventListener('change',refresh);
+  refresh();
+ }
+}
+function board45Click(b){
+ const action=b.dataset.board,s=board45State;
+ const send=detail=>window.dispatchEvent(new CustomEvent('profile-board',{detail}));
+ if(action==='list')return send({action,page:1});
+ if(!s)return;
+ if(action==='prev'||action==='next')return send({action:'list',page:s.page+(action==='next'?1:-1)});
+ const req={action,ticket:s.ticket};
+ let message='';
+ if(action==='make'){
+  const value=k=>document.getElementById('board-'+k).value;
+  Object.assign(req,{slot:Number(value('time')),topic:value('topic'),world:value('world'),share:true});
+  if(!s.slots.includes(req.slot))return;
+  message=board45Topics[req.topic]+'　'+(req.world==='A'?'Astraeos':'Dragontopia')+' '+board45When(req.slot)+'\n連携済みの参加者に「'+s.me+'」の名前を表示して募集しますか？';
+ }else{
+  const x=s.rows[Number(b.dataset.index)];
+  if(!x||!x.actions.includes(action))return;
+  req.key=x.key;
+  if(action==='join')req.share=true;
+  message=board45Topics[x.topic]+'　'+board45When(x.slot)+'\n'+({
+   join:'募集主と運営に「'+s.me+'」の名前を表示して参加しますか？',
+   cancel:'この募集を取り消しますか？',leave:'この遠征への参加を辞退しますか？',
+   confirm:'2人で洞窟を攻略したことを運営に報告しますか？',
+   approve:x.host+' と '+x.guest+' の洞窟攻略を確認し、各30 SPを付与しますか？',
+   decline:'この2人の報酬を見送りますか？'
+  })[action];
+ }
+ if(window.confirm(message))send(req);
+}
+
+const gameHost45='sinsekai-ii-market.prettycacao4.chatgpt.site';
+let setup45Ticket=null, quote45=null, hideKey45=null;
+const setupBox45=()=>'<div class="board-entry bound setup45"><button type="button" data-game="settings">'+icon('shield')+'<span>ショップ接続設定<small>管理者専用 ・ 9cの接続状況とゲーム用の鍵</small></span></button><div class="market-result" id="settings45" role="status"></div></div>';
+const gameButton45=(action,text)=>'<button type="button" class="game45-btn" data-game="'+action+'">'+text+'</button>';
+function game45(s,reading){
+ if(reading||!s.ticket||!s.shop||!['read','live'].includes(s.shop.state))return '';
+ return '<details id="coins45"><summary>'+icon('note',21)+'ゲーム内ショップ <small>Shop &amp; Auctions</small></summary>'+
+ '<p>1日1回、10 SPを10コインに交換できます。ゲームからログアウトして5分以上たってからお試しください。</p>'+
+ (s.shop.held?'<p class="warning45">10 SPを保留中です。残高を読み込むと取引結果を再確認します。</p>':'')+
+ gameButton45('read','残高と取引履歴を見る')+'<div id="market45" class="market-result" role="status"></div></details>';
+}
+function clear45(){
+ if(hideKey45!==null){clearTimeout(hideKey45);hideKey45=null;}
+ const k=document.getElementById('secret45');
+ if(k&&k.tagName==='INPUT'){k.value='';k.parentElement.replaceChildren('鍵を隠しました。');}
+}
+function result45(kind,r){
+ const setup=kind==='settings'||kind==='reveal';
+ const root=document.getElementById(setup?'settings45':'market45');
+ if(!root)return;
+ const msg={changed:'記録が変わったか、確認時間が過ぎました。ページを更新してください。',pending:'結果を照合中です。再交換せず、90秒以上たってから残高を確認してください。',funds:'10 SP以上が必要です。',missing:'ゲーム口座を確認できません。接続済みのマップで一度ゲームにログインしてください。',limit:'本日の交換は完了しています。',online:'ゲームを終了して5分以上たってから再確認してください。',off:'現在、交換を停止しています。',sync:'ゲームで口座を同期してから再確認してください。',orders:'ゲーム内で処理中の注文が完了してから再確認してください。'};
+ if(!setup&&kind==='exchange'){
+  const box=document.getElementById('coins45');
+  if(box){box.open=true;box.scrollIntoView({block:'center'});}
+ }
+ if(!r?.ok){
+  root.textContent=Object.hasOwn(msg,r?.error)?msg[r.error]:'通信結果を確認できません。時間をおいてもう一度確認してください。';return;
+ }
+ if(setup){
+  if(r.view!=='settings'||r.host!==gameHost45||!whole(r.maps))return;
+  if(kind==='settings'&&typeof r.ticket==='string'&&/^[a-zA-Z0-9_-]{43}$/.test(r.ticket)){
+   setup45Ticket=r.ticket;
+   root.innerHTML='<h3>接続先を確認しました</h3><p>9c ・ 通信版 8　過去24時間に記録したサーバー数 '+r.maps+'</p><p>両マップの管理画面で「Cluster market」に同じURLと鍵を入力してください。</p>'+
+    '<div class="config45"><code>https://'+gameHost45+'</code>'+gameButton45('host','URLをコピー')+'</div>'+
+    '<div id="key45">'+gameButton45('reveal','ゲーム用の鍵を表示')+'</div><small>鍵は60秒後、または別のタブに移ると隠れます。第三者には共有しないでください。</small>';
+  }else if(kind==='reveal'&&typeof r.secret==='string'&&/^[a-f0-9]{48}$/.test(r.secret)){
+   const box=document.getElementById('key45');if(!box)return;
+   box.innerHTML='<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ゲーム専用の鍵" id="secret45" readonly>'+gameButton45('copy','鍵をコピー')+gameButton45('hide','隠す');
+   document.getElementById('secret45').value=r.secret;
+   r.secret='';hideKey45=setTimeout(clear45,60000);
+  }
+  return;
+ }
+ if(r.view!=='shop'||typeof r.balance!=='string'||!/^\d+\.\d{2}$/.test(r.balance)||!whole(r.available)||!Array.isArray(r.moves)||!Array.isArray(r.trades))return;
+ const role={received:'受取',sent:'送金',won:'当選',spin:'抽選',bought:'購入',sold:'売却'};
+ const kinds={shop:'ショップ',auction:'競売',want:'依頼',admin:'運営店',buyback:'買取',lotto:'宝くじ',wheel:'ルーレット',wheel_pending:'ルーレット処理中',send:'送金'};
+ const list=(a,t)=>'<ul class="transactions">'+(a.slice(0,5).map(x=>{
+  const value=t?x.coins:x.delta;if(value!==null&&(typeof value!=='string'||!/^-?\d+\.\d{2}$/.test(value)))return '';
+  if(!Number.isSafeInteger(x.at)||x.at<0||x.at>=4102444800)return '';
+  const name=t?(Object.hasOwn(kinds,x.kind)?kinds[x.kind]:'取引')+' '+(Object.hasOwn(role,x.role)?role[x.role]:''):Number(value)<0?'出金':'入金';
+  return '<li><small>'+at(x.at*1000)+'</small><span>'+name+'</span><b>'+(value===null?'現物':esc(value))+'</b></li>';
+ }).join('')||'<li>まだ記録はありません。</li>')+'</ul>';
+ const eligible=kind==='read'&&r.state==='live'&&r.can===true&&!r.held&&r.available>=10&&frameOffer;
+ if(eligible)quote45={ticket:frameOffer.ticket,available:r.available};
+ root.innerHTML=(r.paid===true?'<p class="success45">10 SPを10コインに交換しました。次のゲームログイン時にご確認ください。</p>':'')+
+ '<div class="game-total"><b>'+esc(r.balance)+' コイン</b><small>利用可能 '+n(r.available)+' SP</small></div>'+
+ (eligible?gameButton45('exchange','10 SPを10コインに交換'):Object.hasOwn(msg,r.reason)?'<p>'+msg[r.reason]+'</p>':'')+
+ '<h3>最近の入出金</h3>'+list(r.moves,false)+'<h3>最近の取引</h3>'+list(r.trades,true);
+}
+async function marketClick45(b){
+ const action=b.dataset.game;
+ if(action==='hide')return clear45();
+ if(action==='host'||action==='copy'){
+  const value=action==='host'?'https://'+gameHost45:document.getElementById('secret45')?.value;
+  if(!value)return;
+  try{await navigator.clipboard.writeText(value);b.textContent='コピー済み';}
+  catch{b.textContent='長押しでコピーできます';}return;
+ }
+ let v=null;
+ if(action==='settings'){clear45();setup45Ticket=null;v={op:'settings',action:'status'};}
+ else if(action==='reveal'&&setup45Ticket){
+  v={op:'settings',action,ticket:setup45Ticket};setup45Ticket=null;
+ }else if(action==='read'&&frameOffer){
+  quote45=null;v={op:'shop',action,ticket:frameOffer.ticket};
+ }else if(action==='exchange'&&quote45&&quote45.ticket===frameOffer?.ticket){
+  if(!window.confirm('10 SPをゲーム内の10コインに交換しますか？\n残高 '+quote45.available+' SP → '+(quote45.available-10)+' SP\n1日1回限定です。交換は取り消せません。'))return;
+  v={op:'shop',action,ticket:quote45.ticket,sp:10,coins:10};
+  quote45=null;frameOffer=null;
+ }
+ if(v)window.dispatchEvent(new CustomEvent('profile-market',{detail:{kind:action,v}}));
+}
+function pending45(kind){
+ if(kind==='reveal'){
+  const k=document.getElementById('key45');if(k)k.textContent='管理者の権限を確認しています…';return;
+ }
+ const root=document.getElementById(kind==='settings'?'settings45':'market45');
+ if(root)root.textContent='接続を確認しています…';
+}
+if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clear45();});
+
+window.ProfileUI=Object.freeze({board,result45,pending45,login,loading,problem,show,setup,roster,inspect,adminProblem,feedback});
 login();
 })();

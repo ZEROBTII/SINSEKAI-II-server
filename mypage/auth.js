@@ -128,7 +128,7 @@
     if(result?.error==='expired')return reset(expired);
     const type=['unlinked','link','missing','member','busy'].includes(result?.error)?result.error:'failed';
     if(type!=='busy'&&type!=='failed')reset('',true);
-    ui.problem(type);
+    ui.problem(type,/^[ITU][0-9]{2,3}$/.test(result?.step)?result.step:'');
     return;
    }
    if(callback){

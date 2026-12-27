@@ -114,7 +114,7 @@ function loading(message=''){
  render('login',headline()+'<section class="bound card entry state"><div class="wait">'+
   '<span class="loader" aria-hidden="true"></span><h2>'+esc(label)+'</h2></div>'+leave()+'</section>',label);
 }
-function problem(type){
+function problem(type,step=''){
  const info={
   unlinked:['ゲーム連携が見つかりません','ゲームにログインしたまま、Discordの「マイプロフィール」で「連携確認・登録」を開くか、サーバー内で <b>!link</b> を使ってください。登録したら、ここで再確認できます。'],
   link:['連携の確認が必要です','連携先が重複しているか、記録に食い違いがあります。連携は解除せず、運営へご相談ください。'],
@@ -123,13 +123,17 @@ function problem(type){
   busy:['ただいま混み合っています','少し時間をおいてから、再確認してください。'],
   failed:['記録を読み込めませんでした','接続を確認し、しばらくしてから再確認してください。']
  };
- const [name,text]=Object.hasOwn(info,type)?info[type]:info.failed;
+ let [name,text]=Object.hasOwn(info,type)?info[type]:info.failed;
+ if(/^[ITU][0-9]{2,3}$/.test(step)){
+  name=step.startsWith('T')?'Discordの認証を完了できませんでした':'Discordのアカウント確認が必要です';
+  text='この画面からもう一度お試しください。解消しない場合は、運営に次の番号だけをお知らせください。<br><b>確認番号　'+step+'</b>';
+ }
  render('login',headline()+'<section class="bound card entry state">'+title('compass',name)+'<p>'+text+'</p>'+
   button('refresh','再確認する','refresh')+leave()+'</section>',name);
 }
 function show(data){
  let d;
- try{d=MePacket.valid(data);}catch{return problem('failed');}
+ try{d=MePacket.valid(data);}catch{return problem('failed','I20');}
  const bar='<div class="bar"><div class="bound"><span>'+icon('shield',18)+'<time>'+at(d.at)+' 更新</time></span>'+
   '<div class="tools">'+button('refresh','更新','refresh','refresh')+leave()+'</div></div></div>';
  const summary=mast('SURVIVOR LOG',esc(d.name||'自分の冒険記録'),

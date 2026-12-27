@@ -1,0 +1,184 @@
+'use strict';
+(()=>{
+ const REDIRECT='https://sinsekai-ii-server.jp/mypage/';
+ const CLIENT='1431959407083782286';
+ const PENDING='sinsekai.official.oauth.v1';
+ const ACTIVE='sinsekai.official.session.v1';
+ const MAX_LOGIN=5*60*1000, MAX_SESSION=8*60*60*1000;
+ const token=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s);
+ const canonical=()=>window.top===window && location.origin+location.pathname===REDIRECT;
+ const stateError='ログインの確認ができませんでした。この画面からもう一度ログインしてください。';
+ const storageError='ログインにはブラウザのサイトデータが必要です。通常のブラウザで開いてください。';
+ const expired='ログインの有効期限が切れました。もう一度ログインしてください。';
+
+ // Consume a single callback before loading any UI. Never log the URL or save the code.
+ function readReturn(){
+  if(!canonical())return {blocked:true};
+  try{window.opener=null;}catch{}
+  if(!location.search&&!location.hash)return null;
+  const hash=location.hash;
+  const params=new URLSearchParams(location.search);
+  try{
+   history.replaceState(null,'',REDIRECT);
+   if(location.search||location.hash)return {blocked:true};
+  }catch{return {blocked:true};}
+  if(!params.size)return null;
+  let flow;
+  try{
+   const raw=sessionStorage.getItem(PENDING);
+   sessionStorage.removeItem(PENDING);
+   flow=raw?JSON.parse(raw):null;
+  }catch{return {error:storageError};}
+  const age=Date.now()-flow?.started;
+  if(hash||!flow||!Number.isSafeInteger(flow.started)||age<0||age>=MAX_LOGIN||
+    !token(flow.state)||!token(flow.verifier)||params.getAll('state').length!==1||
+    flow.state!==params.get('state'))return {error:stateError};
+  if(params.has('error')){
+   return {error:params.get('error')==='access_denied'?'Discordでのログインをキャンセルしました。':stateError};
+  }
+  const code=params.get('code');
+  if(params.size!==2||!code||!/^[A-Za-z0-9._~-]{1,512}$/.test(code))return {error:stateError};
+  return {op:'login',code,verifier:flow.verifier};
+ }
+
+ let returned=readReturn();
+ const base64url=bytes=>btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+ const random=()=>base64url(crypto.getRandomValues(new Uint8Array(32)));
+ const validSession=(record,now=Date.now())=>!!record&&token(record.session)&&
+  Number.isSafeInteger(record.started)&&Number.isSafeInteger(record.until)&&
+  record.started<=now&&record.until>now&&record.until-record.started<=MAX_SESSION;
+ function drop(key){
+  try{sessionStorage.removeItem(key);}catch{}
+ }
+ function revoke(session){
+  if(!canonical()||!token(session)||typeof window.requestProfile!=='function')return;
+  try{Promise.resolve(window.requestProfile({op:'logout',session})).catch(()=>{});}catch{}
+ }
+
+ function start(){
+  const ui=window.ProfileUI;
+  if(!ui||returned?.blocked||!canonical()){
+   const main=document.getElementById('main');
+   main.innerHTML='<section class="bound card entry state"><h1>マイページ</h1><p>公式サイトのマイページを直接開いてください。</p><a class="more" href="'+REDIRECT+'" target="_top" rel="noopener noreferrer">公式マイページを開く</a></section>';
+   return;
+  }
+  let record=null, generation=0, expiry, hidden=false, pending=false;
+  function reset(message='',invalidate=false){
+   generation++;
+   pending=false;
+   clearTimeout(expiry);
+   const prev=record?.session;
+   record=null;
+   drop(ACTIVE);
+   drop(PENDING);
+   ui.login(message);
+   if(invalidate)revoke(prev);
+  }
+  function checkExpiry(){
+   if(record&&!validSession(record)){
+    reset(expired,true);
+    return false;
+   }
+   return true;
+  }
+  function remember(r){
+   if(!validSession(r))throw Error('expired');
+   sessionStorage.setItem(ACTIVE,JSON.stringify(r));
+   record=r;
+   clearTimeout(expiry);
+   expiry=setTimeout(checkExpiry,Math.max(1,r.until-Date.now()+5));
+  }
+  async function login(){
+   if(hidden||pending||!canonical())return;
+   reset('',true);
+   const seq=++generation;
+   pending=true;
+   ui.loading('Discordを開いています');
+   try{
+    const verifier=random(),state=random(),started=Date.now();
+    const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
+    if(seq!==generation||hidden||!canonical())return;
+    const url=new URL('https://discord.com/oauth2/authorize');
+    url.search=new URLSearchParams({client_id:CLIENT,response_type:'code',scope:'identify',
+     redirect_uri:REDIRECT,state,code_challenge:challenge,code_challenge_method:'S256'}).toString();
+    sessionStorage.setItem(PENDING,JSON.stringify({state,verifier,started}));
+    location.assign(url.href);
+   }catch{
+    if(seq===generation)reset('Discordのログイン画面を開けませんでした。ブラウザのサイトデータ設定をご確認ください。');
+   }
+  }
+  async function load(callback){
+   if(hidden||pending||!canonical()||!checkExpiry())return;
+   if(!callback&&!record)return login();
+   const seq=++generation;
+   pending=true;
+   ui.loading('管理Botの連携を確認しています');
+   let result;
+   try{
+    result=await window.requestProfile(callback||{op:'get',session:record.session});
+   }catch{result={ok:false,error:'failed'};}
+   if(generation!==seq||hidden||!canonical()){
+    if(callback&&result?.ok===true)revoke(result.session);
+    return;
+   }
+   pending=false;
+   if(!checkExpiry())return;
+   if(result?.ok!==true){
+    if(result?.error==='expired')return reset(expired);
+    const type=['unlinked','link','missing','member','busy'].includes(result?.error)?result.error:'failed';
+    if(type!=='busy'&&type!=='failed')reset('',true);
+    ui.problem(type);
+    return;
+   }
+   if(callback){
+    const now=Date.now();
+    if(!token(result.session)||!Number.isSafeInteger(result.expires)||result.expires*1000<=now){
+     revoke(result.session);
+     return reset(stateError);
+    }
+    try{
+     remember({session:result.session,started:now,until:Math.min(now+MAX_SESSION,result.expires*1000)});
+    }catch{
+     revoke(result.session);
+     return reset(storageError);
+    }
+   }
+   ui.show(result.data);
+  }
+  function restore(){
+   let old;
+   try{
+    const raw=sessionStorage.getItem(ACTIVE);
+    if(!raw){ui.login();return;}
+    old=JSON.parse(raw);
+    if(!validSession(old))return reset(expired);
+    remember({session:old.session,started:old.started,until:old.until});
+   }catch{return reset(storageError);}
+   load();
+  }
+  window.addEventListener('profile-login',login);
+  window.addEventListener('profile-refresh',()=>load());
+  window.addEventListener('profile-logout',()=>reset('ログアウトしました。',true));
+  window.addEventListener('pagehide',()=>{
+   generation++;
+   hidden=true;
+   pending=false;
+   clearTimeout(expiry);
+   record=null;
+   ui.login();
+  });
+  window.addEventListener('pageshow',event=>{
+   if(event.persisted&&hidden&&canonical()){hidden=false;restore();}
+  });
+  document.addEventListener('visibilitychange',()=>{
+   if(!hidden&&document.visibilityState==='visible')checkExpiry();
+  });
+  const callback=returned;
+  returned=null;
+  if(callback?.error)ui.login(callback.error);
+  else if(callback)load(callback);
+  else restore();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+ else start();
+})();

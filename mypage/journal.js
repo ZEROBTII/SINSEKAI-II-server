@@ -114,19 +114,45 @@ function loading(message=''){
  render('login',headline()+'<section class="bound card entry state"><div class="wait">'+
   '<span class="loader" aria-hidden="true"></span><h2>'+esc(label)+'</h2></div>'+leave()+'</section>',label);
 }
-function setup(channel){
+function verified(a){
+ if(!a||typeof a.username!=='string'||!a.username||a.username.length>64||
+   typeof a.uid!=='string'||!/^[1-9][0-9]{16,18}$/.test(a.uid))return null;
+ const display=typeof a.display==='string'&&a.display.length<=64&&a.display?a.display:a.username;
+ const joined=typeof a.joined==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a.joined)?date(a.joined):null;
+ const titles=Array.isArray(a.titles)?a.titles.filter(s=>typeof s==='string'&&s.length<=120).slice(0,100):[];
+ const b=a.book,num=n=>Number.isSafeInteger(n)&&n>=0;
+ const book=b&&num(b.total)&&b.total>0&&b.total<=5000&&num(b.count)&&b.count<=b.total&&num(b.heads)&&
+   (b.at===null||typeof b.at==='string'&&Number.isFinite(Date.parse(b.at)))?b:null;
+ return {uid:a.uid,username:esc(a.username),display:esc(display),joined,titles,book};
+}
+function identity(a,linked){
+ if(!a)return '';
+ const roles=a.titles.map(t=>'<span>'+icon('medal',16)+esc(t)+'</span>').join('');
+ return '<section class="card identity"><div class="head">'+title('person','Discordアカウント')+
+  pill(linked?'ゲーム連携済み':'Discord認証済み','green')+'</div>'+
+  '<div class="id-main"><div class="id-name"><b><bdi>'+a.display+'</bdi></b>'+
+  '<span dir="ltr">@'+a.username+'</span></div>'+
+  (a.joined?'<div class="joined"><small>サーバー参加日</small><b>'+a.joined+'</b></div>':'')+'</div>'+
+  (roles?'<div class="badges" aria-label="Discordで取得済みの称号">'+roles+'</div>':'')+
+  '<details class="member-id"><summary>自分のDiscord IDを確認</summary>'+
+  '<div><code>'+a.uid+'</code><button type="button" data-copy="id">コピー</button></div>'+
+  '<small role="status"></small></details></section>';
+}
+function setup(channel,account){
+ const a=verified(account);
  const go=typeof channel==='string'&&/^[1-9][0-9]{16,18}\/[1-9][0-9]{16,18}$/.test(channel)
   ?'<a href="https://discord.com/channels/'+channel+'" class="primary open-channel" target="_blank" rel="noopener noreferrer">マイプロフィールを開く'+icon('right',18)+'</a>'
   :'<p>チャンネルが見当たらない場合は、サーバー内で <b>!link</b> を使ってください。</p>';
- const steps='<section class="card entry initial"><div class="head">'+title('person','初回のゲーム連携')+pill('Discord認証済み','green')+'</div>'+
-  '<p>このDiscordアカウントには、まだゲームの記録が紐づいていません。</p>'+
-  '<ol><li>ARKでサーバーに入り、ログインしたままにします。</li><li>Discordの「マイプロフィール」で<b>「連携確認・登録」</b>を開きます。</li><li>サバイバー名とプレイヤー名を確認し、<b>「自分のキャラクターとして連携」</b>を押します。</li></ol>'+
-  go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p></section>';
- const back='<section class="card entry initial"><div class="head">'+title('refresh','登録が終わったら')+'</div>'+
-  '<p>このタブに戻り、下のボタンを押してください。次回からはDiscordでログインするだけで開けます。</p>'+
-  button('refresh','記録を確認する','refresh')+
-  '<p class="trusted">'+icon('shield',18)+'<span>すでに登録した方はDiscordのアカウントをご確認ください。別のアカウントを使うときはログアウトしてください。</span></p>'+leave()+'</section>';
- render('login',headline()+'<div class="bound gate first-link">'+steps+back+'</div>','Discord認証済み。ゲームとの初回連携が必要です。');
+ const steps='<section class="card entry initial"><div class="head">'+title('compass','ゲームと連携する')+pill('初回のみ')+'</div>'+
+  '<p>プレイ時間やミッションを表示するには、サバイバーの登録が必要です。</p>'+
+  '<ol><li>ARKでサーバーにログインします。</li><li>ゲームに入ったまま、Discordの「マイプロフィール」で<b>「連携確認・登録」</b>を開きます。</li><li>自分のサバイバー名とプレイヤー名を選び、<b>「自分のキャラクターとして連携」</b>を押します。</li></ol>'+
+  go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p>'+
+  '<p>登録後、このタブに戻ると自動で確認します。画面が変わらない場合は下のボタンを押してください。</p>'+
+  button('refresh','記録を確認する','refresh')+'</section>';
+ const main=mast('SURVIVOR LOG','マイページ','<p>Discordでログイン済み<br>ゲーム連携は初回だけです。</p>');
+ const sideline='<div class="side-info">'+identity(a,false)+community(a?.book)+
+  '<div class="change-account"><p>すでに連携した方は、ログインしたDiscordアカウントをご確認ください。</p>'+leave()+'</div></div>';
+ render('login registering',main+'<div class="bound gate first-link">'+steps+sideline+'</div>','Discord認証済み。ゲームとの初回連携が必要です。');
 }
 function problem(type,step=''){
  const info={
@@ -145,7 +171,7 @@ function problem(type,step=''){
  render('login',headline()+'<section class="bound card entry state">'+title('compass',name)+'<p>'+text+'</p>'+
   button('refresh','再確認する','refresh')+leave()+'</section>',name);
 }
-function show(data){
+function show(data,account){
  let d;
  try{d=MePacket.valid(data);}catch{return problem('failed','I20');}
  const bar='<div class="bar"><div class="bound"><span>'+icon('shield',18)+'<time>'+at(d.at)+' 更新</time></span>'+
@@ -162,11 +188,23 @@ function show(data){
  const foot='<div class="bottom"><section class="explain">'+title('note','記録について')+
   '<p>管理Botが連携先の記録を集計しています。今週の集計は月曜の午前0時からです。図鑑は参加者全員の進捗を表示します。</p>'+
   '<p>共有端末では、使い終わったらログアウトしてください。</p>'+leave()+'</section></div>';
- render('profile',bar+summary+'<div class="bound">'+overview(d)+jump+cards+foot+'</div>','本人の冒険記録を表示しました。');
+ render('profile',bar+summary+'<div class="bound">'+overview(d)+jump+cards+identity(verified(account),true)+foot+'</div>','本人の冒険記録を表示しました。');
 }
 page.addEventListener('click',event=>{
+ if(event.target.closest('a.open-channel')){
+  window.dispatchEvent(new Event('profile-register'));return;
+ }
  const b=event.target.closest('button');
  if(!b||b.disabled)return;
+ if(b.dataset.copy==='id'){
+  const details=b.closest('.member-id');
+  const number=details.querySelector('code').textContent;
+  const note=details.querySelector('[role="status"]');
+  if(!details.open||!/^[1-9][0-9]{16,18}$/.test(number))return;
+  const fallback=()=>{note.textContent='番号を長押ししてコピーできます。';};
+  try{navigator.clipboard.writeText(number).then(()=>{note.textContent='IDをコピーしました。';},fallback);}catch{fallback();}
+  return;
+ }
  const id=b.dataset.to;
  if(id){
   const section=document.getElementById(id);if(!section)return;

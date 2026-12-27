@@ -292,3 +292,47 @@ h1,.badges span{overflow-wrap:anywhere;unicode-bidi:isolate}
  .regions li{grid-template-columns:1fr auto}
  .regions .meter{display:none}
 }
+
+/* Signed-in member profile */
+.side-info{display:grid;gap:20px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.identity .head{align-items:center;gap:9px}
+.identity h2{font-size:1.1rem}
+.id-main,.member-id div,.change-account{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.id-main{padding:18px 0;align-items:start}
+.id-name,.joined{display:flex;flex-direction:column;min-width:0}
+.id-name{flex:1 1 145px;overflow-wrap:anywhere}
+.id-name b{line-height:1.35;font-size:1.28rem}
+.id-name span{color:var(--teal);font-size:.95rem;font-weight:650}
+.joined{border-left:1px solid var(--line);padding-left:14px}
+.joined b{font-size:.98rem}
+.identity .badges{margin:0;padding:0 0 18px;border:0}
+.member-id{border-top:1px dashed var(--line);padding-top:5px}
+.member-id summary{color:var(--navy);font-size:.89rem;font-weight:750;cursor:pointer;padding:12px 0 6px;min-height:44px}
+.member-id div{border-radius:6px;background:#f9efd3;padding:6px 12px;gap:6px}
+.member-id code{font-size:.93rem;overflow-wrap:anywhere;user-select:all;color:var(--navy)}
+.member-id button{font-size:.88rem;color:var(--teal)}
+.member-id small:not(:empty){display:block;color:var(--teal);margin-top:7px}
+.profile .identity{margin-top:24px}
+.change-account{padding:0 6px}
+.change-account p{font-size:.9rem;line-height:1.8;color:var(--muted);flex:1 1 170px}
+.change-account button{display:flex;align-items:center;gap:6px;margin:0;width:auto}
+.entry.initial .trusted{margin-bottom:0}
+.entry.initial p:last-of-type{font-size:.9rem}
+@media(max-width:800px){
+ .registering .first-link{display:flex;flex-direction:column;align-items:stretch;gap:17px}
+ .registering .side-info{display:contents}
+ .registering .identity{order:-1}
+ .id-main{padding:12px 0}
+ .registering .banner{min-height:174px}
+ .registering .copy{padding:19px 0}
+ .identity .badges{padding-bottom:12px}
+ .profile .identity{margin-top:18px}
+}
+@media(max-width:380px){
+ .id-name{flex-basis:110px}
+ .joined{padding:0;border:none}
+ .identity .head{gap:4px}
+ .identity h2{font-size:.96rem}
+ .identity .pill{font-size:.68rem}
+ .id-name b{font-size:1.1rem}
+}

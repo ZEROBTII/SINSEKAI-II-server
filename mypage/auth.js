@@ -64,9 +64,17 @@
    return;
   }
   let record=null, generation=0, expiry, hidden=false, pending=false;
+  // Only the explicit Discord registration link arms a single return check.
+  // Both flags live in this page only, never in storage or in a URL.
+  let needsLink=false,awaitReturn=false;
+  function clearRegistration(){
+   needsLink=false;
+   awaitReturn=false;
+  }
   function reset(message='',invalidate=false){
    generation++;
    pending=false;
+   clearRegistration();
    clearTimeout(expiry);
    const prev=record?.session;
    record=null;
@@ -111,6 +119,7 @@
   async function load(callback){
    if(hidden||pending||!canonical()||!checkExpiry())return;
    if(!callback&&!record)return login();
+   clearRegistration();
    const seq=++generation;
    pending=true;
    ui.loading('管理Botの連携を確認しています');
@@ -145,8 +154,9 @@
      return reset(storageError);
     }
    }
-   if(setup)return ui.setup(result.channel);
-   ui.show(result.data);
+   needsLink=setup;
+   if(setup)return ui.setup(result.channel,result.account);
+   ui.show(result.data,result.account);
   }
   function restore(){
    let old;
@@ -161,20 +171,28 @@
   }
   window.addEventListener('profile-login',login);
   window.addEventListener('profile-refresh',()=>load());
+  window.addEventListener('profile-register',()=>{
+   if(needsLink&&record&&!hidden&&!pending&&canonical()&&checkExpiry())awaitReturn=true;
+  });
+  function resume(){
+   if(hidden||document.visibilityState!=='visible'||!checkExpiry())return;
+   // Keep manual refresh available, but never start OAuth from a browser event.
+   if(awaitReturn&&needsLink&&record&&!pending&&canonical())return load();
+  }
+  window.addEventListener('focus',resume);
+  document.addEventListener('visibilitychange',resume);
   window.addEventListener('profile-logout',()=>reset('ログアウトしました。',true));
   window.addEventListener('pagehide',()=>{
    generation++;
    hidden=true;
    pending=false;
+   clearRegistration();
    clearTimeout(expiry);
    record=null;
    ui.login();
   });
   window.addEventListener('pageshow',event=>{
    if(event.persisted&&hidden&&canonical()){hidden=false;restore();}
-  });
-  document.addEventListener('visibilitychange',()=>{
-   if(!hidden&&document.visibilityState==='visible')checkExpiry();
   });
   const callback=returned;
   returned=null;

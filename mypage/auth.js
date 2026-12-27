@@ -119,12 +119,13 @@
     result=await window.requestProfile(callback||{op:'get',session:record.session});
    }catch{result={ok:false,error:'failed'};}
    if(generation!==seq||hidden||!canonical()){
-    if(callback&&result?.ok===true)revoke(result.session);
+    if(callback&&result?.session)revoke(result.session);
     return;
    }
    pending=false;
    if(!checkExpiry())return;
-   if(result?.ok!==true){
+   const setup=result?.ok===false&&result.error==='unlinked'&&result.setup===true;
+   if(result?.ok!==true&&!setup){
     if(result?.error==='expired')return reset(expired);
     const type=['unlinked','link','missing','member','busy'].includes(result?.error)?result.error:'failed';
     if(type!=='busy'&&type!=='failed')reset('',true);
@@ -144,6 +145,7 @@
      return reset(storageError);
     }
    }
+   if(setup)return ui.setup(result.channel);
    ui.show(result.data);
   }
   function restore(){

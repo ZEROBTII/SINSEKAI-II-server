@@ -114,6 +114,20 @@ function loading(message=''){
  render('login',headline()+'<section class="bound card entry state"><div class="wait">'+
   '<span class="loader" aria-hidden="true"></span><h2>'+esc(label)+'</h2></div>'+leave()+'</section>',label);
 }
+function setup(channel){
+ const go=typeof channel==='string'&&/^[1-9][0-9]{16,18}\/[1-9][0-9]{16,18}$/.test(channel)
+  ?'<a href="https://discord.com/channels/'+channel+'" class="primary open-channel" target="_blank" rel="noopener noreferrer">マイプロフィールを開く'+icon('right',18)+'</a>'
+  :'<p>チャンネルが見当たらない場合は、サーバー内で <b>!link</b> を使ってください。</p>';
+ const steps='<section class="card entry initial"><div class="head">'+title('person','初回のゲーム連携')+pill('Discord認証済み','green')+'</div>'+
+  '<p>このDiscordアカウントには、まだゲームの記録が紐づいていません。</p>'+
+  '<ol><li>ARKでサーバーに入り、ログインしたままにします。</li><li>Discordの「マイプロフィール」で<b>「連携確認・登録」</b>を開きます。</li><li>サバイバー名とプレイヤー名を確認し、<b>「自分のキャラクターとして連携」</b>を押します。</li></ol>'+
+  go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p></section>';
+ const back='<section class="card entry initial"><div class="head">'+title('refresh','登録が終わったら')+'</div>'+
+  '<p>このタブに戻り、下のボタンを押してください。次回からはDiscordでログインするだけで開けます。</p>'+
+  button('refresh','記録を確認する','refresh')+
+  '<p class="trusted">'+icon('shield',18)+'<span>すでに登録した方はDiscordのアカウントをご確認ください。別のアカウントを使うときはログアウトしてください。</span></p>'+leave()+'</section>';
+ render('login',headline()+'<div class="bound gate first-link">'+steps+back+'</div>','Discord認証済み。ゲームとの初回連携が必要です。');
+}
 function problem(type,step=''){
  const info={
   unlinked:['ゲーム連携が見つかりません','ゲームにログインしたまま、Discordの「マイプロフィール」で「連携確認・登録」を開くか、サーバー内で <b>!link</b> を使ってください。登録したら、ここで再確認できます。'],
@@ -166,6 +180,6 @@ page.addEventListener('click',event=>{
   window.dispatchEvent(new Event('profile-'+action));
  }
 });
-window.ProfileUI=Object.freeze({login,loading,problem,show});
+window.ProfileUI=Object.freeze({login,loading,problem,show,setup});
 login();
 })();

@@ -21,9 +21,31 @@ const link=(url,text)=>'<a class="more" target="_blank" rel="noopener noreferrer
 const meter=(value,max)=>'<progress class="meter" aria-hidden="true" value="'+value+'" max="'+max+'"></progress>';
 const pill=(s,style='')=>'<span class="pill '+style+'">'+s+'</span>';
 const metric=(label,value)=>'<div><dt>'+label+'</dt><dd>'+value+'</dd></div>';
-function mast(tag,heading,sub,action=''){
- return '<section class="mast"><div class="bound banner"><img src="/join/fieldwork.webp" width="1536" height="1024" alt="" fetchpriority="high"><div class="copy"><div class="eyebrow">'+tag+'</div><h1>'+heading+'</h1>'+sub+action+'</div></div></section>';
+function portrait(src,frame){
+ const palette=['ocean','forest','dusk'].includes(frame)?frame:'classic';
+ // The Bot sends a small static thumbnail, never a Discord ID or an image URL.
+ const match=typeof src==='string'&&src.length<=16384&&/^data:image\/(webp|png);base64,([a-zA-Z0-9+/]+={0,2})$/.exec(src);
+ const valid=match&&match[2].length%4===0&&match[2].length>=24&&
+   (match[1]==='png'?match[2].startsWith('iVBORw0KGgo'):match[2].startsWith('UklGR')&&match[2].slice(11,16)==='XRUJQ');
+ const image=valid?'<img class="portrait-icon" alt="Discordアイコン" width="128" height="128" src="'+src+'">':'';
+ return '<div class="portrait" data-frame="'+palette+'"><div class="portrait-face">'+icon('compass',56)+image+'</div>'+
+  '<svg class="portrait-rim" viewBox="0 0 160 160" aria-hidden="true">'+
+   '<circle cx="80" cy="80" r="66" fill="none" stroke="var(--rim)" stroke-width="9"/>'+
+   '<circle cx="80" cy="80" r="66" fill="none" stroke="var(--trim)" stroke-width="1.5"/>'+
+   '<path d="M80 1 87 14 80 22 73 14Z M1 80 14 73 22 80 14 87Z M159 80 146 73 138 80 146 87Z" fill="var(--trim)" stroke="var(--rim)" stroke-width="2"/>'+
+   '<path d="m80 7 3.5 7L80 18l-3.5-4Z" fill="var(--jewel)"/>'+
+   '<path d="M65 136H95L92 151 80 158 68 151Z" fill="var(--rim)" stroke="var(--trim)" stroke-width="1.5"/>'+
+   '<path d="M74 141h5m2 0h5m-12 9h5m2 0h5m-9.5-9v9m7-9v9" fill="none" stroke="var(--trim)" stroke-width="2"/>'+
+  '</svg></div>';
 }
+function mast(tag,heading,sub,avatar,frame){
+ const member=avatar!==undefined;
+ const art=member?portrait(avatar,frame):'<img src="/join/fieldwork.webp" width="1536" height="1024" alt="" fetchpriority="high">';
+ return '<section class="mast"><div class="bound banner'+(member?' survivor':'')+'"><div class="copy"><div class="eyebrow">'+tag+'</div><h1>'+heading+'</h1>'+sub+'</div>'+art+'</div></section>';
+}
+page.addEventListener('error',e=>{
+ if(e.target?.classList?.contains('portrait-icon'))e.target.remove();
+},true);
 function community(b){
  const head='<section id="book" class="card community"><div class="head">'+title('book','みんなの生物図鑑')+pill('全員で共有','green')+'</div>';
  if(!b)return head+'<p>最新の集計は公式図鑑で確認できます。</p>'+link(mainUrl+'about/biological/','生物図鑑を見る')+'</section>';
@@ -43,7 +65,7 @@ function activity(d){
  }).join('');
  const maps=d.maps.map((v,i)=>'<div class="map"><div><b>'+['Astraeos','Dragontopia'][i]+'</b><strong>'+dur(v)+'</strong></div>'+meter(v,Math.max(week,1))+'</div>').join('');
  return '<section id="week" class="card"><div class="head">'+title('clock','今週のプレイ時間')+pill(short(mon)+' 〜 '+short(d.at))+'</div><div class="bookline"><div class="big">'+dur(week)+'</div><small>単位は分</small></div><div class="chart">'+chart+'</div>'+maps+
- (d.events?'<dl class="events">'+d.events.map((v,i)=>metric(['ログイン','ログアウト','死亡'][i],n(v)+'回')).join('')+'</dl><small>今週のログで本人と照合できた分を集計</small>':'<p class="muted">今週の入退室・死亡記録は確認待ちです。</p>')+'</section>';
+ (d.events?'<dl class="events">'+metric('ログイン',n(d.events[0])+'回')+metric('死亡',n(d.events[2])+'回')+'</dl>':'<p class="muted">今週のログイン・死亡記録は確認待ちです。</p>')+'</section>';
 }
 function towers(t){
  const caps=[20,20,20,20,4],where=['Big Trees','Electric Island','Glacier','Volcano','Elemental Island'];
@@ -59,8 +81,16 @@ function boss(d){
  d.boss.map((b,i)=>'<div class="boss"><div class="head"><h3><span>'+'γβα'[i]+'</span>'+['ガンマ','ベータ','アルファ'][i]+'</h3>'+
  pill(b.cert?'討伐認定済み':b.award?'称号の付与記録あり':'認定未確認',b.cert?'green':'')+'</div>'+
  (b.runs?'<dl>'+metric('討伐',n(b.runs)+'回')+metric('最速',b.best===null?'未取得':Math.floor(b.best/60)+'分'+String(b.best%60).padStart(2,'0')+'秒')+metric('支援',b.support===null?'未取得':n(b.support)+'回')+'</dl>':
- '<small>'+(b.runs===0?'個別の討伐記録 0件':'キャラクターの照合待ち')+'</small>')+'</div>').join('')+
- '<p class="muted">回数・最速・支援は、運営が記録した分です。討伐の認定と個別の記録は別々に集計します。</p></section>';
+ '<small>'+(b.runs===0?'個別の討伐記録 0件':'キャラクターの照合待ち')+'</small>')+'</div>').join('')+'</section>';
+}
+function earned(titles,bossTitles){
+ const held=[...new Set(titles)];
+ const bossSet=new Set(Array.isArray(bossTitles)?bossTitles.slice(0,100):[]);
+ const boss=held.filter(t=>bossSet.has(t)),other=held.filter(t=>!bossSet.has(t));
+ const badge=(items,symbol)=>items.map(t=>'<span>'+icon(symbol,16)+'<bdi>'+esc(t)+'</bdi></span>').join('');
+ const bossGroup=boss.length?'<div class="boss-titles"><h3>ボス討伐称号</h3><div class="badges">'+badge(boss,'sword')+'</div></div>':'';
+ const rest=other.length?'<div class="badges">'+badge(other,'medal')+'</div>':'';
+ return {count:held.length,html:bossGroup+rest};
 }
 function honors(d){
  const goal=(v,unit,stages,names,label)=>{
@@ -70,23 +100,74 @@ function honors(d){
   const target=stages[k];
   return '<div class="goal"><small>'+label+'　'+target+unit+'で</small><div><b>'+names[k]+'</b><strong>あと '+(unit?dur(Math.round((target-v)*60)):(target-v)+'レベル')+'</strong></div>'+meter(v,target)+'</div>';
  };
- return '<section id="roles" class="card"><div class="head">'+title('medal','所持称号')+pill(d.titles.length+'件')+'</div><div class="badges">'+
- (d.titles.map(t=>'<span>'+icon('medal',16)+esc(t)+'</span>').join('')||'<small>対象のDiscordロールは確認できませんでした。</small>')+'</div><h3>次の称号まで</h3>'+
+ const titles=earned(d.titles,d.bossTitles);
+ return '<section id="roles" class="card"><div class="head">'+title('medal','所持称号')+pill(titles.count+'件')+'</div>'+
+ (titles.html||'<div class="badges"><small>対象のDiscordロールは確認できませんでした。</small></div>')+'<h3>次の称号まで</h3>'+
  goal(d.total/60,'時間',hours,hourNames,'累計')+goal(d.level,'',levels,levelNames,'Lv.')+'</section>';
 }
 function overview(d){
- return '<section class="card overview"><dl>'+metric('累計プレイ',dur(d.total))+metric('プレイ日数',n(d.days)+'日')+metric('累計経験値',d.xp===null?'確認待ち':BigInt(d.xp).toLocaleString('ja-JP'))+metric('最終プレイ日',date(d.last))+'</dl>'+
- '<div class="stamp"><span>初回記録　'+date(d.first)+'</span><span>経験値読取　'+at(d.save)+'</span></div></section>';
+ return '<section class="card overview"><dl>'+metric('累計プレイ',dur(d.total))+metric('プレイ日数',n(d.days)+'日')+metric('累計経験値',d.xp===null?'確認待ち':BigInt(d.xp).toLocaleString('ja-JP'))+metric('最終プレイ日',date(d.last))+'</dl></section>';
+}
+const palettes={classic:'標準',ocean:'蒼海',forest:'翠林',dusk:'夕映え'};
+const whole=x=>Number.isSafeInteger(x)&&x>=0&&x<1e9;
+function wallet(d){
+ const s=d.sp;
+ if(!s||!whole(s.balance)||!whole(s.earned)||!whole(s.cap)||s.earned>s.cap||!s.cap||
+  !Number.isFinite(Date.parse(s.starts))||!Array.isArray(s.rows)||s.rows.length!==5||
+  !s.rows.every(x=>x&&typeof x.label==='string'&&whole(x.sp)&&whole(x.goal)&&x.goal&&whole(x.current)&&['分','日'].includes(x.unit)&&typeof x.paid==='boolean')||
+  !Array.isArray(s.owned)||!s.owned.includes('classic')||!s.owned.includes(d.frame)||
+  !Object.keys(palettes).every(k=>whole(s.prices?.[k]))||s.prices.classic!==0)return null;
+ return s;
 }
 function missions(d){
- const {done,rows}=personalGoals(d);
- return '<section class="card" id="missions"><div class="head">'+title('flag','ミッション')+pill(done+' / 3 達成','green')+'</div>'+
- rows.map(({label,goal,current,unit})=>{
- const left=goal-current;
- const value=v=>unit==='分'?dur(v):v+unit;
- return '<div class="goal task"><div><b>'+label+'</b>'+pill(left<=0?'達成':'あと '+value(left),left<=0?'green':'')+'</div>'+meter(current,goal)+'<small>'+value(current)+' / '+value(goal)+'</small></div>';
- }).join('')+
- '<p class="muted">今週のプレイ時間を使った試算です。SPの付与やアイテム交換はありません。</p></section>';
+ const sp=wallet(d);
+ const rows=sp?sp.rows:personalGoals(d).rows;
+ const live=sp&&Date.parse(d.at)>=Date.parse(sp.starts);
+ const done=rows.filter(x=>x.current>=x.goal).length;
+ return '<section class="card" id="missions"><div class="head">'+title('flag','ミッション')+
+  pill(sp&&!live?short(sp.starts)+' 開始':done+' / '+rows.length+' 達成','green')+'</div>'+
+ rows.map(({label,goal,current,unit,sp:bonus,paid})=>{
+  const left=goal-current;
+  const value=v=>unit==='分'?dur(v):v+unit;
+  const state=paid?'獲得済み':left<=0?(sp?'集計中':'達成'):'あと '+value(left);
+  return '<div class="goal task"><div><b>'+esc(label)+'</b>'+(sp?pill('+'+bonus+' SP',paid?'green':''):'')+'</div>'+
+   meter(Math.min(current,goal),goal)+'<div class="task-caption"><small>'+value(current)+' / '+value(goal)+'</small><small>'+state+'</small></div></div>';
+ }).join('')+'</section>';
+}
+let frameOffer=null;
+function studio(d,reading){
+ const s=wallet(d);
+ if(!s)return '<section class="card studio"><div class="head">'+title('medal','SINSEKAI SP')+pill('集計待ち')+'</div></section>';
+ const can=!reading&&typeof s.ticket==='string'&&/^[a-zA-Z0-9_-]{43}$/.test(s.ticket);
+ const future=Date.parse(d.at)<Date.parse(s.starts);
+ const history=(Array.isArray(s.history)?s.history:[]).filter(x=>x&&whole(x.amount)&&typeof x.label==='string'&&typeof x.day==='string').slice(0,5);
+ const purchases=(Array.isArray(s.purchases)?s.purchases:[]).filter(x=>x&&Object.hasOwn(palettes,x.frame)&&whole(-x.amount)&&typeof x.day==='string').slice(0,3);
+ const lines=history.concat(purchases).sort((x,y)=>y.day.localeCompare(x.day)).map(x=>
+  '<li><small>'+esc(x.day.slice(5).replace('-','/'))+'</small><span>'+esc(x.frame?palettes[x.frame]+'の枠':x.label)+'</span><b>'+(x.amount>0?'+':'')+x.amount+' SP</b></li>').join('');
+ const frames=Object.entries(palettes).map(([key,label])=>{
+  const owned=s.owned.includes(key),using=d.frame===key;
+  const cost=owned?0:s.prices[key],left=cost-s.balance;
+  const action=using?'使用中':owned?'着せ替える':left>0?'あと '+left+' SP':'交換する';
+  return '<div class="item'+(using?' wearing':'')+'">'+portrait(d.avatar,key)+'<b>'+label+'</b><small>'+
+   (owned?(key==='classic'?'標準装備':'交換済み'):n(cost)+' SP')+'</small>'+
+   (can?'<button type="button" data-frame-choice="'+key+'"'+(using||left>0?' disabled':'')+'>'+action+'</button>':using?pill('使用中','green'):'')+'</div>';
+ }).join('');
+ return '<section class="card studio" id="studio">'+
+  '<div class="wallet"><div><span>所持ポイント</span><strong>'+n(s.balance)+' <small>SP</small></strong></div>'+
+  '<div><span>今週の獲得</span><b>'+s.earned+' / '+s.cap+' SP</b>'+meter(s.earned,s.cap)+'</div></div>'+
+  (future?'<p class="opening">'+at(s.starts)+' からミッション達成でSPを獲得できます。</p>':'')+
+  '<p id="style-feedback" role="status"></p>'+
+  '<details id="shop"><summary>'+icon('compass',21)+' SPショップ <small>アイコン枠</small></summary>'+
+  '<div class="frames">'+frames+'</div><small>公式サイト専用のSPで交換できます。交換した枠は何度でも着せ替えられます。</small></details>'+
+  (lines?'<details><summary>'+icon('note',19)+' 最近のSP履歴</summary><ul class="transactions">'+lines+'</ul></details>':'')+'</section>';
+}
+function feedback(message){
+ const status=document.getElementById('style-feedback');
+ const box=document.getElementById('shop');
+ if(!status||!box)return;
+ status.textContent=message;
+ box.open=true;
+ document.getElementById('studio').scrollIntoView({block:'start'});
 }
 const headline=()=>mast('SURVIVOR LOG','自分の冒険記録','<p>今週のプレイ時間と<br>監視塔・討伐・称号の記録</p>');
 const button=(action,label,symbol,style='primary')=>
@@ -96,7 +177,7 @@ const notice='<p class="privacy">運営担当の管理者は、連携したキ�
 // Selection keys stay in memory only.
 let rosterKeys=[];
 function render(mode,markup,message){
- rosterKeys=[];
+ rosterKeys=[];frameOffer=null;
  document.body.className=mode;
  page.innerHTML=markup;
  document.getElementById('status').textContent=message;
@@ -104,7 +185,7 @@ function render(mode,markup,message){
 }
 function login(message=''){
  const msg=message?'<p class="notice" role="alert">'+esc(message)+'</p>':'';
- const form='<section class="card entry"><div class="head">'+title('person','マイページを開く')+pill('閲覧専用','green')+'</div>'+msg+
+ const form='<section class="card entry"><div class="head">'+title('person','マイページを開く')+pill('Discord連携','green')+'</div>'+msg+
   '<p>SINSEKAI IIに参加しているDiscordアカウントでログインしてください。</p>'+
   button('login','Discordでログイン','right','primary discord')+
   '<p class="trusted">'+icon('shield',18)+'<span>管理Botと連携済みなら、そのまま自分の記録が開きます。再連携は不要です。</span></p>'+notice+'</section>';
@@ -127,17 +208,17 @@ function verified(a){
  const b=a.book,num=n=>Number.isSafeInteger(n)&&n>=0;
  const book=b&&num(b.total)&&b.total>0&&b.total<=5000&&num(b.count)&&b.count<=b.total&&num(b.heads)&&
    (b.at===null||typeof b.at==='string'&&Number.isFinite(Date.parse(b.at)))?b:null;
- return {uid:a.uid,username:esc(a.username),display:esc(display),joined,titles,book};
+ return {uid:a.uid,username:esc(a.username),display:esc(display),joined,titles,book,bossTitles:a.bossTitles,avatar:a.avatar,frame:a.frame};
 }
 function identity(a,linked){
  if(!a)return '';
- const roles=a.titles.map(t=>'<span>'+icon('medal',16)+esc(t)+'</span>').join('');
+ const roles=linked?'':earned(a.titles,a.bossTitles).html;
  return '<section class="card identity"><div class="head">'+title('person','Discordアカウント')+
   pill(linked?'ゲーム連携済み':'Discord認証済み','green')+'</div>'+
   '<div class="id-main"><div class="id-name"><b><bdi>'+a.display+'</bdi></b>'+
   '<span dir="ltr">@'+a.username+'</span></div>'+
   (a.joined?'<div class="joined"><small>サーバー参加日</small><b>'+a.joined+'</b></div>':'')+'</div>'+
-  (roles?'<div class="badges" aria-label="Discordで取得済みの称号">'+roles+'</div>':'')+
+  roles+
   '<details class="member-id"><summary>自分のDiscord IDを確認</summary>'+
   '<div><code>'+a.uid+'</code><button type="button" data-copy="id">コピー</button></div>'+
   '<small role="status"></small></details></section>';
@@ -156,7 +237,7 @@ function setup(channel,account,admin=false){
   go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p>'+notice+
   '<p>登録後、このタブに戻ると自動で確認します。画面が変わらない場合は下のボタンを押してください。</p>'+
   button('refresh','記録を確認する','refresh')+'</section>';
- const main=mast('SURVIVOR LOG','マイページ','<p>Discordでログイン済み<br>ゲーム連携は初回だけです。</p>');
+ const main=mast('SURVIVOR LOG','マイページ','<p>Discordでログイン済み<br>ゲーム連携は初回だけです。</p>',a?.avatar??null,a?.frame);
  const sideline='<div class="side-info">'+identity(a,false)+community(a?.book)+
   '<div class="change-account"><p>すでに連携した方は、ログインしたDiscordアカウントをご確認ください。</p>'+leave()+'</div></div>';
  render('login registering',adminEntry(admin,true)+main+'<div class="bound gate first-link">'+steps+sideline+'</div>',
@@ -236,11 +317,10 @@ function record(data,account,admin,reading){
  let d;
  try{d=MePacket.valid(data);}catch{return reading?adminProblem('failed'):problem('failed','I20');}
  const name=d.name||(reading?'参加者の記録':'自分の冒険記録');
- const bar=reading?adminBar(name):'<div class="bar"><div class="bound"><span>'+icon('shield',18)+'<time>'+at(d.at)+' 更新</time></span>'+
+ const bar=reading?adminBar(name):'<div class="bar"><div class="bound"><span>'+icon('shield',18)+'自分の記録</span>'+
   '<div class="tools">'+button('refresh','更新','refresh','refresh')+leave()+'</div></div></div>';
  const summary=mast('SURVIVOR LOG','<bdi>'+esc(name)+'</bdi>',
-   '<p class="level">'+(d.level?'Lv. '+d.level:'Lv. 確認待ち')+'</p><p class="oneline">今週のプレイ<br><strong>'+dur(sum(d.week))+'</strong></p>'+
-   (reading?'<time>'+at(d.at)+' 更新</time>':''));
+   '<p class="level">'+(d.level?'Lv. '+d.level:'Lv. 確認待ち')+'</p><p class="oneline">今週のプレイ<br><strong>'+dur(sum(d.week))+'</strong></p>',d.avatar??null,d.frame);
  const sections=[
   ['week','clock','今週'],['missions','flag','目標'],['tower','tower','監視塔'],
   ['boss','sword','討伐'],['roles','medal','称号'],['book','book','図鑑']
@@ -248,11 +328,10 @@ function record(data,account,admin,reading){
  const jump='<nav class="jump" aria-label="記録の項目">'+sections.map(([key,symbol,label])=>
   '<button type="button" data-to="'+key+'">'+icon(symbol,19)+label+'</button>').join('')+'</nav>';
  const cards='<div class="cards">'+activity(d)+missions(d)+towers(d.tower)+boss(d)+honors(d)+community(d.book)+'</div>';
- const foot='<div class="bottom"><section class="explain">'+title('note','記録について')+
-  '<p>管理Botが連携先の記録を集計しています。今週の集計は月曜の午前0時からです。図鑑は参加者全員の進捗を表示します。</p>'+
-  (reading?'':notice)+'<p>共有端末では、使い終わったらログアウトしてください。</p>'+leave()+'</section></div>';
- render(reading?'profile admin':'profile',bar+adminEntry(admin)+summary+'<div class="bound">'+overview(d)+jump+cards+
+ const foot='<div class="bottom"><div class="explain">'+(reading?'':notice)+leave()+'</div></div>';
+ render(reading?'profile admin':'profile',bar+adminEntry(admin)+summary+'<div class="bound">'+overview(d)+studio(d,reading)+jump+cards+
   (reading?'':identity(verified(account),true))+foot+'</div>',reading?'管理者として参加者の記録を表示しました。':'本人の冒険記録を表示しました。');
+ if(!reading&&wallet(d)&&typeof d.sp.ticket==='string')frameOffer=d.sp;
 }
 page.addEventListener('click',event=>{
  if(event.target.closest('a.open-channel')){
@@ -260,6 +339,17 @@ page.addEventListener('click',event=>{
  }
  const b=event.target.closest('button');
  if(!b||b.disabled)return;
+ if(b.dataset.frameChoice){
+  const key=b.dataset.frameChoice,s=frameOffer;
+  if(!s||!Object.hasOwn(palettes,key))return;
+  const charge=s.owned.includes(key)?0:s.prices[key];
+  if(charge>s.balance)return;
+  const label=palettes[key];
+  if(charge&&!window.confirm('「'+label+'」を '+charge+' SP で交換して使用しますか？\n残高 '+s.balance+' SP → '+(s.balance-charge)+' SP'))return;
+  frameOffer=null;
+  window.dispatchEvent(new CustomEvent('profile-frame',{detail:{frame:key,charge,ticket:s.ticket}}));
+  return;
+ }
  if(b.dataset.copy==='id'){
   const details=b.closest('.member-id');
   const number=details.querySelector('code').textContent;
@@ -288,6 +378,6 @@ page.addEventListener('click',event=>{
   window.dispatchEvent(new Event('profile-'+action));
  }
 });
-window.ProfileUI=Object.freeze({login,loading,problem,show,setup,roster,inspect,adminProblem});
+window.ProfileUI=Object.freeze({login,loading,problem,show,setup,roster,inspect,adminProblem,feedback});
 login();
 })();

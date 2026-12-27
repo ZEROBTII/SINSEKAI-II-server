@@ -203,6 +203,27 @@
    page=r.page;
    ui.roster(r.rows,page,r.pages,r.total);
   }
+  async function changeFrame(event){
+   const v=event.detail;
+   if(hidden||pending||view!=='self'||needsLink||!record||!canonical()||!checkExpiry()||
+     !token(v?.ticket)||!Number.isSafeInteger(v.charge)||!['classic','ocean','forest','dusk'].includes(v.frame))return;
+   const seq=++generation;
+   pending=true;
+   ui.loading('アイコン枠を確認しています');
+   let r;
+   try{r=await window.requestProfile({op:'frame',session:record.session,frame:v.frame,ticket:v.ticket,charge:v.charge});}catch{}
+   if(generation!==seq||hidden||!canonical())return;
+   pending=false;
+   if(!checkExpiry())return;
+   if(r?.error==='expired')return reset(expired);
+   const ok=r?.ok===true&&r.view==='frame'&&r.frame===v.frame&&r.paid===v.charge;
+   const message=ok?(r.paid?r.paid+' SPで交換し、アイコン枠を変更しました。':'アイコン枠を変更しました。'):
+     r?.error==='funds'?'SPが足りません。':r?.error==='changed'?'所持状況が変わりました。もう一度選んでください。':
+      '結果を確認できませんでした。交換済みの枠とSP履歴を確認してください。';
+   await load();
+   if(generation===seq+1&&record&&view==='self'&&!needsLink&&!hidden)ui.feedback(message);
+  }
+  window.addEventListener('profile-frame',changeFrame);
   function restore(){
    let old;
    try{

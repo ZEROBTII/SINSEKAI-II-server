@@ -140,11 +140,19 @@ const whole=x=>Number.isSafeInteger(x)&&x>=0&&x<1e9;
 function wallet(d){
  const s=d.sp;
  if(!s||!whole(s.balance)||!whole(s.earned)||!whole(s.cap)||s.earned>s.cap||!s.cap||
-  !Number.isFinite(Date.parse(s.starts))||!Array.isArray(s.rows)||![5,7].includes(s.rows.length)||
-  !s.rows.every(x=>x&&typeof x.label==='string'&&whole(x.sp)&&whole(x.goal)&&x.goal&&whole(x.current)&&['分','日','基'].includes(x.unit)&&typeof x.paid==='boolean')||
+  !Number.isFinite(Date.parse(s.starts))||!Array.isArray(s.rows)||![5,6,7].includes(s.rows.length)||
+  !s.rows.every(x=>x&&typeof x.label==='string'&&whole(x.sp)&&whole(x.goal)&&x.goal&&whole(x.current)&&(x.id==='towers'?x.unit==='基':['分','日'].includes(x.unit))&&typeof x.paid==='boolean')||
   !Array.isArray(s.owned)||!s.owned.includes('classic')||!s.owned.includes(d.frame)||
   !Object.keys(palettes).filter(k=>!unlocks[k]).every(k=>whole(s.prices?.[k]))||s.prices.classic!==0)return null;
- return s;
+ // A profile requested during rollout can still have the retired seventh row.
+ const retired=s.rows.find(x=>x.id==='towers');
+ if(retired){
+  const rows=s.rows.filter(x=>x.id!=='towers');
+  if(rows.length!==6||s.rows.length!==7||s.cap!==500||retired.sp!==40)return null;
+  const earned=s.earned-(retired.paid?retired.sp:0),cap=s.cap-retired.sp;
+  return whole(earned)&&earned<=cap?{...s,rows,earned,cap}:null;
+ }
+ return s.rows.length===7?null:s;
 }
 function missions(d){
  const sp=wallet(d),rows=sp?sp.rows:personalGoals(d).rows;
@@ -153,12 +161,11 @@ function missions(d){
  const cell=({id,label,goal,current,unit,sp:bonus,paid})=>{
   const left=goal-current;
   const value=v=>unit==='分'?dur(v):v+unit;
-  const waiting=id==='towers'&&!q?.towerReady;
-  const state=paid?'獲得済み':waiting?'セーブ照合待ち':left<=0?(sp?'集計中':'達成'):'あと '+value(left);
+  const state=paid?'獲得済み':left<=0?(sp?'集計中':'達成'):'あと '+value(left);
   const sides=id==='both'&&Array.isArray(q?.worlds)&&q.worlds.length===2&&q.worlds.every(whole);
-  const desc=sides?'Astraeos '+dur(q.worlds[0])+' ・ Dragontopia '+dur(q.worlds[1]):waiting?'':value(current)+' / '+value(goal);
+  const desc=sides?'Astraeos '+dur(q.worlds[0])+' ・ Dragontopia '+dur(q.worlds[1]):value(current)+' / '+value(goal);
   return '<div class="goal task"><div><b>'+esc(label)+'</b>'+(sp?pill('+'+bonus+' SP',paid?'green':''):'')+'</div>'+
-   (waiting?'':meter(Math.min(current,goal),goal))+'<div class="task-caption"><small>'+desc+'</small><small>'+state+'</small></div></div>';
+   meter(Math.min(current,goal),goal)+'<div class="task-caption"><small>'+desc+'</small><small>'+state+'</small></div></div>';
  };
  const group=(symbol,name,part,extra='',open=false)=>{
   const count=part.filter(x=>x.paid||x.current>=x.goal).length+(extra&&q?.assist?1:0);

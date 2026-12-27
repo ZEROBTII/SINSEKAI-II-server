@@ -336,3 +336,78 @@ h1,.badges span{overflow-wrap:anywhere;unicode-bidi:isolate}
  .identity .pill{font-size:.68rem}
  .id-name b{font-size:1.1rem}
 }
+
+/* Signed-in operator. Keep the viewed player and read-only status in sight. */
+.entry .privacy,.privacy{font-size:.84rem;color:var(--muted);margin:8px 0 0;line-height:1.65}
+.admin-entry p{display:none}
+.admin-entry{background:#d9eee7;border-bottom:1px solid #8eafa6;padding:10px 0 12px}
+.admin-entry button{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:7px;min-height:48px;padding:7px;background:var(--navy);color:white;box-shadow:0 3px #041e3b}
+.admin-entry button span{background:var(--gold);color:var(--navy);font-size:.8rem;border-radius:4px;padding:4px 8px}
+.admin-entry button svg{color:var(--gold)}
+.admin-bar{background:var(--navy);color:var(--white);border-color:var(--line)}
+.admin-bar svg{color:var(--gold)}
+.admin-bar .refresh{border-color:#527097;color:inherit}
+.admin-bar button:focus-visible{outline-color:var(--gold)}
+.admin-nav{background:var(--sand);color:var(--navy);border-block-start:1px solid var(--gold)}
+.admin-nav button{padding:0 5px}
+.admin-nav svg{color:var(--red)}
+.admin-nav button:focus-visible{outline-color:var(--red)}
+.admin-nav bdi{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-weight:850;margin-right:auto}
+.admin-nav .back-home:not(:first-child){border-left:1px solid var(--line);padding-left:14px}
+.back-list svg{transform:rotate(180deg)}
+.admin .card,.admin button,.admin input{scroll-margin-top:108px}
+.admin .copy time{font-size:.84rem;color:var(--navy);font-weight:700}
+.admin .state h1{font-size:1.32rem}
+.directory .banner{min-height:210px}
+.directory .copy{padding:24px 0 44px}
+.directory h1{font-size:clamp(1.36rem,5vw,2.4rem)}
+.roster{margin-top:-24px;position:relative;border:2px solid var(--navy)}
+.roster-search{display:block;margin-top:18px;color:var(--navy);font-size:.9rem;font-weight:700}
+.roster-search input{display:block;margin-top:6px;font:inherit;font-size:1rem;font-weight:500;background:#fff;color:var(--body);border:1px solid #948568;border-radius:7px;padding:10px 13px;min-height:48px;width:100%}
+.roster-search input::placeholder{color:var(--muted)}
+#roster-found:not(:empty){margin-top:14px;font-size:.91rem;color:var(--teal);font-weight:700}
+#roster-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+#roster-list button{width:100%;height:100%;display:flex;gap:12px;align-items:center;text-align:left;background:#fff8e4;border:1px solid #c7b992;border-radius:7px;min-height:76px;padding:12px 14px;line-height:1.45}
+#roster-list button:is(:hover,:focus-visible){filter:none;background:#e9f7ef;border-color:var(--teal)}
+#roster-list span{min-width:0;flex:1;overflow-wrap:anywhere}
+#roster-list b,#roster-list small{display:block}
+#roster-list small{font-size:.81rem;margin-top:3px;font-weight:500}
+#roster-list svg{color:var(--teal)}
+#roster-list svg:last-child{color:var(--navy)}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;border-top:1px dashed var(--line);margin-top:18px;padding-top:18px;font-size:.9rem;font-weight:750;color:var(--navy)}
+.pager button{border:1px solid var(--navy);border-radius:6px;min-width:66px}
+.pager button:disabled{opacity:.45;cursor:default}
+@media(min-width:801px){
+ .admin-entry .bound{display:flex;justify-content:space-between;align-items:center;gap:14px}
+ .admin-entry p{display:block;font-size:.91rem;color:var(--navy);font-weight:700}
+ .admin-entry button{width:auto;padding-inline:18px;flex-shrink:0}
+}
+@media(max-width:960px){
+ #roster-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+ .directory .banner{min-height:152px}
+ .directory h1{font-size:6.65vw}
+ .directory .copy{padding:16px 0 35px}
+ .admin-bar .bound{gap:6px}
+ .admin-bar .tools{gap:8px}
+ .admin-bar span{line-height:1.3;font-size:clamp(.73rem,3.3vw,.85rem)}
+ .admin-bar button{font-size:.79rem}
+ .admin-nav .back-home:not(:first-child){padding-left:8px}
+ .roster{margin-top:-14px;padding:17px 13px}
+ .roster-search{font-size:.82rem;margin-top:13px}
+ #roster-list{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:13px}
+ #roster-list button{min-height:68px;padding:9px 12px}
+ .pager{gap:10px}
+}
+@media(max-width:390px){
+ .admin-bar .leave svg,.admin-bar span svg{display:none}
+ .admin-bar .refresh{padding:0 6px}
+ .admin-nav button,.admin-bar .leave{font-size:.75rem;padding-right:0}
+ .admin-entry button{font-size:.92rem;gap:7px}
+}
+@media(max-width:345px){
+ .admin-bar .tools button svg{display:none}
+ .admin-nav button svg{display:none}
+ .admin-bar .refresh{min-width:44px}
+}

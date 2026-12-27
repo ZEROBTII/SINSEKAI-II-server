@@ -92,7 +92,11 @@ const headline=()=>mast('SURVIVOR LOG','自分の冒険記録','<p>今週のプ�
 const button=(action,label,symbol,style='primary')=>
  '<button type="button" class="'+style+'" data-action="'+action+'">'+icon(symbol,19)+label+'</button>';
 const leave=()=>button('logout','ログアウト','logout','leave');
+const notice='<p class="privacy">運営担当の管理者は、連携したキャラクターのプレイ記録を閲覧できます。</p>';
+// Selection keys stay in memory only.
+let rosterKeys=[];
 function render(mode,markup,message){
+ rosterKeys=[];
  document.body.className=mode;
  page.innerHTML=markup;
  document.getElementById('status').textContent=message;
@@ -100,10 +104,10 @@ function render(mode,markup,message){
 }
 function login(message=''){
  const msg=message?'<p class="notice" role="alert">'+esc(message)+'</p>':'';
- const form='<section class="card entry"><div class="head">'+title('person','マイページを開く')+pill('本人専用','green')+'</div>'+msg+
+ const form='<section class="card entry"><div class="head">'+title('person','マイページを開く')+pill('閲覧専用','green')+'</div>'+msg+
   '<p>SINSEKAI IIに参加しているDiscordアカウントでログインしてください。</p>'+
   button('login','Discordでログイン','right','primary discord')+
-  '<p class="trusted">'+icon('shield',18)+'<span>管理Botと連携済みなら、そのまま自分の記録が開きます。再連携は不要です。</span></p></section>';
+  '<p class="trusted">'+icon('shield',18)+'<span>管理Botと連携済みなら、そのまま自分の記録が開きます。再連携は不要です。</span></p>'+notice+'</section>';
  const info='<aside class="glance"><h2>確認できる記録</h2><ul>'+
   [['clock','プレイ時間','曜日別・マップ別の内訳'],['flag','ミッション','今日と今週の達成状況'],['tower','監視塔と討伐','エリア別の解放数と討伐記録'],['medal','称号','次の称号までの条件']].map(([symbol,key,text])=>
   '<li>'+icon(symbol,23)+'<div><b>'+key+'</b><small>'+text+'</small></div></li>').join('')+'</ul></aside>';
@@ -138,7 +142,10 @@ function identity(a,linked){
   '<div><code>'+a.uid+'</code><button type="button" data-copy="id">コピー</button></div>'+
   '<small role="status"></small></details></section>';
 }
-function setup(channel,account){
+const adminEntry=(admin,unlinked=false)=>admin===true?
+ '<div class="admin-entry"><div class="bound"><p>'+(unlinked?'参加者の記録は、ご自身のゲーム連携前でも確認できます。':'連携済みの参加者を選んでプレイ記録を確認できます。')+'</p><button type="button" data-page="1">'+
+ icon('shield',20)+'<span>管理者</span>参加者の記録を見る'+icon('right',19)+'</button></div></div>':'';
+function setup(channel,account,admin=false){
  const a=verified(account);
  const go=typeof channel==='string'&&/^[1-9][0-9]{16,18}\/[1-9][0-9]{16,18}$/.test(channel)
   ?'<a href="https://discord.com/channels/'+channel+'" class="primary open-channel" target="_blank" rel="noopener noreferrer">マイプロフィールを開く'+icon('right',18)+'</a>'
@@ -146,13 +153,14 @@ function setup(channel,account){
  const steps='<section class="card entry initial"><div class="head">'+title('compass','ゲームと連携する')+pill('初回のみ')+'</div>'+
   '<p>プレイ時間やミッションを表示するには、サバイバーの登録が必要です。</p>'+
   '<ol><li>ARKでサーバーにログインします。</li><li>ゲームに入ったまま、Discordの「マイプロフィール」で<b>「連携確認・登録」</b>を開きます。</li><li>自分のサバイバー名とプレイヤー名を選び、<b>「自分のキャラクターとして連携」</b>を押します。</li></ol>'+
-  go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p>'+
+  go+'<p class="trusted">'+icon('shield',18)+'<span>登録すると、Discordアカウントとゲーム内の名前が管理者に通知されます。</span></p>'+notice+
   '<p>登録後、このタブに戻ると自動で確認します。画面が変わらない場合は下のボタンを押してください。</p>'+
   button('refresh','記録を確認する','refresh')+'</section>';
  const main=mast('SURVIVOR LOG','マイページ','<p>Discordでログイン済み<br>ゲーム連携は初回だけです。</p>');
  const sideline='<div class="side-info">'+identity(a,false)+community(a?.book)+
   '<div class="change-account"><p>すでに連携した方は、ログインしたDiscordアカウントをご確認ください。</p>'+leave()+'</div></div>';
- render('login registering',main+'<div class="bound gate first-link">'+steps+sideline+'</div>','Discord認証済み。ゲームとの初回連携が必要です。');
+ render('login registering',adminEntry(admin,true)+main+'<div class="bound gate first-link">'+steps+sideline+'</div>',
+  admin===true?'管理者として参加者の記録を確認できます。':'Discord認証済み。ゲームとの初回連携が必要です。');
 }
 function problem(type,step=''){
  const info={
@@ -171,13 +179,68 @@ function problem(type,step=''){
  render('login',headline()+'<section class="bound card entry state">'+title('compass',name)+'<p>'+text+'</p>'+
   button('refresh','再確認する','refresh')+leave()+'</section>',name);
 }
-function show(data,account){
+function adminBar(name=''){
+ return '<div class="bar admin-bar"><div class="bound"><span>'+icon('shield',19)+'管理者閲覧・読み取り専用</span>'+
+  '<div class="tools">'+button('refresh','更新','refresh','refresh')+leave()+'</div></div>'+
+  '<div class="admin-nav"><div class="bound">'+
+  (name?'<bdi>'+esc(name)+'</bdi>'+button('roster','参加者一覧','right','back-list'):'')+
+  button('home','自分のページ','person','back-home')+'</div></div></div>';
+}
+function adminProblem(type){
+ const reasons={
+  missing:['参加者の記録を開けません','連携状態や記録が変わった可能性があります。一覧から選び直してください。'],
+  busy:['ただいま混み合っています','少し時間をおいてから、もう一度お試しください。'],
+  failed:['記録を読み込めませんでした','接続を確認してから、もう一度お試しください。']
+ };
+ const [heading,detail]=Object.hasOwn(reasons,type)?reasons[type]:reasons.failed;
+ render('admin',adminBar()+'<section class="bound card entry state"><h1>'+esc(heading)+'</h1><p>'+esc(detail)+'</p>'+
+  button('roster','参加者一覧に戻る','right','primary back-list')+'</section>',heading);
+}
+function roster(rows,current,pages,total){
+ const label=s=>typeof s==='string'&&s.length<=120;
+ const validRow=r=>r&&typeof r.key==='string'&&/^[A-Za-z0-9_-]{43}$/.test(r.key)&&label(r.name)&&label(r.player);
+ if(![current,pages,total].every(Number.isSafeInteger)||current<1||current>pages||total<0||
+   !Array.isArray(rows)||rows.length>30||rows.length>total||!rows.every(validRow)||
+   new Set(rows.map(r=>r.key)).size!==rows.length)return adminProblem('failed');
+ const heading=mast('SURVIVOR LOG','参加者の記録','<p>サバイバーを選ぶと<br>冒険記録が開きます。</p>');
+ const caption=(pages===1?'':'このページの')+'サバイバー名・プレイヤー名で検索';
+ const search=rows.length?'<label class="roster-search" for="roster-filter">'+caption+
+  '<input type="search" id="roster-filter" aria-controls="roster-list" autocomplete="off" spellcheck="false" maxlength="120" placeholder="名前を入力"></label>':'';
+ const list=rows.map(({name,player},i)=>'<li><button type="button" data-row="'+i+'">'+icon('person',21)+
+  '<span><b><bdi>'+esc(name||'サバイバー名未取得')+'</bdi></b><small>プレイヤー　<bdi>'+esc(player||'未取得')+
+  '</bdi></small></span>'+icon('right',19)+'</button></li>').join('');
+ const turn=(p,t)=>'<button type="button" data-page="'+p+'"'+(p<1||p>pages?' disabled':'')+'>'+t+'</button>';
+ const pager=pages>1?'<nav aria-label="参加者一覧のページ" class="pager">'+turn(current-1,'前へ')+
+  '<span>'+current+' / '+pages+' ページ</span>'+turn(current+1,'次へ')+'</nav>':'';
+ const panel='<section class="bound card roster"><div class="head">'+title('person','連携済みの参加者')+
+  pill('全'+n(total)+'人','green')+'</div><p class="privacy">5分間操作がないと自分のページに戻ります。</p>'+search+
+  '<p id="roster-found" role="status">'+(rows.length?'':'表示できる参加者はいません。')+'</p>'+
+  '<ul id="roster-list">'+list+'</ul>'+pager+'</section>';
+ render('admin directory',adminBar()+heading+panel,'参加者一覧、全'+n(total)+'人。'+current+'ページ目。');
+ rosterKeys=rows.map(r=>r.key);
+}
+page.addEventListener('input',event=>{
+ if(event.target.id!=='roster-filter')return;
+ const normalize=s=>s.normalize('NFKC').toLowerCase().trim();
+ const query=normalize(event.target.value);
+ let count=0;
+ for(const item of page.querySelectorAll('#roster-list li')){
+  item.hidden=!!query&&![...item.querySelectorAll('bdi')].some(b=>normalize(b.textContent).includes(query));
+  if(!item.hidden)count++;
+ }
+ document.getElementById('roster-found').textContent=!query?'':count?count+'人が一致しました。':'一致する参加者がいません。';
+});
+function show(data,account,admin=false){record(data,account,admin,false);}
+function inspect(data){record(data,null,false,true);}
+function record(data,account,admin,reading){
  let d;
- try{d=MePacket.valid(data);}catch{return problem('failed','I20');}
- const bar='<div class="bar"><div class="bound"><span>'+icon('shield',18)+'<time>'+at(d.at)+' 更新</time></span>'+
+ try{d=MePacket.valid(data);}catch{return reading?adminProblem('failed'):problem('failed','I20');}
+ const name=d.name||(reading?'参加者の記録':'自分の冒険記録');
+ const bar=reading?adminBar(name):'<div class="bar"><div class="bound"><span>'+icon('shield',18)+'<time>'+at(d.at)+' 更新</time></span>'+
   '<div class="tools">'+button('refresh','更新','refresh','refresh')+leave()+'</div></div></div>';
- const summary=mast('SURVIVOR LOG',esc(d.name||'自分の冒険記録'),
-   '<p class="level">'+(d.level?'Lv. '+d.level:'Lv. 確認待ち')+'</p><p class="oneline">今週のプレイ<br><strong>'+dur(sum(d.week))+'</strong></p>');
+ const summary=mast('SURVIVOR LOG','<bdi>'+esc(name)+'</bdi>',
+   '<p class="level">'+(d.level?'Lv. '+d.level:'Lv. 確認待ち')+'</p><p class="oneline">今週のプレイ<br><strong>'+dur(sum(d.week))+'</strong></p>'+
+   (reading?'<time>'+at(d.at)+' 更新</time>':''));
  const sections=[
   ['week','clock','今週'],['missions','flag','目標'],['tower','tower','監視塔'],
   ['boss','sword','討伐'],['roles','medal','称号'],['book','book','図鑑']
@@ -187,8 +250,9 @@ function show(data,account){
  const cards='<div class="cards">'+activity(d)+missions(d)+towers(d.tower)+boss(d)+honors(d)+community(d.book)+'</div>';
  const foot='<div class="bottom"><section class="explain">'+title('note','記録について')+
   '<p>管理Botが連携先の記録を集計しています。今週の集計は月曜の午前0時からです。図鑑は参加者全員の進捗を表示します。</p>'+
-  '<p>共有端末では、使い終わったらログアウトしてください。</p>'+leave()+'</section></div>';
- render('profile',bar+summary+'<div class="bound">'+overview(d)+jump+cards+identity(verified(account),true)+foot+'</div>','本人の冒険記録を表示しました。');
+  (reading?'':notice)+'<p>共有端末では、使い終わったらログアウトしてください。</p>'+leave()+'</section></div>';
+ render(reading?'profile admin':'profile',bar+adminEntry(admin)+summary+'<div class="bound">'+overview(d)+jump+cards+
+  (reading?'':identity(verified(account),true))+foot+'</div>',reading?'管理者として参加者の記録を表示しました。':'本人の冒険記録を表示しました。');
 }
 page.addEventListener('click',event=>{
  if(event.target.closest('a.open-channel')){
@@ -214,10 +278,16 @@ page.addEventListener('click',event=>{
   return;
  }
  const action=b.dataset.action;
- if(['login','refresh','logout'].includes(action)){
+ if(b.dataset.row!==undefined){
+  const key=rosterKeys[Number(b.dataset.row)];
+  if(key)window.dispatchEvent(new CustomEvent('profile-inspect',{detail:key}));
+ }else if(action==='roster'||b.dataset.page!==undefined){
+  const detail=action==='roster'?0:Number(b.dataset.page);
+  if(Number.isSafeInteger(detail)&&detail>=0)window.dispatchEvent(new CustomEvent('profile-roster',{detail}));
+ }else if(['login','refresh','logout','home'].includes(action)){
   window.dispatchEvent(new Event('profile-'+action));
  }
 });
-window.ProfileUI=Object.freeze({login,loading,problem,show,setup});
+window.ProfileUI=Object.freeze({login,loading,problem,show,setup,roster,inspect,adminProblem});
 login();
 })();

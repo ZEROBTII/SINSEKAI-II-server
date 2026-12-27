@@ -67,12 +67,19 @@
   // Only the explicit Discord registration link arms a single return check.
   // Both flags live in this page only, never in storage or in a URL.
   let needsLink=false,awaitReturn=false;
+  // The selected record is local to this page and is never part of the login.
+  let admin=false, page=1, selection=null, view='self', idle;
+  function clearViewer(){
+   clearTimeout(idle);
+   admin=false; page=1; selection=null; view='self';
+  }
   function clearRegistration(){
    needsLink=false;
    awaitReturn=false;
   }
   function reset(message='',invalidate=false){
    generation++;
+   clearViewer();
    pending=false;
    clearRegistration();
    clearTimeout(expiry);
@@ -119,6 +126,7 @@
   async function load(callback){
    if(hidden||pending||!canonical()||!checkExpiry())return;
    if(!callback&&!record)return login();
+   clearViewer();
    clearRegistration();
    const seq=++generation;
    pending=true;
@@ -155,8 +163,45 @@
     }
    }
    needsLink=setup;
-   if(setup)return ui.setup(result.channel,result.account);
-   ui.show(result.data,result.account);
+   admin=result.admin===true;
+   if(setup)return ui.setup(result.channel,result.account,...(admin?[true]:[]));
+   ui.show(result.data,result.account,...(admin?[true]:[]));
+  }
+  function startIdle(){
+   if(view==='self'||hidden||pending)return;
+   clearTimeout(idle);
+   idle=setTimeout(()=>{if(!hidden&&admin&&view!=='self'&&!pending)load();},5*60*1000);
+  }
+  async function review(op,value){
+   if(!admin||hidden||pending||!canonical()||!record||!checkExpiry())return;
+   const message={op,session:record.session};
+   if(op==='roster'){
+    if(!Number.isSafeInteger(value)||value<0||value>100000)return;
+    page=value||page;
+    message.page=page;
+    selection=null;
+   }else if(op==='inspect'&&token(value)){
+    message.key=selection=value;
+   }else return;
+   clearRegistration();
+   clearTimeout(idle);
+   const seq=++generation;
+   pending=true;
+   view=op;
+   ui.loading(op==='roster'?'連携済みの参加者を確認しています':'参加者の記録を確認しています');
+   let r;
+   try{r=await window.requestProfile(message);}catch{r={ok:false,error:'busy'};}
+   if(generation!==seq||hidden||!canonical())return;
+   pending=false;
+   if(!checkExpiry())return;
+   if(r?.error==='expired')return reset(expired);
+   if(r?.error==='forbidden')return reset('管理者権限を確認できませんでした。もう一度ログインしてください。',true);
+   startIdle();
+   if(!r||r.ok!==true||r.view!==op)return ui.adminProblem(['busy','missing'].includes(r?.error)?r.error:'failed');
+   if(op==='inspect')return ui.inspect(r.data);
+   if(!Number.isSafeInteger(r.page)||r.page<1||r.page>page)return ui.adminProblem('failed');
+   page=r.page;
+   ui.roster(r.rows,page,r.pages,r.total);
   }
   function restore(){
    let old;
@@ -170,7 +215,11 @@
    load();
   }
   window.addEventListener('profile-login',login);
-  window.addEventListener('profile-refresh',()=>load());
+  window.addEventListener('profile-refresh',()=>view==='self'?load():review(view,selection||page));
+  window.addEventListener('profile-roster',e=>review('roster',e.detail));
+  window.addEventListener('profile-inspect',e=>review('inspect',e.detail));
+  window.addEventListener('profile-home',()=>{if(admin&&record)return load();});
+  for(const name of ['pointerdown','keydown','scroll'])document.addEventListener(name,startIdle,{passive:true});
   window.addEventListener('profile-register',()=>{
    if(needsLink&&record&&!hidden&&!pending&&canonical()&&checkExpiry())awaitReturn=true;
   });
@@ -184,6 +233,7 @@
   window.addEventListener('profile-logout',()=>reset('ログアウトしました。',true));
   window.addEventListener('pagehide',()=>{
    generation++;
+   clearViewer();
    hidden=true;
    pending=false;
    clearRegistration();

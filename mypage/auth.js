@@ -33,11 +33,12 @@
   if(hash||!flow||!Number.isSafeInteger(flow.started)||age<0||age>=MAX_LOGIN||
     !token(flow.state)||!token(flow.verifier)||params.getAll('state').length!==1||
     flow.state!==params.get('state'))return {error:stateError};
+  if(params.getAll('iss').length!==1||params.get('iss')!=='https://discord.com')return {error:'認証元をDiscordと確認できませんでした。再度ログインしてください。'};
   if(params.has('error')){
    return {error:params.get('error')==='access_denied'?'Discordでのログインをキャンセルしました。':stateError};
   }
   const code=params.get('code');
-  if(params.size!==2||!code||!/^[A-Za-z0-9._~-]{1,512}$/.test(code))return {error:stateError};
+  if(params.getAll('code').length!==1||params.size!==3||!code||!/^[A-Za-z0-9._~-]{1,512}$/.test(code))return {error:stateError};
   return {op:'login',code,verifier:flow.verifier};
  }
 

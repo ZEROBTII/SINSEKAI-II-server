@@ -9,16 +9,14 @@
 <link rel="canonical" href="https://sinsekai-ii-server.jp/join/">
 <meta property="og:url" content="https://sinsekai-ii-server.jp/join/">
 <title>サーバー紹介・参加者募集 ｜ SINSEKAI II</title>
-<meta name="description" content="竜に乗って、今日はどの島へ？ ARK: Survival Ascended 非公式PvE「SINSEKAI II」で新規メンバーを募集中。Astraeosとドラゴントピアを行き来して、空の建築、限界突破設計図、全147種の生物図鑑に挑もう。">
+<meta name="description" content="ARK: Survival Ascended 非公式PvE「SINSEKAI II」で新規メンバーを募集中。Astraeosとドラゴントピアを行き来して、空に家を建てたり、仲間と生物図鑑を埋めたり。カイ、シノ、マメが登場する『新居の内覧会』も読めます。">
 <meta property="og:title" content="SINSEKAI II ｜ 竜に乗って、今日はどの島へ？">
-<meta property="og:description" content="ARK: Survival Ascended 非公式PvE。Astraeosとドラゴントピアで新規メンバーを募集しています。">
+<meta property="og:description" content="浜辺の小屋から、空の上の二軒目へ。Astraeosとドラゴントピアを行き来できるARK非公式PvEサーバー。ソロも仲間同士も歓迎です。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://sinsekai-ii-server.jp/join/poster.webp">
+<meta property="og:image" content="https://sinsekai-ii-server.jp/crew/scenes/welcome.webp">
 <meta property="og:image:type" content="image/webp">
-<meta property="og:image:width" content="1122">
-<meta property="og:image:height" content="1402">
-<meta property="og:image:alt" content="SINSEKAI II 新規メンバー募集。空を飛ぶゼラノクスと島の地図を囲むサバイバーたち。">
+<meta property="og:image:alt" content="カイ、シノ、マメ、ダンが地図を囲む。その上を飛ぶ四翼の竜。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/brand/sinsekai-ii-a4-f27-s22-64.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/sinsekai-ii-a4-f27-s22.svg">
@@ -68,10 +66,12 @@ h1 span{color:var(--red)}
 .under{font-weight:bold;letter-spacing:.03em;border-bottom:2px solid;padding-bottom:3px;font-size:15px;display:inline-block}
 .under:hover{color:var(--red);text-decoration:none}
 figure{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;padding:9px;border:3px solid var(--ink);background:#ffeac1;box-shadow:8px 8px var(--ink);transform:rotate(1.6deg);margin-right:7px}
-.crop{aspect-ratio:1.35;overflow:hidden;position:relative;border:1px solid}
-.crop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
-figcaption{display:flex;justify-content:space-between;align-items:center;padding:8px 2px 0;line-height:1.3;letter-spacing:.16em;font-size:12px}
-figcaption span{color:var(--red);font-size:18px;line-height:1}
+.welcome{width:100%;height:auto;aspect-ratio:3/2;display:block;border:1px solid var(--ink)}
+figcaption{display:flex;justify-content:space-between;align-items:center;padding:7px 3px 0;line-height:1.45;letter-spacing:0;font-size:clamp(14px,1.25vw,17px);gap:6px;flex-wrap:wrap}
+.host{display:flex;align-items:center;gap:7px}
+.host img,.residents img{border:1.5px solid currentColor;background:#fff9ea;border-radius:50%;display:block}
+.host b{color:var(--red)}
+.dropby{display:inline-flex;align-items:center;min-height:42px;color:var(--ink);font-size:14px;text-decoration:underline;text-underline-offset:4px;margin-left:auto}
 .platform{background:var(--sea);border-block:2px solid var(--ink);padding:13px 0}
 .platform .wrap{justify-content:center;gap:clamp(21px,3.6vw,50px);letter-spacing:.03em;font-size:16px}
 .platform span{font-size:14px;padding-inline:12px;border:1.5px solid;font-weight:700}
@@ -178,10 +178,8 @@ h1{font-size:clamp(36px,10.1vw,58px);line-height:1.18;margin:10px 0 20px;letter-
 h1 br{display:none}
 h1 span{display:block}
 figure{padding:5px;transform:rotate(1deg);box-shadow:4px 4px var(--ink);margin:0 4px 22px 1px;border-width:2px}
-.crop{aspect-ratio:1.40}
-.crop img{object-position:50% 38%}
-figcaption{font-size:10px;padding-top:5px}
-figcaption span{font-size:14px}
+figcaption{font-size:clamp(13px,3.8vw,16px);padding:4px 2px 0;gap:0 4px}
+.host{gap:4px}.host img{width:34px;height:34px}.dropby{font-size:13px}
 .intro p{max-width:none;line-height:1.8}
 .platform .wrap{gap:clamp(7px,2.9vw,22px);letter-spacing:0;font-size:clamp(11px,3.2vw,15px);width:95%}
 .platform span{font-size:inherit;padding:0 5px}
@@ -234,7 +232,33 @@ dl.loot{display:grid;grid-template-columns:repeat(3,1fr) 1.8fr}.loot dd{font-siz
 .shop-keys kbd{display:inline-block;background:#fff;border:1px solid #8ba0af;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:bold 13px/1.45 system-ui,sans-serif}
 @media(max-width:360px){.topbar{gap:8px}.brand{font-size:18px}.brand .server-crest{width:42px}}
 </style>
-<style>header .profile-entry{color:var(--gold);white-space:nowrap}header .wide{gap:clamp(12px,1.35vw,20px)}.menu .profile-entry{color:inherit;font-weight:800}</style>
+<style>
+header .profile-entry{color:var(--gold);white-space:nowrap}
+header .wide{gap:clamp(12px,1.3vw,17px);white-space:nowrap}
+.menu .profile-entry{color:inherit;font-weight:800}
+@media(min-width:1081px) and (max-width:1210px){header .wide{font-size:13px;gap:10px}.topbar{gap:12px}}
+#island-life{background:#ffedc7;border-top:1px solid var(--line)}
+.inside{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px clamp(24px,4vw,50px);align-items:center;padding-block:clamp(32px,4vw,54px)}
+.inside .scene{grid-column:1;grid-row:1/3}
+.scene img{display:block;width:100%;height:auto;border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
+.scene-text{align-self:end}
+.scene-text h2{font-size:clamp(27px,3vw,36px);margin:0 0 12px}
+.scene-text p:not(.index){line-height:1.8}
+.residents{align-self:start}
+.residents ul{display:flex;padding:0;gap:clamp(16px,2.5vw,32px);margin-top:6px}
+.residents li a{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:bold;font-size:14px}
+.residents img{height:auto;width:clamp(56px,6vw,72px)}
+.residents .guideLink{margin-top:7px;font-size:15px}
+.residents .note{margin-top:9px;line-height:1.65}
+@media(max-width:760px){
+  .inside{grid-template-columns:minmax(0,1fr);gap:16px}
+  .inside .scene{grid-row:auto;margin-right:4px}
+  .residents{text-align:center}
+  .residents ul{justify-content:center;gap:clamp(21px,8vw,40px)}
+  .residents img{width:clamp(56px,16vw,74px)}
+}
+@media(max-width:365px){.dropby{font-size:12px}.host img{width:29px;height:29px}.host{gap:2px}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -257,10 +281,10 @@ dl.loot{display:grid;grid-template-columns:repeat(3,1fr) 1.8fr}.loot dd{font-siz
 <header>
   <div class="wrap topbar">
     <a href="/" class="brand"><img class="server-crest" src="/brand/sinsekai-ii-a4-f27-s22.svg" alt="" width="64" height="64">SINSEKAI II</a>
-    <nav class="wide" aria-label="メインメニュー"><a class="profile-entry" href="https://sinsekai-ii-server.jp/mypage/">マイページ</a><a class="path" href="/">参加者ガイド</a><a href="#maps">マップ・設定</a><a href="#rewards">報酬</a><a href="#guide">生物図鑑</a><a href="#mods">MOD</a><a href="#rules">ルール・FAQ</a></nav>
+    <nav class="wide" aria-label="メインメニュー"><a class="profile-entry" href="https://sinsekai-ii-server.jp/mypage/">マイページ</a><a class="path" href="/">参加者ガイド</a><a href="/crew/">島の仲間たち</a><a href="#maps">マップ・設定</a><a href="#rewards">報酬</a><a href="#guide">生物図鑑</a><a href="#mods">MOD</a><a href="#rules">ルール・FAQ</a></nav>
     <a class="btn topbtn" href="./join.html">参加申請 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     <details class="menu"><summary>メニュー<span></span></summary>
-      <nav aria-label="メニュー"><a class="profile-entry" href="https://sinsekai-ii-server.jp/mypage/">マイページ</a><a class="path" href="/">参加者ガイド　→</a><a href="#maps">マップ・設定</a><a href="#rewards">独自報酬</a><a href="#guide">生物図鑑・称号</a><a href="#mods">導入MOD</a><a href="#rules">ルール・FAQ</a><a href="#join">参加の流れ</a></nav>
+      <nav aria-label="メニュー"><a class="profile-entry" href="https://sinsekai-ii-server.jp/mypage/">マイページ</a><a class="path" href="/">参加者ガイド　→</a><a href="/crew/">島の仲間たち　→</a><a href="#maps">マップ・設定</a><a href="#island-life">島の日常「新居の内覧会」</a><a href="#rewards">独自報酬</a><a href="#guide">生物図鑑・称号</a><a href="#mods">導入MOD</a><a href="#rules">ルール・FAQ</a><a href="#join">参加の流れ</a></nav>
     </details>
   </div>
 </header>
@@ -273,12 +297,12 @@ dl.loot{display:grid;grid-template-columns:repeat(3,1fr) 1.8fr}.loot dd{font-siz
       <h1><span>竜に乗って、</span><br>今日はどの島へ？</h1>
     </div>
     <figure>
-      <div class="crop"><img src="./poster.webp" width="1122" height="1402" fetchpriority="high" alt="ドラゴントピアの島々を飛ぶ四翼のゼラノクス。その下で地図を囲むサバイバーたちとドードー。"></div>
-      <figcaption>DRAGONTOPIA<span>✦</span>SINSEKAI II</figcaption>
+      <img class="welcome" src="/crew/scenes/welcome.webp" width="1536" height="1024" fetchpriority="high" alt="地図を囲むカイ、シノ、青いドードーのマメと救助隊長ダン。頭上には四翼の竜。">
+      <figcaption><a class="host" href="/crew/#kai"><img src="/crew/faces/kai.webp" width="42" height="42" alt=""><span><b>カイ</b>「うち、寄ってく？」</span></a><a class="dropby" href="#island-life">新居をのぞく ↓</a></figcaption>
     </figure>
     <div class="intro">
-      <p>空に拠点を建てる？<br>それとも、限界突破設計図を狙ってボスに挑む？</p>
-      <p>非公式PvEサーバー「SINSEKAI II」へようこそ。<br>ひとりでも、お友達と一緒でも大歓迎です。</p>
+      <p>アストレオスの浜辺に小屋を建てて、<br>ドラゴントピアの空に、二軒目を。</p>
+      <p>非公式PvEサーバー「SINSEKAI II」へようこそ。<br>ひとりで相棒を育てる日も、仲間とボスに挑む夜も、自分のペースで遊べます。</p>
       <div class="actions"><a class="btn" href="./join.html">参加申請はこちら <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="#maps" class="under">サーバーを知る ↓</a></div>
     </div>
   </div>
@@ -297,6 +321,28 @@ dl.loot{display:grid;grid-template-columns:repeat(3,1fr) 1.8fr}.loot dd{font-siz
     <dl><div><dt>定員</dt><dd><b>32</b>人</dd></div><div><dt>テイム</dt><dd><b>5</b>倍</dd></div><div><dt>生物の成長</dt><dd><b>15</b>倍</dd></div></dl>
   </div>
   <div style="display:flex;flex-wrap:wrap;gap:0 30px"><a class="guideLink" href="/#settings">両マップの設定を比べる</a><a class="guideLink" href="/#breeding">生物別の孵化・成長時間を見る</a></div>
+</section>
+<section id="island-life" aria-labelledby="home-title">
+  <div class="wrap block inside">
+    <div class="scene-text">
+      <p class="index">島の日常　<span>ARKあるある</span></p>
+      <h2 id="home-title">新居の内覧会</h2>
+      <p>浜辺の開拓者カイが、初めて家を建てた。<br>笛吹きのシノも内覧に来た。</p>
+      <p>いちばん先に引っ越したのは、マメ。</p>
+    </div>
+    <a class="scene" href="/crew/scenes/home.webp" aria-label="新居の内覧会の絵を大きく開く" aria-describedby="home-scene">
+      <img id="home-scene" src="/crew/scenes/home.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="雨の中で寝袋に入ったカイ「床は石張り！窓から海も見えるぞ！」シノ「で、私たちの寝るとこは？」奥の家のクッションには青いドードーのマメ。">
+    </a>
+    <div class="residents">
+      <ul aria-label="登場する仲間の紹介">
+        <li><a href="/crew/#kai"><img src="/crew/faces/kai.webp" alt="" width="72" height="72" loading="lazy">カイ</a></li>
+        <li><a href="/crew/#shino"><img src="/crew/faces/shino.webp" alt="" width="72" height="72" loading="lazy">シノ</a></li>
+        <li><a href="/crew/#mame"><img src="/crew/faces/mame.webp" alt="" width="72" height="72" loading="lazy">マメ</a></li>
+      </ul>
+      <a class="guideLink" href="/crew/">島の仲間たちに会う</a>
+      <p class="note">好きな仲間をマイページの案内役に選べます。</p>
+    </div>
+  </div>
 </section>
 <section id="rewards" class="navy">
 <div class="wrap block">
@@ -385,7 +431,7 @@ dl.loot{display:grid;grid-template-columns:repeat(3,1fr) 1.8fr}.loot dd{font-siz
 </ul></div>
   <div id="faq">
     <details><summary>Discordでどうやって参加申請しますか？</summary><p>「参加申請はこちら」からDiscordを開き、質問に回答して送信してください。運営が内容を確認します。</p></details>
-    <details><summary>キャラクターの連携はどこから？</summary><p>ゲームにログインしたまま、Discordの <strong>#マイプロフィール → 連携確認・登録</strong> を開きます。自分のサバイバー名とプレイヤー名の組を選び、「自分のキャラクターとして連携」を押してください。</p></details>
+    <details><summary>ゲーム内のサバイバーの連携はどこから？</summary><p>ゲームにログインしたまま、Discordの <strong>#マイプロフィール → 連携確認・登録</strong> を開きます。自分のサバイバー名とプレイヤー名の組を選び、「自分のキャラクターとして連携」を押してください。</p></details>
     <details><summary>ARKが初めてでも参加できますか？</summary><p>もちろんです！ 初めての方も復帰勢も歓迎しています。分からないことはDiscordで気軽に聞いてください。</p></details>
     <details><summary>トライブに入る必要はありますか？</summary><p>ソロでの建築も、仲間探しも、お友達同士やトライブごとの参加も歓迎です。生物図鑑はソロでも進められます。</p></details>
     <details><summary>マップ間で生物も転送できますか？</summary><p>サバイバーは両マップを行き来できます。生物やアイテムの転送条件は変わるため、転送前にDiscordの最新のお知らせをご確認ください。</p></details>

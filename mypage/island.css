@@ -1,0 +1,41 @@
+/* The journal stays usable when the optional guide cannot load. */
+.isle-guide {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 14px;
+  margin: 15px 0 0;
+  border: 1px solid #d4bf91;
+  border-radius: 9px;
+  background: #fff8e5;
+  min-width: 0;
+  line-height: 1.5;
+}
+.entry .isle-guide { margin-top: 21px }
+.isle-guide img {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1.5px solid #c3a46a;
+  background: var(--paper);
+  object-fit: cover;
+}
+.isle-guide-copy { flex: 1; min-width: 0 }
+.isle-guide-caption { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; column-gap:10px }
+.isle-guide-caption b { color:var(--red); font-size:.92rem; letter-spacing:.055em }
+.isle-guide-caption a { color:var(--teal); font-size:.81rem; font-weight:750; padding:3px 0; text-decoration:underline; text-underline-offset:3px }
+.isle-guide-line { font-size:.95rem; color:var(--navy); overflow-wrap:anywhere; line-break:strict; text-wrap:pretty }
+.isle-guide-line em { font-style:normal; color:#526273; font-size:.86rem }
+@media (max-width:570px) {
+  .isle-guide { padding:9px 10px; gap:10px; margin-top:12px }
+  .isle-guide img { width:48px; height:48px }
+  .isle-guide-line { font-size:.9rem }
+}
+@media (max-width:370px) {
+  .isle-guide { align-items:flex-start; gap:8px; padding:8px }
+  .isle-guide img { margin-top:5px; width:39px; height:39px }
+  .isle-guide-caption { column-gap:6px }
+}
+
+.head > .isle-guide { flex:0 0 100%; margin-top:8px }

@@ -68,7 +68,7 @@ function catalogue45(a){
 }
 function mast(tag,heading,sub,avatar,frame){
  const member=avatar!==undefined;
- const art=member?portrait(avatar,frame):'<img src="/join/fieldwork.webp" width="1536" height="1024" alt="" fetchpriority="high">';
+ const art=member?portrait(avatar,frame):'<img src="/crew/scenes/guide.webp" width="1536" height="1024" alt="" fetchpriority="high">';
  return '<section class="mast"><div class="bound banner'+(member?' survivor':'')+'"><div class="copy"><div class="eyebrow">'+tag+'</div><h1>'+heading+'</h1>'+sub+'</div>'+art+'</div></section>';
 }
 page.addEventListener('error',e=>{

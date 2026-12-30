@@ -14,9 +14,9 @@
 <meta property="og:description" content="浜辺の小屋から、空の上の二軒目へ。Astraeosとドラゴントピアを行き来できるARK非公式PvEサーバー。ソロも仲間同士も歓迎です。">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://sinsekai-ii-server.jp/crew/scenes/welcome.webp">
+<meta property="og:image" content="https://sinsekai-ii-server.jp/crew/scenes/flight.webp">
 <meta property="og:image:type" content="image/webp">
-<meta property="og:image:alt" content="カイ、シノ、マメ、ダンが地図を囲む。その上を飛ぶ四翼の竜。">
+<meta property="og:image:alt" content="振り返って手を伸ばすカイと、仔竜を抱くアサヒ。大きな竜が空から仔竜に鼻先を寄せる。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="64x64" href="/brand/sinsekai-ii-a4-f27-s22-64.png">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/brand/sinsekai-ii-a4-f27-s22.svg">
@@ -66,7 +66,7 @@ h1 span{color:var(--red)}
 .under{font-weight:bold;letter-spacing:.03em;border-bottom:2px solid;padding-bottom:3px;font-size:15px;display:inline-block}
 .under:hover{color:var(--red);text-decoration:none}
 figure{grid-column:2;grid-row:1/3;position:relative;isolation:isolate;padding:9px;border:3px solid var(--ink);background:#ffeac1;box-shadow:8px 8px var(--ink);transform:rotate(1.6deg);margin-right:7px}
-.welcome{width:100%;height:auto;aspect-ratio:3/2;display:block;border:1px solid var(--ink)}
+.welcome{width:100%;height:auto;aspect-ratio:1;display:block}
 figcaption{display:flex;justify-content:space-between;align-items:center;padding:7px 3px 0;line-height:1.45;letter-spacing:0;font-size:clamp(14px,1.25vw,17px);gap:6px;flex-wrap:wrap}
 .host{display:flex;align-items:center;gap:7px}
 .host img,.residents img{border:1.5px solid currentColor;background:#fff9ea;border-radius:50%;display:block}
@@ -259,6 +259,21 @@ header .wide{gap:clamp(12px,1.3vw,17px);white-space:nowrap}
 }
 @media(max-width:365px){.dropby{font-size:12px}.host img{width:29px;height:29px}.host{gap:2px}}
 </style>
+<style>
+.hero figure{position:relative;transform:none;box-shadow:none;background:transparent;padding:0;border:0;margin:0}
+.hero .welcome{max-width:540px;margin:0 auto;border-radius:1px;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(0deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.flyers{color:var(--ink);letter-spacing:.02em}
+.flyers a{border-bottom:1px solid #bb9359;text-decoration:none}
+.flyers a:first-child{color:#ac2b15}.flyers a:last-child{color:#895108}
+.flyers a:hover{border-color:currentColor}
+.hero figcaption{justify-content:center;gap:18px;flex-wrap:wrap;margin-top:7px;padding:5px 0 0;font-size:14px}
+.hero .dropby{margin:0}
+@media(max-width:760px){
+.hero figure{margin:0 auto 14px;width:100%}.hero .welcome{width:94%;max-width:430px}.hero figcaption{font-size:13px;gap:8px}
+.hero .dropby{font-size:13px}.hero h1{margin-bottom:17px}
+}
+@media(max-width:360px){.hero figcaption,.hero .dropby{font-size:12px;letter-spacing:0}}
+</style>
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
@@ -297,8 +312,8 @@ header .wide{gap:clamp(12px,1.3vw,17px);white-space:nowrap}
       <h1><span>竜に乗って、</span><br>今日はどの島へ？</h1>
     </div>
     <figure>
-      <img class="welcome" src="/crew/scenes/welcome.webp" width="1536" height="1024" fetchpriority="high" alt="地図を囲むカイ、シノ、青いドードーのマメと救助隊長ダン。頭上には四翼の竜。">
-      <figcaption><a class="host" href="/crew/#kai"><img src="/crew/faces/kai.webp" width="42" height="42" alt=""><span><b>カイ</b>「うち、寄ってく？」</span></a><a class="dropby" href="#island-life">新居をのぞく ↓</a></figcaption>
+      <img class="welcome" src="/crew/scenes/flight.webp" width="1254" height="1254" fetchpriority="high" alt="振り返って手を伸ばすカイと、仔竜を抱くアサヒ。大きな竜が空から仔竜に鼻先を寄せる。">
+      <figcaption><span class="flyers"><a href="/crew/#kai">カイ</a>と<a href="/crew/#asahi">アサヒ</a>の空旅</span><a class="dropby" href="#island-life">カイの新居をのぞく ↓</a></figcaption>
     </figure>
     <div class="intro">
       <p>アストレオスの浜辺に小屋を建てて、<br>ドラゴントピアの空に、二軒目を。</p>
@@ -340,7 +355,6 @@ header .wide{gap:clamp(12px,1.3vw,17px);white-space:nowrap}
         <li><a href="/crew/#mame"><img src="/crew/faces/mame.webp" alt="" width="72" height="72" loading="lazy">マメ</a></li>
       </ul>
       <a class="guideLink" href="/crew/">島の仲間たちに会う</a>
-      <p class="note">好きな仲間をマイページの案内役に選べます。</p>
     </div>
   </div>
 </section>
@@ -385,7 +399,7 @@ header .wide{gap:clamp(12px,1.3vw,17px);white-space:nowrap}
 <section class="band" id="mods"><div class="wrap block">
   <p class="index">04　<span>MODS　/　DRAGONTOPIA</span></p>
   <h2>空に建てる？　<wbr>海の上に住む？</h2>
-  <p>ドラゴントピアの導入MODは全21件。建築から相棒の色替えまで、気になる項目を開いてみてください。各MOD名からCurseForgeの詳細ページに移動できます。</p>
+  <p>ドラゴントピアで遊べるMODを21件紹介します。建築から相棒の色替えまで、気になる項目を開いてみてください。各MOD名からCurseForgeの詳細ページに移動できます。</p>
   <div class="modgroups">
 <details><summary>建築と拠点<span>6件</span></summary><ul>
 <li><a href="https://www.curseforge.com/ark-survival-ascended/mods/rr-floating-platforms" rel="noopener noreferrer">RR-Floating Platforms ↗</a><small>空中に足場を設置して、空に浮かぶ拠点を建てられます。</small></li>

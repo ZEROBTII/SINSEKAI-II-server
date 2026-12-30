@@ -16,7 +16,8 @@
   const showChoice = () => {
     const saved = get();
     pick('#choice').textContent = names[saved] || 'おまかせ';
-    pick('#reset').hidden = pick('#undo').hidden = saved === -1;
+    pick('#reset').hidden = saved === -1;
+    pick('#undo').hidden = saved === -1 || !notice.textContent;
     cards.forEach((card, i) => {
       const button = card.querySelector('.appoint');
       button.disabled = saved === i;
@@ -28,7 +29,7 @@
       if (i < 0) localStorage.removeItem(key);
       else localStorage.setItem(key, ids[i]);
       if (get() !== i) throw Error();
-      notice.textContent = i < 0 ? 'おまかせに戻しました。' : names[i] + 'が案内役になりました。';
+      notice.textContent = i < 0 ? 'おまかせに戻しました。' : names[i] + 'をこのブラウザの案内役にしました。';
     } catch {
       notice.textContent = 'このブラウザでは案内役を保存できません。仲間の紹介はそのまま読めます。';
     }
@@ -48,9 +49,11 @@
   let active = -1;
   function show(i, move = false) {
     if (i < 0) i = Math.max(0, get());
+    if (active !== i && active >= 0) cards[active].querySelector('.ties').open = false;
     active = i;
     if (popup.open) popup.close();
     notice.textContent = '';
+    pick('#undo').hidden = true;
     cards.forEach((card, n) => {
       card.hidden = n !== i;
       if (i === n) links[n].setAttribute('aria-current', 'true');
@@ -64,7 +67,7 @@
     };
     linkTo('#back', (i + ids.length - 1) % ids.length, '前');
     linkTo('#next', (i + 1) % ids.length, '次');
-    pick('#count').textContent = names[i] + '　' + String(i + 1).padStart(2, '0') + ' / ' + ids.length;
+    pick('#count').textContent = String(i + 1).padStart(2, '0') + ' / ' + ids.length;
     document.title = names[i] + '｜島の仲間たち｜SINSEKAI II';
     center(i);
     if (move && roster.getBoundingClientRect().top < -4) roster.scrollIntoView({block:'start'});
@@ -109,7 +112,7 @@
     if (location.hash !== a.hash) history.pushState(null, '', a.hash);
     expand(false);
     show(index, true);
-    if (a.classList.contains('pair') || e.detail === 0) links[index].focus({preventScroll:true});
+    if (a.classList.contains('pair') || a.closest('.ties') || e.detail === 0) links[index].focus({preventScroll:true});
   });
   const navigate = () => {
     const id = location.hash.slice(1);

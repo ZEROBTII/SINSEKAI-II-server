@@ -11,14 +11,14 @@
 <link rel="canonical" href="https://sinsekai-ii-server.jp/crew/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="島の仲間たち｜SINSEKAI II">
-<meta property="og:description" content="今日の案内役は、誰にする？　16人と一羽の顔ぶれと、島で交わす小さな会話。">
-<meta property="og:image" content="https://sinsekai-ii-server.jp/crew/scenes/welcome.webp">
+<meta property="og:description" content="赤いマフラーのカイ、笛吹きのシノ、ドードーのマメ。SINSEKAI IIの島で暮らす仲間たちの物語。">
+<meta property="og:image" content="https://sinsekai-ii-server.jp/crew/scenes/flight.webp">
 <meta property="og:url" content="https://sinsekai-ii-server.jp/crew/">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/brand/sinsekai-ii-a4-f27-s22.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/crew/crew.css">
-<script defer src="/crew/crew.js"></script>
+<link rel="stylesheet" href="/crew/crew.css?v=21">
+<script defer src="/crew/crew.js?v=21"></script>
 </head>
 <body>
 <a href="#profiles" class="skip">紹介を読む</a>
@@ -28,11 +28,11 @@
 </div></header>
 <main class="wrap">
 <div class="top row">
- <div><p class="eyebrow">SINSEKAI II　公式キャラクター</p>
+ <div><p class="eyebrow">SINSEKAI II　／　公式キャラクター</p>
  <h1>島の仲間たち</h1></div>
  <div class="current" hidden><span>案内役</span><strong id="choice" aria-live="polite">おまかせ</strong><button id="reset" type="button" hidden>おまかせに戻す</button></div>
 </div>
-<div class="indexHead"><p>16人と一羽。顔を選ぶと、島のひと幕が読めます。</p><button type="button" aria-controls="roster" aria-expanded="false" id="spread" hidden>全員を見る</button></div>
+<div class="indexHead"><button type="button" aria-controls="roster" aria-expanded="false" id="spread" hidden>全員を見る</button></div>
 <nav id="roster" aria-label="仲間を選ぶ"><a href="#kai" data-person="kai"><img src="/crew/faces/kai.webp" width="64" height="64" alt=""><span>カイ</span></a>
 <a href="#shino" data-person="shino"><img src="/crew/faces/shino.webp" width="64" height="64" alt=""><span>シノ</span></a>
 <a href="#mame" data-person="mame"><img src="/crew/faces/mame.webp" width="64" height="64" alt=""><span>マメ</span></a>
@@ -53,238 +53,321 @@
 <div id="profiles">
 <div class="paging" hidden><a id="back" href="#luka" aria-label="前の仲間">← <span>ルカ</span></a><span id="count" aria-live="polite" aria-atomic="true"></span><a id="next" href="#shino" aria-label="次の仲間"><span>シノ</span> →</a></div>
 <article id="kai" data-person="kai" aria-labelledby="title-kai">
- <a class="card" href="/crew/cards/kai.webp" aria-label="カイの紹介画を大きく見る"><img src="/crew/cards/kai.webp" fetchpriority="high" width="1120" height="1400" alt="カイ。浜辺の開拓者。なびく朱色の長いマフラー。藍色の髪のカイが石のピッケルを肩に担ぎ、振り返って笑う。 カイ「まだ行けるだろ？」いつも先頭を走るカイ。誰かが遅れると、立ち止まってほどけてもいない靴ひもを結び直す。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">浜辺の開拓者</p><h2 id="title-kai" tabindex="-1">カイ</h2></div><span class="num" aria-hidden="true">01</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>坂の途中</h3>
-   <div class="lines"><p data-person="kai"><b>カイ</b><span>悪い、また靴ひも。先、行ってて！</span></p><p data-person="shino"><b>シノ</b><span>……カイ、それサンダル。</span></p><p data-person="kai"><b>カイ</b><span>じゃ、お前の靴ひも結んでいい？</span></p></div>
-   <a class="pair" href="#shino"><img src="/crew/faces/shino.webp" width="44" height="44" alt=""><span>シノの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/kai.webp" aria-label="カイのイラストを大きく見る"><img src="/crew/portraits/kai.webp" fetchpriority="high" width="1024" height="1536" alt="カイ。浜辺の開拓者。なびく朱色の長いマフラー。藍色の髪のカイが石のピッケルを肩に担ぎ、振り返って笑う。"></a>
+ <div class="ident">
+  <p class="trade">浜辺の開拓者</p>
+  <h2 id="title-kai">カイ</h2>
+  <p class="motto">「まだ行けるだろ？」</p>
+ </div>
+ <div class="about">
+  <p>いつも先頭を走るカイ。誰かが遅れると、立ち止まってほどけてもいない靴ひもを結び直す。</p>
   <button type="button" class="appoint" hidden>カイを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>坂の途中</h3></div>
+  <div class="lines"><p data-person="kai"><b>カイ</b><span>悪い、また靴ひも。先、行ってて！</span></p><p data-person="shino"><b>シノ</b><span>……カイ、それサンダル。</span></p><p data-person="kai"><b>カイ</b><span>じゃ、お前の靴ひも結んでいい？</span></p></div>
+  <a class="pair" href="#shino"><img src="/crew/faces/shino.webp" width="40" height="40" alt="" loading="lazy"><span>シノの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>カイと仲間たち</summary><ul><li><a href="#asahi"><img src="/crew/faces/asahi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>アサヒ</strong><b>朝いちばんの競争相手</b><p>先に浜に着いた方が砂にゴールを引く。仔竜が寝坊した朝は、ふたりで線のそばに座って待つ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#dan"><img src="/crew/faces/dan.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ダン</strong><b>先頭と最後尾</b><p>振り返った先にダンの親指が立つと走り出す。上がらなければ、靴ひもを結び直すふりで一行を休ませる。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#momo"><img src="/crew/faces/momo.webp" width="48" height="48" alt="" loading="lazy"><div><strong>モモ</strong><b>遠くから見える色</b><p>遠征のたびに色あせたマフラーを持ち帰る。モモが朱を染め直す間だけ、浜で彼を見つけるのは難しい。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="shino" data-person="shino" aria-labelledby="title-shino">
- <a class="card" href="/crew/cards/shino.webp" aria-label="シノの紹介画を大きく見る"><img src="/crew/cards/shino.webp" loading="lazy" width="1120" height="1400" alt="シノ。迷子を呼ぶ笛吹き。赤い髪留めが二本。胸には真鍮の笛。紺のケープを着たシノが笛を吹き、頭の上のマメがくちばしを開ける。 シノ「今のは、私じゃない。」迷子を探して、シノが笛を吹く。いつも真っ先に返事をするのは、頭の上の青いドードー、マメ。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">迷子を呼ぶ笛吹き</p><h2 id="title-shino" tabindex="-1">シノ</h2></div><span class="num" aria-hidden="true">02</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>帰り道の印</h3>
-   <div class="lines"><p data-person="shino"><b>シノ</b><span>迷わないように、木に赤い布を結んだの。</span></p><p data-person="kai"><b>カイ</b><span>あれ、目立つよな！ 全部集めてきたぞ。</span></p><p data-person="shino"><b>シノ</b><span>……あとで、一本ずつ戻そうね。</span></p></div>
-   <a class="pair" href="#kai"><img src="/crew/faces/kai.webp" width="44" height="44" alt=""><span>カイの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/shino.webp" aria-label="シノのイラストを大きく見る"><img src="/crew/portraits/shino.webp" loading="lazy" width="1024" height="1536" alt="シノ。迷子を呼ぶ笛吹き。赤い髪留めが二本。胸には真鍮の笛。紺のケープを着たシノが笛を吹き、頭の上のマメがくちばしを開ける。"></a>
+ <div class="ident">
+  <p class="trade">迷子を呼ぶ笛吹き</p>
+  <h2 id="title-shino">シノ</h2>
+  <p class="motto">「今のは、私じゃない。」</p>
+ </div>
+ <div class="about">
+  <p>迷子を探して、シノが笛を吹く。いつも真っ先に返事をするのは、頭の上の青いドードー、マメ。</p>
   <button type="button" class="appoint" hidden>シノを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>帰り道の印</h3></div>
+  <div class="lines"><p data-person="shino"><b>シノ</b><span>迷わないように、木に赤い布を結んだの。</span></p><p data-person="kai"><b>カイ</b><span>あれ、目立つよな！ 全部集めてきたぞ。</span></p><p data-person="shino"><b>シノ</b><span>……あとで、一本ずつ戻そうね。</span></p></div>
+  <a class="pair" href="#kai"><img src="/crew/faces/kai.webp" width="40" height="40" alt="" loading="lazy"><span>カイの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>シノと仲間たち</summary><ul><li><a href="#kai"><img src="/crew/faces/kai.webp" width="48" height="48" alt="" loading="lazy"><div><strong>カイ</strong><b>三歩先で待つ人</b><p>カイが靴ひもを結び直すふりをしたら、誰かが疲れている合図。本人が言い出す前に「私が休みたい」と口を挟む。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#kohaku"><img src="/crew/faces/kohaku.webp" width="48" height="48" alt="" loading="lazy"><div><strong>コハク</strong><b>甘いものの共犯</b><p>コハクが夜中まで試作を続けるときは、文句を言いながら最後の皿まで洗う。端っこばかり並んだ小皿は自分の席へ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#lala"><img src="/crew/faces/lala.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ララ</strong><b>計画の穴を楽しむ仲</b><p>ララの大風呂敷に一つ質問を足す。それをララが新しい売り文句にするので、最近は少し悔しい。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="mame" data-person="mame" aria-labelledby="title-mame">
- <a class="card" href="/crew/cards/mame.webp" aria-label="マメの紹介画を大きく見る"><img src="/crew/cards/mame.webp" loading="lazy" width="1120" height="1400" alt="マメ。シノの相棒。青くてふわふわ。大きなくちばし。島の集合写真。手前いっぱいに青いドードーのマメ。左からアサヒ、シノ、カイ、奥にレン。 マメ「ピッ、ピッ！」シノの頭の上が定位置のマメ。集合写真のときだけは、どうしても一番前がいい。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">シノの相棒</p><h2 id="title-mame" tabindex="-1">マメ</h2></div><span class="num" aria-hidden="true">03</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>笛を吹く前に</h3>
-   <div class="lines"><p data-person="mame"><b>マメ</b><span>ピッ、ピッ！</span></p><p data-person="shino"><b>シノ</b><span>まだ吹いてないよ。</span></p><p data-person="mame"><b>マメ</b><span>……ピッ。</span></p></div>
-   <a class="pair" href="#shino"><img src="/crew/faces/shino.webp" width="44" height="44" alt=""><span>シノの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/mame.webp" aria-label="マメのイラストを大きく見る"><img src="/crew/portraits/mame.webp" loading="lazy" width="1122" height="1402" alt="マメ。シノの相棒。青くてふわふわ。大きなくちばし。島の集合写真。手前いっぱいに青いドードーのマメ。左からアサヒ、シノ、カイ、奥にレン。"></a>
+ <div class="ident">
+  <p class="trade">シノの相棒</p>
+  <h2 id="title-mame">マメ</h2>
+  <p class="motto">「ピッ、ピッ！」</p>
+ </div>
+ <div class="about">
+  <p>シノの頭の上が定位置のマメ。集合写真のときだけは、どうしても一番前がいい。</p>
   <button type="button" class="appoint" hidden>マメを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>笛を吹く前に</h3></div>
+  <div class="lines"><p data-person="mame"><b>マメ</b><span>ピッ、ピッ！</span></p><p data-person="shino"><b>シノ</b><span>まだ吹いてないよ。</span></p><p data-person="mame"><b>マメ</b><span>……ピッ。</span></p></div>
+  <a class="pair" href="#shino"><img src="/crew/faces/shino.webp" width="40" height="40" alt="" loading="lazy"><span>シノの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>マメと仲間たち</summary><ul><li><a href="#shino"><img src="/crew/faces/shino.webp" width="48" height="48" alt="" loading="lazy"><div><strong>シノ</strong><b>いちばん近い返事</b><p>笛が二度鳴ると、マメも二度鳴く。シノの頭の上から。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#nia"><img src="/crew/faces/nia.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ニア</strong><b>名付け式の立会人</b><p>長い名前の子が来ると、ニアが言うより先に二冊目の名簿を運んでくる。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="dan" data-person="dan" aria-labelledby="title-dan">
- <a class="card" href="/crew/cards/dan.webp" aria-label="ダンの紹介画を大きく見る"><img src="/crew/cards/dan.webp" loading="lazy" width="1120" height="1400" alt="ダン。遠征隊の救助隊長。赤茶の髪と肩の太い救助綱。深緑の上着を着たダンが親指を立てて笑う。ほっとして涙が出る顔も。 ダン「無事でよかった。」「最後に乗るのは、俺だ。」九人分の荷物を引き受けたダンを、九人がかりで船に乗せた。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">遠征隊の救助隊長</p><h2 id="title-dan" tabindex="-1">ダン</h2></div><span class="num" aria-hidden="true">04</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>最後のひとり</h3>
-   <div class="lines"><p data-person="dan"><b>ダン</b><span>全員乗ったな。出していいぞ。</span></p><p data-person="kai"><b>カイ</b><span>ダン、船、そっちに寄せるぞ。</span></p><p data-person="dan"><b>ダン</b><span>……おう。頼む。</span></p></div>
-   <a class="pair" href="#kai"><img src="/crew/faces/kai.webp" width="44" height="44" alt=""><span>カイの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/dan.webp" aria-label="ダンのイラストを大きく見る"><img src="/crew/portraits/dan.webp" loading="lazy" width="1024" height="1536" alt="ダン。遠征隊の救助隊長。赤茶の髪と肩の太い救助綱。深緑の上着を着たダンが親指を立てて笑う。ほっとして涙が出る顔も。"></a>
+ <div class="ident">
+  <p class="trade">遠征隊の救助隊長</p>
+  <h2 id="title-dan">ダン</h2>
+  <p class="motto">「最後に乗るのは、俺だ。」</p>
+ </div>
+ <div class="about">
+  <p>九人分の荷物を引き受けたダンを、九人がかりで船に乗せた。</p>
   <button type="button" class="appoint" hidden>ダンを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>最後のひとり</h3></div>
+  <div class="lines"><p data-person="dan"><b>ダン</b><span>全員乗ったな。出していいぞ。</span></p><p data-person="kai"><b>カイ</b><span>ダン、船、そっちに寄せるぞ。</span></p><p data-person="dan"><b>ダン</b><span>……おう。頼む。</span></p></div>
+  <a class="pair" href="#kai"><img src="/crew/faces/kai.webp" width="40" height="40" alt="" loading="lazy"><span>カイの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ダンと仲間たち</summary><ul><li><a href="#hibari"><img src="/crew/faces/hibari.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ヒバリ</strong><b>遠くから届く指先</b><p>ヒバリが上から一人ずつ指して、ダンが下から迎えに行く。最後に彼女が自分を指すのは、迎えがほしい合図。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#luka"><img src="/crew/faces/luka.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ルカ</strong><b>引き上げ時の約束</b><p>海から上がる時間を決めるとき、ルカが最後の一枚を描く時間も見込んでおく。代わりに帰りの船で一番に絵を見せてもらう。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#kai"><img src="/crew/faces/kai.webp" width="48" height="48" alt="" loading="lazy"><div><strong>カイ</strong><b>お前も数に入ってる</b><p>カイが全員を見送るまで岸に残るので、最近は最後の二人だけ横に並んで船へ飛び乗る。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="asahi" data-person="asahi" aria-labelledby="title-asahi">
- <a class="card" href="/crew/cards/asahi.webp" aria-label="アサヒの紹介画を大きく見る"><img src="/crew/cards/asahi.webp" loading="lazy" width="1120" height="1400" alt="アサヒ。迷い竜の育て親。蜂蜜色のボブに白い羽根。アサヒが小さな翼の生えた青い仔竜を両腕で抱えて走る。 アサヒ「この子が飛ぶまで、私も走る。」飛べない仔竜と、毎朝かけっこ。追い越されたアサヒがよく見ると、仔竜はドードーの背中に乗っていた。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">迷い竜の育て親</p><h2 id="title-asahi" tabindex="-1">アサヒ</h2></div><span class="num" aria-hidden="true">05</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>初めて飛んだ日</h3>
-   <div class="lines"><p data-person="asahi"><b>アサヒ</b><span>見て、足が地面から離れた！</span></p><p data-person="sara"><b>サラ</b><span>よし。そのまま、こちらへ！</span></p><p data-person="asahi"><b>アサヒ</b><span>サラ、受け止めるの、ちょっと早いよ。</span></p></div>
-   <a class="pair" href="#sara"><img src="/crew/faces/sara.webp" width="44" height="44" alt=""><span>サラの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/asahi.webp" aria-label="アサヒのイラストを大きく見る"><img src="/crew/portraits/asahi.webp" loading="lazy" width="1024" height="1536" alt="アサヒ。迷い竜の育て親。蜂蜜色のボブに白い羽根。アサヒが小さな翼の生えた青い仔竜を両腕で抱えて走る。"></a>
+ <div class="ident">
+  <p class="trade">迷い竜の育て親</p>
+  <h2 id="title-asahi">アサヒ</h2>
+  <p class="motto">「この子が飛ぶまで、私も走る。」</p>
+ </div>
+ <div class="about">
+  <p>飛べない仔竜と、毎朝かけっこ。追い越されたアサヒがよく見ると、仔竜はドードーの背中に乗っていた。</p>
   <button type="button" class="appoint" hidden>アサヒを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>初めて飛んだ日</h3></div>
+  <div class="lines"><p data-person="asahi"><b>アサヒ</b><span>見て、足が地面から離れた！</span></p><p data-person="sara"><b>サラ</b><span>よし。そのまま、こちらへ！</span></p><p data-person="asahi"><b>アサヒ</b><span>サラ、受け止めるの、ちょっと早いよ。</span></p></div>
+  <a class="pair" href="#sara"><img src="/crew/faces/sara.webp" width="40" height="40" alt="" loading="lazy"><span>サラの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>アサヒと仲間たち</summary><ul><li><a href="#sara"><img src="/crew/faces/sara.webp" width="48" height="48" alt="" loading="lazy"><div><strong>サラ</strong><b>空の先生</b><p>サラから風の読み方を習う。一度だけ「今日は飛ばせません」と言い切った朝から、出発の判断を任された。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#nia"><img src="/crew/faces/nia.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ニア</strong><b>名前は一行ぶん保留</b><p>ニアには仔竜の最初の一歩から記してもらっている。群れのもとへ飛ぶ日に備えて、名前の最後の一行だけ空けてある。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#kai"><img src="/crew/faces/kai.webp" width="48" height="48" alt="" loading="lazy"><div><strong>カイ</strong><b>背中を押す順番</b><p>カイが遠くまで走りすぎた日は、彼が迎えに来るより先に追いついてやる。帰り道はアサヒが先頭だ。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="sara" data-person="sara" aria-labelledby="title-sara">
- <a class="card" href="/crew/cards/sara.webp" aria-label="サラの紹介画を大きく見る"><img src="/crew/cards/sara.webp" loading="lazy" width="1120" height="1400" alt="サラ。飛竜の群れを率いる女王。銀色の長い髪と深紅の外套。角笛を手に胸を張るサラ。赤い仔竜には目をハートにして頬ずり。 サラ「うちの子！」号令ひとつで、全隊を動かすサラ。仔竜に呼ばれると、声が二段高くなる。まだ誰にも聞かれていない、つもり。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">飛竜の群れを率いる女王</p><h2 id="title-sara" tabindex="-1">サラ</h2></div><span class="num" aria-hidden="true">06</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>整列</h3>
-   <div class="lines"><p data-person="sara"><b>サラ</b><span>全隊、二列に！</span></p><p data-person="asahi"><b>アサヒ</b><span>この子、サラの隣がいいみたい。</span></p><p data-person="sara"><b>サラ</b><span>……では私が、そちらに並ぶ。</span></p></div>
-   <a class="pair" href="#asahi"><img src="/crew/faces/asahi.webp" width="44" height="44" alt=""><span>アサヒの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/sara.webp" aria-label="サラのイラストを大きく見る"><img src="/crew/portraits/sara.webp" loading="lazy" width="1024" height="1536" alt="サラ。飛竜の群れを率いる女王。銀色の長い髪と深紅の外套。角笛を手に胸を張るサラ。赤い仔竜には目をハートにして頬ずり。"></a>
+ <div class="ident">
+  <p class="trade">飛竜の群れを率いる女王</p>
+  <h2 id="title-sara">サラ</h2>
+  <p class="motto">「うちの子！」</p>
+ </div>
+ <div class="about">
+  <p>号令ひとつで、全隊を動かすサラ。仔竜に呼ばれると、声が二段高くなる。まだ誰にも聞かれていない、つもり。</p>
   <button type="button" class="appoint" hidden>サラを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>整列</h3></div>
+  <div class="lines"><p data-person="sara"><b>サラ</b><span>全隊、二列に！</span></p><p data-person="asahi"><b>アサヒ</b><span>この子、サラの隣がいいみたい。</span></p><p data-person="sara"><b>サラ</b><span>……では私が、そちらに並ぶ。</span></p></div>
+  <a class="pair" href="#asahi"><img src="/crew/faces/asahi.webp" width="40" height="40" alt="" loading="lazy"><span>アサヒの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>サラと仲間たち</summary><ul><li><a href="#asahi"><img src="/crew/faces/asahi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>アサヒ</strong><b>一番厳しい弟子</b><p>アサヒに飛び方を教えるうち、飛ばない日を見極める目を教わった。強風の日は一緒に浜を歩く。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#ren"><img src="/crew/faces/ren.webp" width="48" height="48" alt="" loading="lazy"><div><strong>レン</strong><b>剣を預ける夜</b><p>レンに角笛を渡し、「返事が来たら起こせ」と頼める。レンも彼女の前では剣を壁に立てかけて眠る。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="lala" data-person="lala" aria-labelledby="title-lala">
- <a class="card" href="/crew/cards/lala.webp" aria-label="ララの紹介画を大きく見る"><img src="/crew/cards/lala.webp" loading="lazy" width="1120" height="1400" alt="ララ。卵の福引屋。卵の殻の帽子と赤白のしましま。大きな卵のかごを抱えて跳ねるララ。殻から顔を出した仔竜を見て大喜び。 ララ「当たり、歩いてる！」一等は、どこまでもついてくる相棒。カイが引き当てたその子は、店じまいまでララの後ろをついてきた。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">卵の福引屋</p><h2 id="title-lala" tabindex="-1">ララ</h2></div><span class="num" aria-hidden="true">07</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>一等賞の行方</h3>
-   <div class="lines"><p data-person="lala"><b>ララ</b><span>おめでとう！ 一等の卵は自分でお届けに行きました！</span></p><p data-person="kohaku"><b>コハク</b><span>うん。もう二皿、おかわりしてる。</span></p><p data-person="lala"><b>ララ</b><span>じゃ、三皿目はあたしのおごり！</span></p></div>
-   <a class="pair" href="#kohaku"><img src="/crew/faces/kohaku.webp" width="44" height="44" alt=""><span>コハクの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/lala.webp" aria-label="ララのイラストを大きく見る"><img src="/crew/portraits/lala.webp" loading="lazy" width="1024" height="1536" alt="ララ。卵の福引屋。卵の殻の帽子と赤白のしましま。大きな卵のかごを抱えて跳ねるララ。殻から顔を出した仔竜を見て大喜び。"></a>
+ <div class="ident">
+  <p class="trade">卵の福引屋</p>
+  <h2 id="title-lala">ララ</h2>
+  <p class="motto">「当たり、歩いてる！」</p>
+ </div>
+ <div class="about">
+  <p>一等は、どこまでもついてくる相棒。カイが引き当てたその子は、店じまいまでララの後ろをついてきた。</p>
   <button type="button" class="appoint" hidden>ララを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>一等賞の行方</h3></div>
+  <div class="lines"><p data-person="lala"><b>ララ</b><span>おめでとう！ 一等の卵は自分でお届けに行きました！</span></p><p data-person="kohaku"><b>コハク</b><span>うん。もう二皿、おかわりしてる。</span></p><p data-person="lala"><b>ララ</b><span>じゃ、三皿目はあたしのおごり！</span></p></div>
+  <a class="pair" href="#kohaku"><img src="/crew/faces/kohaku.webp" width="40" height="40" alt="" loading="lazy"><span>コハクの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ララと仲間たち</summary><ul><li><a href="#nia"><img src="/crew/faces/nia.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ニア</strong><b>閉店を延ばす名付け親</b><p>ニアの命名式が長引くたび、次の言葉を当てる余興を始める。最後まで残るのはニアの台詞を全部覚えた常連たち。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#asahi"><img src="/crew/faces/asahi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>アサヒ</strong><b>巣立った子の近況係</b><p>アサヒから仔竜の成長を聞き、羽ばたいた距離だけ店の旗をずらす。店先の旗はもう海に届きそうだ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#zen"><img src="/crew/faces/zen.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ゼン</strong><b>朝一番の常連客</b><p>客のいない朝はゼンの椅子を借りて開店する。金の玉を追ってきたヒツジが、決まって一番くじを引く。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="ren" data-person="ren" aria-labelledby="title-ren">
- <a class="card" href="/crew/cards/ren.webp" aria-label="レンの紹介画を大きく見る"><img src="/crew/cards/ren.webp" loading="lazy" width="1120" height="1400" alt="レン。欠けた剣の遺跡守。長い黒髪と前髪の白い筋。大剣を構えて片腕を差し出すレン。地図を持つと、途端に顔が曇る。 レン「ここはどこだ。」「……その先は、俺が行く。」先頭に立ったレンが、さっきの焚き火にもう一度、丁寧に薪を足している。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">欠けた剣の遺跡守</p><h2 id="title-ren" tabindex="-1">レン</h2></div><span class="num" aria-hidden="true">08</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>道案内</h3>
-   <div class="lines"><p data-person="ren"><b>レン</b><span>ここは俺に任せろ。目を閉じても帰れる。</span></p><p data-person="dan"><b>ダン</b><span>じゃ、目ぇ開けて後ろを見ろ。</span></p><p data-person="ren"><b>レン</b><span>……うちだ。</span></p></div>
-   <a class="pair" href="#dan"><img src="/crew/faces/dan.webp" width="44" height="44" alt=""><span>ダンの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/ren.webp" aria-label="レンのイラストを大きく見る"><img src="/crew/portraits/ren.webp" loading="lazy" width="1024" height="1536" alt="レン。欠けた剣の遺跡守。長い黒髪と前髪の白い筋。大剣を構えて片腕を差し出すレン。地図を持つと、途端に顔が曇る。"></a>
+ <div class="ident">
+  <p class="trade">欠けた剣の遺跡守</p>
+  <h2 id="title-ren">レン</h2>
+  <p class="motto">「……その先は、俺が行く。」</p>
+ </div>
+ <div class="about">
+  <p>先頭に立ったレンが、さっきの焚き火にもう一度、丁寧に薪を足している。</p>
   <button type="button" class="appoint" hidden>レンを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>道案内</h3></div>
+  <div class="lines"><p data-person="ren"><b>レン</b><span>ここは俺に任せろ。目を閉じても帰れる。</span></p><p data-person="dan"><b>ダン</b><span>じゃ、目ぇ開けて後ろを見ろ。</span></p><p data-person="ren"><b>レン</b><span>……うちだ。</span></p></div>
+  <a class="pair" href="#dan"><img src="/crew/faces/dan.webp" width="40" height="40" alt="" loading="lazy"><span>ダンの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>レンと仲間たち</summary><ul><li><a href="#sumi"><img src="/crew/faces/sumi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>スミ</strong><b>暗闇で通じる合図</b><p>スミの灯りが低くなれば身を伏せ、二度傾けば後退する。道を聞くときは彼女の袖をそっと二度引く。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#ito"><img src="/crew/faces/ito.webp" width="48" height="48" alt="" loading="lazy"><div><strong>イト</strong><b>捨てられない鞘</b><p>短くなった剣を収めるために、イトが鞘の底に革を詰めた。いつでも抜き取れるよう、そこだけ糸が結んである。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="kohaku" data-person="kohaku" aria-labelledby="title-kohaku">
- <a class="card" href="/crew/cards/kohaku.webp" aria-label="コハクの紹介画を大きく見る"><img src="/crew/cards/kohaku.webp" loading="lazy" width="1120" height="1400" alt="コハク。マイマイのお菓子係。大きなコック帽と白い前掛け。コハクの手のひらに黄色いマイマイ。小さなお菓子をマイマイの口元へ運ぶ。 コハク「ひと口に、二時間か。」マイマイのためにケーキを焼くコハク。昼に出発した常連さんが、夜中になってようやく玄関の段差を越えた。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">マイマイのお菓子係</p><h2 id="title-kohaku" tabindex="-1">コハク</h2></div><span class="num" aria-hidden="true">09</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>お誕生日のケーキ</h3>
-   <div class="lines"><p data-person="kohaku"><b>コハク</b><span>お名前、ここに書いてもいいですか？</span></p><p data-person="nia"><b>ニア</b><span>ええ。では、最初の十二文字を。</span></p><p data-person="kohaku"><b>コハク</b><span>……天板、もう一枚出しますね。</span></p></div>
-   <a class="pair" href="#nia"><img src="/crew/faces/nia.webp" width="44" height="44" alt=""><span>ニアの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/kohaku.webp" aria-label="コハクのイラストを大きく見る"><img src="/crew/portraits/kohaku.webp" loading="lazy" width="1024" height="1536" alt="コハク。マイマイのお菓子係。大きなコック帽と白い前掛け。コハクの手のひらに黄色いマイマイ。小さなお菓子をマイマイの口元へ運ぶ。"></a>
+ <div class="ident">
+  <p class="trade">マイマイのお菓子係</p>
+  <h2 id="title-kohaku">コハク</h2>
+  <p class="motto">「ひと口に、二時間か。」</p>
+ </div>
+ <div class="about">
+  <p>マイマイのためにケーキを焼くコハク。昼に出発した常連さんが、夜中になってようやく玄関の段差を越えた。</p>
   <button type="button" class="appoint" hidden>コハクを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>お誕生日のケーキ</h3></div>
+  <div class="lines"><p data-person="kohaku"><b>コハク</b><span>お名前、ここに書いてもいいですか？</span></p><p data-person="nia"><b>ニア</b><span>ええ。では、最初の十二文字を。</span></p><p data-person="kohaku"><b>コハク</b><span>……天板、もう一枚出しますね。</span></p></div>
+  <a class="pair" href="#nia"><img src="/crew/faces/nia.webp" width="40" height="40" alt="" loading="lazy"><span>ニアの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>コハクと仲間たち</summary><ul><li><a href="#shino"><img src="/crew/faces/shino.webp" width="48" height="48" alt="" loading="lazy"><div><strong>シノ</strong><b>ふたり目の味見係</b><p>シノが黙って二皿目を手前に寄せたら新作は合格。感想を聞くより先に、本人用の小さな包みを作っておく。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#zen"><img src="/crew/faces/zen.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ゼン</strong><b>渦巻きの研究会</b><p>絞ったクリームとゼンの前髪を見比べ、どちらが長く形を保てるか勝負する。湿気の多い日はそろって休戦。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="momo" data-person="momo" aria-labelledby="title-momo">
- <a class="card" href="/crew/cards/momo.webp" aria-label="モモの紹介画を大きく見る"><img src="/crew/cards/momo.webp" loading="lazy" width="1120" height="1400" alt="モモ。木の実の染物屋。桃色のおだんごと染料だらけの手。木の実のかごと刷毛を持つモモ。紫の染料がついた両手を、頬に当ててしまう。 モモ「やっちゃった。」「この色、似合うよ！」夜でも見失わない新色を作ったモモ。染めたのは、カイのギリー装備。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">木の実の染物屋</p><h2 id="title-momo" tabindex="-1">モモ</h2></div><span class="num" aria-hidden="true">10</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>迷彩服の新色</h3>
-   <div class="lines"><p data-person="momo"><b>モモ</b><span>ほらっ、ピンクの茂みなら絶対に見つからないよ！</span></p><p data-person="hibari"><b>ヒバリ</b><span>距離、百。モモ、よく見える。</span></p><p data-person="momo"><b>モモ</b><span>あっ。茂み、まだ染めてなかった！</span></p></div>
-   <a class="pair" href="#hibari"><img src="/crew/faces/hibari.webp" width="44" height="44" alt=""><span>ヒバリの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/momo.webp" aria-label="モモのイラストを大きく見る"><img src="/crew/portraits/momo.webp" loading="lazy" width="1024" height="1536" alt="モモ。木の実の染物屋。桃色のおだんごと染料だらけの手。木の実のかごと刷毛を持つモモ。紫の染料がついた両手を、頬に当ててしまう。"></a>
+ <div class="ident">
+  <p class="trade">木の実の染物屋</p>
+  <h2 id="title-momo">モモ</h2>
+  <p class="motto">「この色、似合うよ！」</p>
+ </div>
+ <div class="about">
+  <p>夜でも見失わない新色を作ったモモ。染めたのは、カイのギリー装備。</p>
   <button type="button" class="appoint" hidden>モモを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>迷彩服の新色</h3></div>
+  <div class="lines"><p data-person="momo"><b>モモ</b><span>ほらっ、ピンクの茂みなら絶対に見つからないよ！</span></p><p data-person="hibari"><b>ヒバリ</b><span>距離、百。モモ、よく見える。</span></p><p data-person="momo"><b>モモ</b><span>あっ。茂み、まだ染めてなかった！</span></p></div>
+  <a class="pair" href="#hibari"><img src="/crew/faces/hibari.webp" width="40" height="40" alt="" loading="lazy"><span>ヒバリの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>モモと仲間たち</summary><ul><li><a href="#lala"><img src="/crew/faces/lala.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ララ</strong><b>屋台の彩り担当</b><p>ララの卵かごに小旗を縫いつける。朝は三角だった旗が夕方には全部、新しい飼い主の腕に結ばれている。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#shino"><img src="/crew/faces/shino.webp" width="48" height="48" alt="" loading="lazy"><div><strong>シノ</strong><b>笑顔を引き出したい相手</b><p>シノの口角がほんの少し上がる瞬間を狙っている。一番いい笑顔を見た日は、自分の顔に眉毛を四本描いていた。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#luka"><img src="/crew/faces/luka.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ルカ</strong><b>海の色を分けてもらう</b><p>ルカの絵を見て、海の深さごとに違う青を染める。名前はふたりが見つけた順に「まだ浅い青」「帰ろう青」。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="nia" data-person="nia" aria-labelledby="title-nia">
- <a class="card" href="/crew/cards/nia.webp" aria-label="ニアの紹介画を大きく見る"><img src="/crew/cards/nia.webp" loading="lazy" width="1120" height="1400" alt="ニア。恐竜の名付け親。薄桃色の巻き髪と白い羽根ペン。厚い名簿を抱えるニア。足元では、青いドードーがすっかり眠っている。 ニア「ここからが本名です。」名前が名簿の一行に収まらない。ニアが「では、第一章から」と言うと、マメが慣れた足取りで二冊目を運ぶ。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">恐竜の名付け親</p><h2 id="title-nia" tabindex="-1">ニア</h2></div><span class="num" aria-hidden="true">11</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>立会人</h3>
-   <div class="lines"><p data-person="nia"><b>ニア</b><span>では、お名前の確認です。マメさん？</span></p><p data-person="mame"><b>マメ</b><span>ピッ！</span></p><p data-person="nia"><b>ニア</b><span>お返事のところまで、毎回足跡を押してくださるのね。</span></p></div>
-   <a class="pair" href="#mame"><img src="/crew/faces/mame.webp" width="44" height="44" alt=""><span>マメの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/nia.webp" aria-label="ニアのイラストを大きく見る"><img src="/crew/portraits/nia.webp" loading="lazy" width="1024" height="1536" alt="ニア。恐竜の名付け親。薄桃色の巻き髪と白い羽根ペン。厚い名簿を抱えるニア。足元では、青いドードーがすっかり眠っている。"></a>
+ <div class="ident">
+  <p class="trade">恐竜の名付け親</p>
+  <h2 id="title-nia">ニア</h2>
+  <p class="motto">「ここからが本名です。」</p>
+ </div>
+ <div class="about">
+  <p>名前が名簿の一行に収まらない。ニアが「では、第一章から」と言うと、マメが慣れた足取りで二冊目を運ぶ。</p>
   <button type="button" class="appoint" hidden>ニアを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>立会人</h3></div>
+  <div class="lines"><p data-person="nia"><b>ニア</b><span>では、お名前の確認です。マメさん？</span></p><p data-person="mame"><b>マメ</b><span>ピッ！</span></p><p data-person="nia"><b>ニア</b><span>お返事のところまで、毎回足跡を押してくださるのね。</span></p></div>
+  <a class="pair" href="#mame"><img src="/crew/faces/mame.webp" width="40" height="40" alt="" loading="lazy"><span>マメの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ニアと仲間たち</summary><ul><li><a href="#lala"><img src="/crew/faces/lala.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ララ</strong><b>初めての目撃者</b><p>ララが覚えている孵化の瞬間は、どんな美辞麗句より頼りになる。式の最後に必ず彼女のための一言を残しておく。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#asahi"><img src="/crew/faces/asahi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>アサヒ</strong><b>最後の一行の約束</b><p>仔竜との毎朝を記しながら、旅立ちの言葉を一行に収めてほしいと頼まれた。短い言葉にこれほど時間をかけたのは初めて。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#shino"><img src="/crew/faces/shino.webp" width="48" height="48" alt="" loading="lazy"><div><strong>シノ</strong><b>台詞を削る稽古相手</b><p>シノが一口お茶を飲む間に紹介を終える練習中。ある日、いつもよりずっと大きなカップが置かれた。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="row" data-person="row" aria-labelledby="title-row">
- <a class="card" href="/crew/cards/row.webp" aria-label="ロウの紹介画を大きく見る"><img src="/crew/cards/row.webp" loading="lazy" width="1120" height="1400" alt="ロウ。砂漠の化石掘り。骨の仮面に一本の赤い線。恐竜の骨をかぶったロウが大きな鉤爪を観察。隣ではクモに絶叫する。 ロウ「無理むりムリ！」「骨は走らないだろ。あれは走る。」爪ひとつで太古の暮らしを語れるロウ。仮面にクモが入ると、島で一番速い。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">砂漠の化石掘り</p><h2 id="title-row" tabindex="-1">ロウ</h2></div><span class="num" aria-hidden="true">12</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>足跡の主</h3>
-   <div class="lines"><p data-person="row"><b>ロウ</b><span>爪は三本。歩幅からして、かなりでかいな。</span></p><p data-person="sumi"><b>スミ</b><span>……後ろ、もう一歩ぶん増えた。</span></p><p data-person="row"><b>ロウ</b><span>掘るぞ。隠れる穴を。</span></p></div>
-   <a class="pair" href="#sumi"><img src="/crew/faces/sumi.webp" width="44" height="44" alt=""><span>スミの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/row.webp" aria-label="ロウのイラストを大きく見る"><img src="/crew/portraits/row.webp" loading="lazy" width="1024" height="1536" alt="ロウ。砂漠の化石掘り。骨の仮面に一本の赤い線。恐竜の骨をかぶったロウが大きな鉤爪を観察。隣ではクモに絶叫する。"></a>
+ <div class="ident">
+  <p class="trade">砂漠の化石掘り</p>
+  <h2 id="title-row">ロウ</h2>
+  <p class="motto">「骨は走らないだろ。あれは走る。」</p>
+ </div>
+ <div class="about">
+  <p>爪ひとつで太古の暮らしを語れるロウ。仮面にクモが入ると、島で一番速い。</p>
   <button type="button" class="appoint" hidden>ロウを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>足跡の主</h3></div>
+  <div class="lines"><p data-person="row"><b>ロウ</b><span>爪は三本。歩幅からして、かなりでかいな。</span></p><p data-person="sumi"><b>スミ</b><span>……後ろ、もう一歩ぶん増えた。</span></p><p data-person="row"><b>ロウ</b><span>掘るぞ。隠れる穴を。</span></p></div>
+  <a class="pair" href="#sumi"><img src="/crew/faces/sumi.webp" width="40" height="40" alt="" loading="lazy"><span>スミの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ロウと仲間たち</summary><ul><li><a href="#luka"><img src="/crew/faces/luka.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ルカ</strong><b>復元図の半分ずつ</b><p>ロウが骨を描き、ルカが皮膚とひれを描き足す。色だけは毎回意見が割れ、見開きに二頭並ぶ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#sara"><img src="/crew/faces/sara.webp" width="48" height="48" alt="" loading="lazy"><div><strong>サラ</strong><b>谷の返事を追うふたり</b><p>角笛に応えた声を砂地で聞いた。サラが雲の切れ間を探す間、ロウは地面の振動を指の腹で探る。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#sumi"><img src="/crew/faces/sumi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>スミ</strong><b>小さな護衛の代金</b><p>スミがクモを逃がしてくれるたび、雛に丸い小石をひとつ渡す。近頃は雛の方から代金を取りに来る。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="sumi" data-person="sumi" aria-labelledby="title-sumi">
- <a class="card" href="/crew/cards/sumi.webp" aria-label="スミの紹介画を大きく見る"><img src="/crew/cards/sumi.webp" loading="lazy" width="1120" height="1400" alt="スミ。洞窟の先導役。山吹色のフードと真鍮のランタン。黒いおさげのスミが人差し指を唇に当てる。フードには小さな青い雛。 スミ「しーっ。」「ここ、声が響くから静かにね」フードの雛が、ぴっ。岩の向こうも、ぴっ。スミが笑った。「……友達、できたね」"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">洞窟の先導役</p><h2 id="title-sumi" tabindex="-1">スミ</h2></div><span class="num" aria-hidden="true">13</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>音のしない鈴</h3>
-   <div class="lines"><p data-person="sumi"><b>スミ</b><span>……私の鈴、鳴らなくなった。</span></p><p data-person="ito"><b>イト</b><span>フードの中、見てみて。</span></p><p data-person="sumi"><b>スミ</b><span>……寝息、聞こえる。</span></p></div>
-   <a class="pair" href="#ito"><img src="/crew/faces/ito.webp" width="44" height="44" alt=""><span>イトの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/sumi.webp" aria-label="スミのイラストを大きく見る"><img src="/crew/portraits/sumi.webp" loading="lazy" width="1024" height="1536" alt="スミ。洞窟の先導役。山吹色のフードと真鍮のランタン。黒いおさげのスミが人差し指を唇に当てる。フードには小さな青い雛。"></a>
+ <div class="ident">
+  <p class="trade">洞窟の先導役</p>
+  <h2 id="title-sumi">スミ</h2>
+  <p class="motto">「ここ、声が響くから静かにね」</p>
+ </div>
+ <div class="about">
+  <p>フードの雛が、ぴっ。岩の向こうも、ぴっ。スミが笑った。「……友達、できたね」</p>
   <button type="button" class="appoint" hidden>スミを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>音のしない鈴</h3></div>
+  <div class="lines"><p data-person="sumi"><b>スミ</b><span>……私の鈴、鳴らなくなった。</span></p><p data-person="ito"><b>イト</b><span>フードの中、見てみて。</span></p><p data-person="sumi"><b>スミ</b><span>……寝息、聞こえる。</span></p></div>
+  <a class="pair" href="#ito"><img src="/crew/faces/ito.webp" width="40" height="40" alt="" loading="lazy"><span>イトの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>スミと仲間たち</summary><ul><li><a href="#ito"><img src="/crew/faces/ito.webp" width="48" height="48" alt="" loading="lazy"><div><strong>イト</strong><b>頼まなくても直るもの</b><p>イトの眼鏡を探し当てるたびに、マントのどこかが少し快適になる。次は何が増えたか探すのが帰宅後の楽しみ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#ren"><img src="/crew/faces/ren.webp" width="48" height="48" alt="" loading="lazy"><div><strong>レン</strong><b>道案内と護衛</b><p>暗い道では前を、出口では後ろを任せ合う。迷ったレンのために、分かれ道にだけ目立つよう靴跡をつける。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#zen"><img src="/crew/faces/zen.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ゼン</strong><b>小さなお得意さん</b><p>雛が初めて鏡に映った日から、店の前を通るとフードがうずうずする。ゼンの開店前にそっと並ぶのが月一度の習慣。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="ito" data-person="ito" aria-labelledby="title-ito">
- <a class="card" href="/crew/cards/ito.webp" aria-label="イトの紹介画を大きく見る"><img src="/crew/cards/ito.webp" loading="lazy" width="1120" height="1400" alt="イト。サドル職人。銀の三つ編みと丸い眼鏡。銀髪を太い三つ編みにしたイトが鞍に赤い糸を通す。眼鏡は鼻の先。 イト「一針飛んでる。で、眼鏡は？」仕上げのひと針には、必ず赤い糸。スミが眼鏡を探しに来る日は、先にお茶を二ついれておくイト。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">サドル職人</p><h2 id="title-ito" tabindex="-1">イト</h2></div><span class="num" aria-hidden="true">14</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>小さな注文</h3>
-   <div class="lines"><p data-person="ito"><b>イト</b><span>ポケット、もうひとつ縫っといたよ。</span></p><p data-person="sumi"><b>スミ</b><span>……雛、増えたの、言ったっけ。</span></p><p data-person="ito"><b>イト</b><span>採寸のとき、両方の袖が鳴いてた。</span></p></div>
-   <a class="pair" href="#sumi"><img src="/crew/faces/sumi.webp" width="44" height="44" alt=""><span>スミの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/ito.webp" aria-label="イトのイラストを大きく見る"><img src="/crew/portraits/ito.webp" loading="lazy" width="1024" height="1536" alt="イト。サドル職人。銀の三つ編みと丸い眼鏡。銀髪を太い三つ編みにしたイトが鞍に赤い糸を通す。眼鏡は鼻の先。"></a>
+ <div class="ident">
+  <p class="trade">サドル職人</p>
+  <h2 id="title-ito">イト</h2>
+  <p class="motto">「一針飛んでる。で、眼鏡は？」</p>
+ </div>
+ <div class="about">
+  <p>仕上げのひと針には、必ず赤い糸。スミが眼鏡を探しに来る日は、先にお茶を二ついれておくイト。</p>
   <button type="button" class="appoint" hidden>イトを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>小さな注文</h3></div>
+  <div class="lines"><p data-person="ito"><b>イト</b><span>ポケット、もうひとつ縫っといたよ。</span></p><p data-person="sumi"><b>スミ</b><span>……雛、増えたの、言ったっけ。</span></p><p data-person="ito"><b>イト</b><span>採寸のとき、両方の袖が鳴いてた。</span></p></div>
+  <a class="pair" href="#sumi"><img src="/crew/faces/sumi.webp" width="40" height="40" alt="" loading="lazy"><span>スミの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>イトと仲間たち</summary><ul><li><a href="#sumi"><img src="/crew/faces/sumi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>スミ</strong><b>お茶が冷める前に</b><p>スミが帰る頃を見計らってお湯を沸かす。本人は「糸を染めるついで」と言い張るが、湯飲みはきちんと二つ出ている。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#dan"><img src="/crew/faces/dan.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ダン</strong><b>救助綱の古い結び目</b><p>ダンの使い込んだ綱をほどいてバッグの持ち手に仕立てる。重い荷を運ぶのは、今度は仲間も一緒だ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#asahi"><img src="/crew/faces/asahi.webp" width="48" height="48" alt="" loading="lazy"><div><strong>アサヒ</strong><b>まだ作らない一鞍</b><p>仔竜の背を測るたび型紙だけが大きくなる。最初に誰を乗せたいか、育った本人に聞く日をふたりで待っている。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="zen" data-person="zen" aria-labelledby="title-zen">
- <a class="card" href="/crew/cards/zen.webp" aria-label="ゼンの紹介画を大きく見る"><img src="/crew/cards/zen.webp" loading="lazy" width="1120" height="1400" alt="ゼン。ヒツジも通う出張床屋。白い筋が光る紺のリーゼント。しまのシャツに緑の前掛けのゼンが、ヒツジの隣でハサミを構える。 ゼン「角は残すかい？」毛並みを見れば似合う髪形がわかる。そんなゼンが、朝から鏡を二枚並べて昼まで迷うのは、自分の前髪。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">ヒツジも通う出張床屋</p><h2 id="title-zen" tabindex="-1">ゼン</h2></div><span class="num" aria-hidden="true">15</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>おまかせで</h3>
-   <div class="lines"><p data-person="zen"><b>ゼン</b><span>今日はどんな色にする？</span></p><p data-person="momo"><b>モモ</b><span>朝焼け！ 毛先は夕焼け！</span></p><p data-person="zen"><b>ゼン</b><span>……昼は、どのへんに入れようか。</span></p></div>
-   <a class="pair" href="#momo"><img src="/crew/faces/momo.webp" width="44" height="44" alt=""><span>モモの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/zen.webp" aria-label="ゼンのイラストを大きく見る"><img src="/crew/portraits/zen.webp" loading="lazy" width="1024" height="1536" alt="ゼン。ヒツジも通う出張床屋。白い筋が光る紺のリーゼント。しまのシャツに緑の前掛けのゼンが、ヒツジの隣でハサミを構える。"></a>
+ <div class="ident">
+  <p class="trade">ヒツジも通う出張床屋</p>
+  <h2 id="title-zen">ゼン</h2>
+  <p class="motto">「角は残すかい？」</p>
+ </div>
+ <div class="about">
+  <p>毛並みを見れば似合う髪形がわかる。そんなゼンが、朝から鏡を二枚並べて昼まで迷うのは、自分の前髪。</p>
   <button type="button" class="appoint" hidden>ゼンを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>おまかせで</h3></div>
+  <div class="lines"><p data-person="zen"><b>ゼン</b><span>今日はどんな色にする？</span></p><p data-person="momo"><b>モモ</b><span>朝焼け！ 毛先は夕焼け！</span></p><p data-person="zen"><b>ゼン</b><span>……昼は、どのへんに入れようか。</span></p></div>
+  <a class="pair" href="#momo"><img src="/crew/faces/momo.webp" width="40" height="40" alt="" loading="lazy"><span>モモの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ゼンと仲間たち</summary><ul><li><a href="#momo"><img src="/crew/faces/momo.webp" width="48" height="48" alt="" loading="lazy"><div><strong>モモ</strong><b>色と形の相棒</b><p>モモが持ち込んだ新色は、自分の前髪の一筋で試す。本人が鏡をのぞく前に、通りの子たちが色の名前を叫ぶ。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#ito"><img src="/crew/faces/ito.webp" width="48" height="48" alt="" loading="lazy"><div><strong>イト</strong><b>島を巡る職人仲間</b><p>毛刈りの日に良い羊毛を取り分け、イトへ届ける。翌週、座り心地の悪かった仕事椅子に厚い敷物がついてくる。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="hibari" data-person="hibari" aria-labelledby="title-hibari">
- <a class="card" href="/crew/cards/hibari.webp" aria-label="ヒバリの紹介画を大きく見る"><img src="/crew/cards/hibari.webp" loading="lazy" width="1120" height="1400" alt="ヒバリ。長銃とクロスボウの射手。縞の羽根を挿したつば広の緑の帽子。長い三つ編みに赤い首布のヒバリが、肩に長銃、手にクロスボウを携える。 ヒバリ「了解！」狙った獲物は逃さないヒバリ。記念写真でも、つい片目を閉じる。今朝も水面の自分と、にらめっこ。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">長銃とクロスボウの射手</p><h2 id="title-hibari" tabindex="-1">ヒバリ</h2></div><span class="num" aria-hidden="true">16</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>動く標的</h3>
-   <div class="lines"><p data-person="hibari"><b>ヒバリ</b><span>距離、三十。標的、小さい。じっとして。</span></p><p data-person="row"><b>ロウ</b><span>待て。俺の仮面に何がいる？</span></p><p data-person="hibari"><b>ヒバリ</b><span>……聞かないほうが当てやすい。</span></p></div>
-   <a class="pair" href="#row"><img src="/crew/faces/row.webp" width="44" height="44" alt=""><span>ロウの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/hibari.webp" aria-label="ヒバリのイラストを大きく見る"><img src="/crew/portraits/hibari.webp" loading="lazy" width="1024" height="1536" alt="ヒバリ。長銃とクロスボウの射手。縞の羽根を挿したつば広の緑の帽子。長い三つ編みに赤い首布のヒバリが、肩に長銃、手にクロスボウを携える。"></a>
+ <div class="ident">
+  <p class="trade">長銃とクロスボウの射手</p>
+  <h2 id="title-hibari">ヒバリ</h2>
+  <p class="motto">「了解！」</p>
+ </div>
+ <div class="about">
+  <p>狙った獲物は逃さないヒバリ。記念写真でも、つい片目を閉じる。今朝も水面の自分と、にらめっこ。</p>
   <button type="button" class="appoint" hidden>ヒバリを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>動く標的</h3></div>
+  <div class="lines"><p data-person="hibari"><b>ヒバリ</b><span>距離、三十。標的、小さい。じっとして。</span></p><p data-person="row"><b>ロウ</b><span>待て。俺の仮面に何がいる？</span></p><p data-person="hibari"><b>ヒバリ</b><span>……聞かないほうが当てやすい。</span></p></div>
+  <a class="pair" href="#row"><img src="/crew/faces/row.webp" width="40" height="40" alt="" loading="lazy"><span>ロウの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ヒバリと仲間たち</summary><ul><li><a href="#nia"><img src="/crew/faces/nia.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ニア</strong><b>名前は何文字まで？</b><p>ニアには「息継ぎなしで呼べる長さ」とだけ注文する。おかげでニアは毎朝、浜で発声練習をしている。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#row"><img src="/crew/faces/row.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ロウ</strong><b>視界の貸し借り</b><p>遠くの小さな影はヒバリの担当。ロウは足元の化石を見分ける。ただし足元が動いた瞬間、両方ヒバリの担当になる。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 <article id="luka" data-person="luka" aria-labelledby="title-luka">
- <a class="card" href="/crew/cards/luka.webp" aria-label="ルカの紹介画を大きく見る"><img src="/crew/cards/luka.webp" loading="lazy" width="1120" height="1400" alt="ルカ。深海生物の記録係。水色の髪に肩の赤いタコ。潜水服のルカが手帳に描き込む。赤いタコが肩から腕を伸ばしている。 ルカ「あと一枚だけ、いい？」一日中、海の生き物を描いているルカ。いちばん近くにいる相棒の絵だけは、腕を百本描いても、まだ終わらない。"><span aria-hidden="true">＋ 拡大</span></a>
- <div class="entry">
-  <div class="ident"><div><p class="trade">深海生物の記録係</p><h2 id="title-luka" tabindex="-1">ルカ</h2></div><span class="num" aria-hidden="true">17</span></div>
-  <div class="moment">
-   <p class="sub">島のひと幕</p>
-   <h3>八本の署名</h3>
-   <div class="lines"><p data-person="luka"><b>ルカ</b><span>うちのタコ、ここにサインしてもいい？</span></p><p data-person="nia"><b>ニア</b><span>もちろん。こちらの一行にどうぞ。</span></p><p data-person="luka"><b>ルカ</b><span>……ごめん。あと七行、いい？</span></p></div>
-   <a class="pair" href="#nia"><img src="/crew/faces/nia.webp" width="44" height="44" alt=""><span>ニアの紹介を見る</span><span aria-hidden="true">→</span></a>
-  </div>
+ <a class="card" href="/crew/portraits/luka.webp" aria-label="ルカのイラストを大きく見る"><img src="/crew/portraits/luka.webp" loading="lazy" width="1024" height="1536" alt="ルカ。深海生物の記録係。水色の髪に肩の赤いタコ。潜水服のルカが手帳に描き込む。赤いタコが肩から腕を伸ばしている。"></a>
+ <div class="ident">
+  <p class="trade">深海生物の記録係</p>
+  <h2 id="title-luka">ルカ</h2>
+  <p class="motto">「あと一枚だけ、いい？」</p>
+ </div>
+ <div class="about">
+  <p>一日中、海の生き物を描いているルカ。いちばん近くにいる相棒の絵だけは、腕を百本描いても、まだ終わらない。</p>
   <button type="button" class="appoint" hidden>ルカを案内役にする</button>
  </div>
+ <div class="moment">
+  <div class="sceneTitle"><p class="sub">島のひと幕</p><h3>八本の署名</h3></div>
+  <div class="lines"><p data-person="luka"><b>ルカ</b><span>うちのタコ、ここにサインしてもいい？</span></p><p data-person="nia"><b>ニア</b><span>もちろん。こちらの一行にどうぞ。</span></p><p data-person="luka"><b>ルカ</b><span>……ごめん。あと七行、いい？</span></p></div>
+  <a class="pair" href="#nia"><img src="/crew/faces/nia.webp" width="40" height="40" alt="" loading="lazy"><span>ニアの紹介へ</span><span aria-hidden="true">→</span></a>
+ </div>
+ <details class="ties"><summary>ルカと仲間たち</summary><ul><li><a href="#row"><img src="/crew/faces/row.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ロウ</strong><b>深海と砂漠の答え合わせ</b><p>海底で描いた生き物と、砂漠から出た骨を重ねる。ぴたりと合うたびに、ふたりは次の砂漠に昔どんな波が立ったか想像する。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#hibari"><img src="/crew/faces/hibari.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ヒバリ</strong><b>海辺の観察仲間</b><p>ヒバリが見つけてルカが描く。ふたりとも夢中になると無口になり、帰り道に一日分を一気にしゃべる。</p></div><span aria-hidden="true">→</span></a></li><li><a href="#nia"><img src="/crew/faces/nia.webp" width="48" height="48" alt="" loading="lazy"><div><strong>ニア</strong><b>絵と言葉の取り分</b><p>ニアの長い名前が絵にかぶらないよう、図鑑の端に折り畳み式の紙を足した。今は名前のページだけで机を一周する。</p></div><span aria-hidden="true">→</span></a></li></ul></details>
 </article>
 </div>
 <div class="note" hidden>
  <p role="status" id="notice"></p>
- <p>案内役はこのブラウザに保存され、<a href="/">参加者ガイド</a>と<a href="/mypage/">マイページ</a>に登場します。<br>「おまかせ」では、開いた項目に合わせて仲間が交代します。</p>
  <button type="button" id="undo" hidden>おまかせに戻す</button>
 </div>
-<a class="home" href="/join/#island-life">
-<img alt="" src="/crew/scenes/home.webp" width="1536" height="1024" loading="lazy">
-<div><p class="sub">島の日常　／　ARKあるある</p><h2>新居の内覧会</h2>
-<p>床は石張り。窓からは海。<br>カイの自信作に、シノからひとつ質問が。</p>
-<strong>小屋をのぞいてみる　→</strong></div></a>
+<div class="other">
+ <a href="/join/" class="flight"><img src="/crew/scenes/flight.webp" alt="アサヒの手の中の仔竜に、大きな竜が鼻先を寄せている。カイが振り向いて手を伸ばす。" width="1254" height="1254" loading="lazy"><span><small>サーバー紹介</small><strong>カイとアサヒの空旅</strong><b>竜に乗って、今日はどの島へ？ →</b></span></a>
+ <a class="home" href="/join/#island-life"><img alt="" src="/crew/scenes/home.webp" width="1536" height="1024" loading="lazy"><span><small>ARKあるある</small><strong>新居の内覧会</strong><b>カイの小屋をのぞく →</b></span></a>
+</div>
 </main>
 <footer><div class="wrap row"><a href="/">SINSEKAI II</a><a href="/mypage/">マイページ</a><a href="#roster">顔ぶれに戻る ↑</a></div></footer>
-<dialog aria-label="紹介画の拡大"><div><button type="button" id="close" autofocus>閉じる ×</button><a id="larger" href="/crew/cards/kai.webp">画像だけ開く ↗</a></div><img id="big" width="1120" height="1400" alt=""></dialog>
+<dialog aria-label="イラストの拡大"><div><button type="button" id="close" autofocus>閉じる ×</button><a id="larger" href="/crew/cards/kai.webp">画像だけ開く ↗</a></div><img id="big" alt=""></dialog>
 </body></html>

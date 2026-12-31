@@ -4,6 +4,11 @@
  const CLIENT='1431959407083782286';
  const PENDING='sinsekai.official.oauth.v1';
  const ACTIVE='sinsekai.official.session.v1';
+ // This opt-in cannot authenticate a request. Session tokens stay tab-local.
+ const DEVICE='sinsekai.official.return.v1';
+ const SIGNOUT='sinsekai.official.signout.v1';
+ const TRIED='sinsekai.official.attempt.v1';
+ let callbackFlow=null;
  const MAX_LOGIN=5*60*1000, MAX_SESSION=8*60*60*1000;
  const token=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s);
  const canonical=()=>window.top===window && location.origin+location.pathname===REDIRECT;
@@ -29,6 +34,7 @@
    sessionStorage.removeItem(PENDING);
    flow=raw?JSON.parse(raw):null;
   }catch{return {error:storageError};}
+  callbackFlow=flow;
   const age=Date.now()-flow?.started;
   if(hash||!flow||!Number.isSafeInteger(flow.started)||age<0||age>=MAX_LOGIN||
     !token(flow.state)||!token(flow.verifier)||params.getAll('state').length!==1||
@@ -50,6 +56,36 @@
   record.started<=now&&record.until>now&&record.until-record.started<=MAX_SESSION;
  function drop(key){
   try{sessionStorage.removeItem(key);}catch{}
+ }
+ function preferred(){
+  try{
+   const v=JSON.parse(localStorage.getItem(DEVICE)||'null');
+   if(v&&token(v.salt)&&token(v.tag))return v;
+  }catch{}
+  return null;
+ }
+ function signoutStamp(){
+  try{return localStorage.getItem(SIGNOUT)||'';}catch{return '';}
+ }
+ function forget(){
+  try{localStorage.removeItem(DEVICE);}catch{}
+ }
+ async function accountTag(uid,salt){
+  if(typeof uid!=='string'||!/^[1-9][0-9]{4,18}$/.test(uid)||!token(salt))return '';
+  const material=new TextEncoder().encode('SINSEKAI II return v1/'+salt+'/'+uid);
+  return base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',material)));
+ }
+ function retryAllowed(){
+  try{
+   const last=Number(sessionStorage.getItem(TRIED)||0);
+   return Date.now()-last>=60000;
+  }catch{return false;}
+ }
+ // OAuth is attempted only on a fresh visit, never on back navigation or an error.
+ const freshVisit=!returned&&!location.search&&!location.hash&&canonical()&&
+   window.performance?.getEntriesByType?.('navigation')?.[0]?.type!=='back_forward';
+ if(canonical()&&!returned?.error&&!returned?.blocked){
+  try{if(returned||validSession(JSON.parse(sessionStorage.getItem(ACTIVE)||'null')))window.prepareProfile?.();}catch{}
  }
  function revoke(session){
   if(!canonical()||!token(session)||typeof window.requestProfile!=='function')return;
@@ -104,12 +140,16 @@
    clearTimeout(expiry);
    expiry=setTimeout(checkExpiry,Math.max(1,r.until-Date.now()+5));
   }
-  async function login(){
+  async function login(automatic=false){
+   const preference=automatic?preferred():null;
+   if(automatic&&(!preference||!retryAllowed()))return ui.login();
+   const optIn=automatic||document.getElementById('device-return')?.checked===true;
+   const stamp=signoutStamp();
    if(hidden||pending||!canonical())return;
    reset('',true);
    const seq=++generation;
    pending=true;
-   ui.loading('Discordを開いています');
+   ui.loading(automatic?'前回のDiscordアカウントを確認しています':'Discordを開いています');
    try{
     const verifier=random(),state=random(),started=Date.now();
     const challenge=base64url(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))));
@@ -117,13 +157,18 @@
     const url=new URL('https://discord.com/oauth2/authorize');
     url.search=new URLSearchParams({client_id:CLIENT,response_type:'code',scope:'identify',
      redirect_uri:REDIRECT,state,code_challenge:challenge,code_challenge_method:'S256'}).toString();
-    sessionStorage.setItem(PENDING,JSON.stringify({state,verifier,started}));
-    location.assign(url.href);
+    if(automatic){
+     url.searchParams.set('prompt','none');
+     sessionStorage.setItem(TRIED,String(started));
+    }
+    sessionStorage.setItem(PENDING,JSON.stringify({state,verifier,started,automatic,optIn,stamp,salt:preference?.salt}));
+    if(automatic)location.replace(url.href);
+    else location.assign(url.href);
    }catch{
     if(seq===generation)reset('Discordのログイン画面を開けませんでした。ブラウザのサイトデータ設定をご確認ください。');
    }
   }
-  async function load(callback){
+  async function load(callback,onOpen=false){
    if(hidden||pending||!canonical()||!checkExpiry())return;
    if(!callback&&!record)return login();
    clearViewer();
@@ -143,7 +188,13 @@
    if(!checkExpiry())return;
    const setup=result?.ok===false&&result.error==='unlinked'&&result.setup===true;
    if(result?.ok!==true&&!setup){
-    if(result?.error==='expired')return reset(expired);
+    if(callback&&callbackFlow?.automatic&&['link','unlinked','member','missing','forbidden'].includes(result?.error)&&
+       preferred()?.salt===callbackFlow.salt)forget();
+    if(result?.error==='expired'){
+     reset(expired);
+     if(onOpen&&freshVisit&&preferred()&&retryAllowed())return login(true);
+     return;
+    }
     const type=['unlinked','link','missing','member','busy'].includes(result?.error)?result.error:'failed';
     if(type!=='busy'&&type!=='failed')reset('',true);
     ui.problem(type,/^[ITU][0-9]{2,3}$/.test(result?.step)?result.step:'');
@@ -155,12 +206,50 @@
      revoke(result.session);
      return reset(stateError);
     }
+    const flow=callbackFlow;
+    callbackFlow=null;
+    const stamp=flow?.stamp??'';
+    let binding=null;
+    if(flow?.optIn){
+     try{
+      const salt=flow.automatic?flow.salt:random();
+      const tag=await accountTag(result.account?.uid,salt);
+      if(tag)binding={salt,tag};
+     }catch{}
+    }
+    if(generation!==seq||hidden||!canonical()){revoke(result.session);return;}
+    if(stamp!==signoutStamp()){
+     revoke(result.session);
+     return reset('別のタブでログアウトしました。');
+    }
+    const expected=preferred();
+    if(flow?.automatic&&(!binding||!expected||binding.salt!==expected.salt||binding.tag!==expected.tag)){
+     revoke(result.session);
+     if(expected?.salt===flow.salt)forget();
+     return reset('前回と同じアカウントを確認できません。Discordのアカウントを確認してログインしてください。');
+    }
+    let nextStamp=stamp;
+    if(!flow?.automatic){
+     // A successful manual login also invalidates stale tabs on a shared browser.
+     try{
+      const next=random();
+      localStorage.setItem(SIGNOUT,next);
+      nextStamp=next;
+     }catch{}
+     forget();
+    }
     try{
-     remember({session:result.session,started:now,until:Math.min(now+MAX_SESSION,result.expires*1000)});
+     remember({session:result.session,started:now,until:Math.min(now+MAX_SESSION,result.expires*1000),stamp:nextStamp});
     }catch{
      revoke(result.session);
      return reset(storageError);
     }
+    if(!flow?.automatic){
+     if(binding){
+      try{localStorage.setItem(DEVICE,JSON.stringify(binding));}catch{forget();}
+     }else forget();
+    }
+    drop(TRIED);
    }
    needsLink=setup;
    admin=result.admin===true;
@@ -266,18 +355,21 @@
    if(generation===seq+1&&record&&view==='self'&&!needsLink&&!hidden)ui.feedback(message);
   }
   window.addEventListener('profile-frame',changeFrame);
-  function restore(){
+  function restore(onOpen=false){
    let old;
    try{
     const raw=sessionStorage.getItem(ACTIVE);
-    if(!raw){ui.login();return;}
-    old=JSON.parse(raw);
-    if(!validSession(old))return reset(expired);
-    remember({session:old.session,started:old.started,until:old.until});
+    old=raw?JSON.parse(raw):null;
+    if(!validSession(old)||(old.stamp??'')!==signoutStamp()){
+     drop(ACTIVE);
+     if(onOpen&&freshVisit&&preferred()&&retryAllowed())return login(true);
+     return ui.login(old?expired:'');
+    }
+    remember({session:old.session,started:old.started,until:old.until,stamp:old.stamp??''});
    }catch{return reset(storageError);}
-   load();
+   load(null,onOpen);
   }
-  window.addEventListener('profile-login',login);
+  window.addEventListener('profile-login',()=>login(false));
   window.addEventListener('profile-refresh',()=>view==='self'?load():review(view,selection||page));
   window.addEventListener('profile-roster',e=>review('roster',e.detail));
   window.addEventListener('profile-inspect',e=>review('inspect',e.detail));
@@ -293,7 +385,14 @@
   }
   window.addEventListener('focus',resume);
   document.addEventListener('visibilitychange',resume);
-  window.addEventListener('profile-logout',()=>reset('ログアウトしました。',true));
+  window.addEventListener('profile-logout',()=>{
+   forget();drop(TRIED);
+   try{localStorage.setItem(SIGNOUT,random());}catch{}
+   reset('ログアウトしました。自動ログインも解除しました。',true);
+  });
+  window.addEventListener('storage',e=>{
+   if((e.key===SIGNOUT||e.key===null)&&!hidden)reset('このブラウザでログアウトしました。',true);
+  });
   window.addEventListener('pagehide',()=>{
    generation++;
    clearViewer();
@@ -309,9 +408,13 @@
   });
   const callback=returned;
   returned=null;
-  if(callback?.error)ui.login(callback.error);
-  else if(callback)load(callback);
-  else restore();
+  if(callback?.error){
+   if(callbackFlow?.automatic){
+    if(preferred()?.salt===callbackFlow.salt)forget();
+    ui.login('自動ログインできませんでした。Discordでログインしてください。');
+   }else ui.login(callback.error);
+  }else if(callback)load(callback);
+  else restore(true);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
  else start();

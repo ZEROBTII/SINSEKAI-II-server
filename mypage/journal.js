@@ -244,6 +244,7 @@ function login(message=''){
  const msg=message?'<p class="notice" role="alert">'+esc(message)+'</p>':'';
  const form='<section class="card entry"><div class="head">'+title('person','マイページを開く')+pill('Discord連携','green')+'</div>'+msg+
   '<p>SINSEKAI IIに参加しているDiscordアカウントでログインしてください。</p>'+
+  '<label class="device-return"><input id="device-return" type="checkbox" autocomplete="off"><span>この端末で次回から自動ログイン<small>ご本人専用のブラウザでのみ選んでください。マイページからログアウトすると解除されます。</small></span></label>'+
   button('login','Discordでログイン','right','primary discord')+
   '<p class="trusted">'+icon('shield',18)+'<span>管理Botと連携済みなら、そのまま自分の記録が開きます。再連携は不要です。</span></p>'+notice+'</section>';
  const info='<aside class="glance"><h2>確認できる記録</h2><ul>'+

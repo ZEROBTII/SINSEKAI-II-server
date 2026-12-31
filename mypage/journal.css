@@ -561,3 +561,7 @@ h1,.badges span{overflow-wrap:anywhere;unicode-bidi:isolate}
  .studio summary small{display:none}
  .category45 .task small{font-size:.8rem}
 }
+
+.device-return{display:flex;align-items:flex-start;gap:11px;cursor:pointer;font-size:1rem;font-weight:700;line-height:1.55;padding:10px 0 16px;color:#12395d}
+.device-return input{flex:0 0 21px;width:21px;height:21px;margin:2px 0 0;accent-color:#075b56}
+.device-return small{display:block;margin-top:5px;line-height:1.55;font-size:.85rem;font-weight:400;color:#405668}

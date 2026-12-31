@@ -6,7 +6,7 @@ body{background:linear-gradient(#ffebbe,transparent 350px),#faefdb}
 :focus-visible{outline:3px solid #db6619;outline-offset:3px}
 .skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 img{max-width:100%;height:auto;display:block}
-.wrap{width:min(92%,1150px);margin-inline:auto}.row,.brand,header nav,.current,.indexHead,.paging,.ident,.pair,.home,dialog div{display:flex;align-items:center}
+.wrap{width:min(92%,1150px);margin-inline:auto}.row,.brand,header nav,.current,.indexHead,.paging,.ident,.pair,.comic,dialog div{display:flex;align-items:center}
 .row,.paging,.ident,.indexHead{justify-content:space-between}
 header,footer{background:var(--navy);color:var(--paper);font-weight:700}
 header{border-bottom:3px double var(--gold)}header .wrap{min-height:72px}
@@ -74,7 +74,7 @@ article[data-person=mame] .card img{mask-image:radial-gradient(ellipse 68% 69% a
 #notice:empty{display:none}#undo{color:var(--navy)}
 .other{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:34px 0 48px}
 .other a{display:flex;align-items:center;gap:18px}.other img{width:33%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
-.other .home img{border-radius:0;aspect-ratio:1.5}
+.other .comic img{border-radius:0;aspect-ratio:2/1;object-position:top}
 .other small,.other strong,.other b{display:block}
 .other small{font-weight:700;color:var(--red);font-size:12px;letter-spacing:.15em}
 .other strong{font:bold clamp(18px,2vw,23px)/1.5 var(--serif);margin:5px 0}
